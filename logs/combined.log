@@ -7196,3 +7196,88 @@
 {"ip":"127.0.0.1","level":"http","message":"PROJECT fetch request received","timestamp":"2026-10-31 00:08:55","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
 {"id":"83b14016-0eb6-4337-8110-030255fd01d5","level":"info","message":"PROJECT fetched","timestamp":"2026-10-31 00:09:00"}
 {"level":"info","message":"GET /v1/projects/83b14016-0eb6-4337-8110-030255fd01d5 5281.148 ms","timestamp":"2026-10-31 00:09:00"}
+{"ip":"127.0.0.1","level":"info","message":"No access token found, creating new credentials","timestamp":"2026-11-08 00:00:53"}
+{"ip":"127.0.0.1","level":"info","message":"New user credentials generated","role":"ADMIN","timestamp":"2026-11-08 00:00:58","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"Fetch state request received","timestamp":"2026-11-08 00:00:58"}
+{"level":"info","message":"GET /v1/auth/ 6440.198 ms","timestamp":"2026-11-08 00:01:00"}
+{"ip":"127.0.0.1","level":"info","message":"No access token found, creating new credentials","timestamp":"2026-11-08 00:01:00"}
+{"ip":"127.0.0.1","level":"http","message":"CUSTOMER fetch all request received","timestamp":"2026-11-08 00:01:00","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT fetch all request received","timestamp":"2026-11-08 00:01:00","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"LABOUR fetch all request received","timestamp":"2026-11-08 00:01:00","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"CONTRACTOR fetch all request received","timestamp":"2026-11-08 00:01:00","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"PRODUCT fetch all request received","timestamp":"2026-11-08 00:01:00","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"warn","message":"Invalid refresh token id","timestamp":"2026-11-08 00:01:00"}
+{"ip":"127.0.0.1","level":"error","message":"Forbidden!","status":403,"timestamp":"2026-11-08 00:01:00"}
+{"level":"info","message":"GET /v1/auth/ 287.955 ms","timestamp":"2026-11-08 00:01:00"}
+{"level":"info","message":"GET /v1/customers - ms","timestamp":"2026-11-08 00:01:00"}
+{"level":"info","message":"GET /v1/payments 2.470 ms","timestamp":"2026-11-08 00:01:00"}
+{"level":"info","message":"GET /v1/projects - ms","timestamp":"2026-11-08 00:01:00"}
+{"level":"info","message":"GET /v1/reports?startDate=2026-04-01&endDate=2027-03-31 - ms","timestamp":"2026-11-08 00:01:00"}
+{"level":"info","message":"GET /v1/contractors - ms","timestamp":"2026-11-08 00:01:00"}
+{"level":"info","message":"GET /v1/products - ms","timestamp":"2026-11-08 00:01:00"}
+{"level":"info","message":"GET /v1/labours - ms","timestamp":"2026-11-08 00:01:00"}
+{"level":"info","message":"CUSTOMER records fetched","timestamp":"2026-11-08 00:01:00"}
+{"level":"info","message":"CONTRACTOR records fetched","timestamp":"2026-11-08 00:01:02"}
+{"level":"info","message":"LABOUR records fetched","timestamp":"2026-11-08 00:01:02"}
+{"level":"info","message":"PRODUCT records fetched","timestamp":"2026-11-08 00:01:03"}
+{"level":"info","message":"PROJECT records fetched","timestamp":"2026-11-08 00:01:04"}
+{"ip":"127.0.0.1","level":"http","message":"Login request received","timestamp":"2026-11-08 00:01:23"}
+{"level":"info","message":"POST /v1/auth/ 3926.722 ms","timestamp":"2026-11-08 00:01:27"}
+{"ip":"127.0.0.1","level":"http","message":"CUSTOMER fetch all request received","timestamp":"2026-11-08 00:01:27","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT fetch all request received","timestamp":"2026-11-08 00:01:27","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"LABOUR fetch all request received","timestamp":"2026-11-08 00:01:27","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"CONTRACTOR fetch all request received","timestamp":"2026-11-08 00:01:27","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"PRODUCT fetch all request received","timestamp":"2026-11-08 00:01:27","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"info","message":"CUSTOMER records fetched","timestamp":"2026-11-08 00:01:27"}
+{"level":"info","message":"GET /v1/customers 494.246 ms","timestamp":"2026-11-08 00:01:27"}
+{"level":"info","message":"GET /v1/payments 0.834 ms","timestamp":"2026-11-08 00:01:27"}
+{"ip":"127.0.0.1","level":"http","message":"CONTRACTOR_PAYMENT fetch all request received","timestamp":"2026-11-08 00:01:27","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"info","message":"CONTRACTOR records fetched","timestamp":"2026-11-08 00:01:29"}
+{"level":"info","message":"GET /v1/contractors 2242.249 ms","timestamp":"2026-11-08 00:01:29"}
+{"ip":"127.0.0.1","level":"http","message":"LABOUR_PAYMENTS fetch all request received","timestamp":"2026-11-08 00:01:29","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"info","message":"LABOUR records fetched","timestamp":"2026-11-08 00:01:29"}
+{"level":"info","message":"GET /v1/labours 2313.155 ms","timestamp":"2026-11-08 00:01:29"}
+{"ip":"127.0.0.1","level":"http","message":"LOW_MATERIALS fetch all request received","timestamp":"2026-11-08 00:01:29","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"info","message":"CONTRACTOR_PAYMENT records fetched","timestamp":"2026-11-08 00:01:30"}
+{"level":"info","message":"GET /v1/contractor-payments 2965.917 ms","timestamp":"2026-11-08 00:01:30"}
+{"ip":"127.0.0.1","level":"http","message":"TASK fetch all request received","timestamp":"2026-11-08 00:01:30","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"info","message":"LABOUR_PAYMENTS records fetched","timestamp":"2026-11-08 00:01:31"}
+{"level":"info","message":"GET /v1/labour-payments 1962.649 ms","timestamp":"2026-11-08 00:01:31"}
+{"ip":"127.0.0.1","level":"http","message":"INQUIRY fetch all request received","timestamp":"2026-11-08 00:01:31","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"info","message":"PRODUCT records fetched","timestamp":"2026-11-08 00:01:31"}
+{"level":"info","message":"GET /v1/products 4455.490 ms","timestamp":"2026-11-08 00:01:31"}
+{"level":"info","message":"INQUIRY records fetched","timestamp":"2026-11-08 00:01:31"}
+{"level":"info","message":"GET /v1/inquiries 267.426 ms","timestamp":"2026-11-08 00:01:31"}
+{"level":"info","message":"TASK records fetched","timestamp":"2026-11-08 00:01:31"}
+{"level":"info","message":"GET /v1/tasks 1185.616 ms","timestamp":"2026-11-08 00:01:31"}
+{"level":"info","message":"GET /v1/reports?startDate=2026-04-01&endDate=2027-03-31 5655.669 ms","timestamp":"2026-11-08 00:01:32"}
+{"level":"info","message":"LOW_MATERIALS records fetched","timestamp":"2026-11-08 00:01:33"}
+{"level":"info","message":"GET /v1/low-materials 4279.463 ms","timestamp":"2026-11-08 00:01:33"}
+{"level":"info","message":"GET /v1/reports?startDate=2026-04-01&endDate=2027-03-31 1241.077 ms","timestamp":"2026-11-08 00:01:34"}
+{"level":"info","message":"PROJECT records fetched","timestamp":"2026-11-08 00:01:38"}
+{"level":"info","message":"GET /v1/projects 11073.016 ms","timestamp":"2026-11-08 00:01:38"}
+{"ip":"127.0.0.1","level":"http","message":"USER fetch all request received","timestamp":"2026-11-08 00:01:40","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"info","message":"USER records fetched","timestamp":"2026-11-08 00:01:41"}
+{"level":"info","message":"GET /v1/users 1159.203 ms","timestamp":"2026-11-08 00:01:41"}
+{"ip":"127.0.0.1","level":"http","message":"Fetch state request received","timestamp":"2026-11-08 00:21:29"}
+{"level":"info","message":"GET /v1/auth/ 1819.539 ms","timestamp":"2026-11-08 00:21:30"}
+{"ip":"127.0.0.1","level":"http","message":"Fetch state request received","timestamp":"2026-11-08 00:21:30"}
+{"ip":"127.0.0.1","level":"http","message":"CUSTOMER fetch all request received","timestamp":"2026-11-08 00:21:30","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT fetch all request received","timestamp":"2026-11-08 00:21:30","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"LABOUR fetch all request received","timestamp":"2026-11-08 00:21:30","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"CONTRACTOR fetch all request received","timestamp":"2026-11-08 00:21:30","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"PRODUCT fetch all request received","timestamp":"2026-11-08 00:21:30","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"info","message":"GET /v1/auth/ 376.291 ms","timestamp":"2026-11-08 00:21:31"}
+{"ip":"127.0.0.1","level":"http","message":"USER fetch all request received","timestamp":"2026-11-08 00:21:31","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"info","message":"USER records fetched","timestamp":"2026-11-08 00:21:31"}
+{"level":"info","message":"GET /v1/users 167.005 ms","timestamp":"2026-11-08 00:21:31"}
+{"level":"info","message":"CUSTOMER records fetched","timestamp":"2026-11-08 00:21:31"}
+{"level":"info","message":"GET /v1/customers 825.512 ms","timestamp":"2026-11-08 00:21:31"}
+{"level":"info","message":"LABOUR records fetched","timestamp":"2026-11-08 00:21:31"}
+{"level":"info","message":"GET /v1/labours 913.916 ms","timestamp":"2026-11-08 00:21:31"}
+{"level":"info","message":"CONTRACTOR records fetched","timestamp":"2026-11-08 00:21:31"}
+{"level":"info","message":"GET /v1/contractors 932.570 ms","timestamp":"2026-11-08 00:21:31"}
+{"level":"info","message":"PROJECT records fetched","timestamp":"2026-11-08 00:21:32"}
+{"level":"info","message":"GET /v1/projects 1135.415 ms","timestamp":"2026-11-08 00:21:32"}
+{"level":"info","message":"PRODUCT records fetched","timestamp":"2026-11-08 00:21:32"}
+{"level":"info","message":"GET /v1/products 1130.892 ms","timestamp":"2026-11-08 00:21:32"}
