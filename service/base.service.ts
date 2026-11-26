@@ -48,13 +48,19 @@ abstract class BaseService<T, TData, TMethods> {
     }
 
     fetchAll = async (data: PaginationData, filters: {}, searchFields: string[]) => {
-        // @ts-ignore
-        const records = await this.method.fetchAll(data, filters, searchFields);
+        const [records, total] = await Promise.all([
+            // @ts-ignore
+            this.method.fetchAll(data, filters, searchFields),
+            typeof (this.method as any).countAll === "function"
+                ? (this.method as any).countAll(data, filters, searchFields)
+                : Promise.resolve(undefined),
+        ]);
         if (records.length === 0) {
             logger.warn(`No ${this.modelName} records found`);
             return {
                 records: [],
-                nextCursor: null
+                nextCursor: null,
+                ...(total !== undefined ? { total } : {}),
             };
         }
         const limit = Number(data.limit) || 10;
@@ -62,6 +68,7 @@ abstract class BaseService<T, TData, TMethods> {
         logger.info(`${this.modelName} records fetched`);
         return {
             records,
+            ...(total !== undefined ? { total } : {}),
             nextCursor: records.length < limit ? null : {
                 lastId: lastRecord.id,
                 lastCreatedAt: lastRecord.createdAt

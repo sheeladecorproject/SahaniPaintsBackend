@@ -411,3 +411,4 @@
 {"ip":"127.0.0.1","level":"error","message":"Forbidden!","status":403,"timestamp":"2026-10-25 18:30:23"}
 {"ip":"127.0.0.1","level":"error","message":"Forbidden!","status":403,"timestamp":"2026-10-30 23:59:36"}
 {"ip":"127.0.0.1","level":"error","message":"Forbidden!","status":403,"timestamp":"2026-11-08 00:01:00"}
+{"ip":"127.0.0.1","level":"error","message":"\nInvalid `this.model.findMany()` invocation in\nC:\\Users\\kanaka\\Documents\\InteriorProject\\Paints\\backend\\repository\\products.repository.ts:42:33\n\n  39 \n  40 where = serverUtils.buildWhere(where, filters, data, searchFields, this.config.hasCreatedAt);\n  41 \n→ 42 return await this.model.findMany(\nServer has closed the connection.","timestamp":"2026-11-26 22:48:50"}

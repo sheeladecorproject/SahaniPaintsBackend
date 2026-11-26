@@ -36,7 +36,7 @@ class ProjectRepository extends BaseRepository<Project, ProjectData, any> {
                         discountType: data.discountType || null,
                         tax: data.tax != null ? Number(data.tax) : null,
                         agreedPrice: data.agreedPrice != null ? Number(data.agreedPrice) : null,
-                        projectDate: data.projectDate ? new Date(data.projectDate) : null,
+                        projectDate: data.projectDate ? new Date(data.projectDate) : new Date(),
                         status: data.status || "PENDING",
                         creatorId: data.creatorId,
                         supervisorId: data.supervisorId || null,

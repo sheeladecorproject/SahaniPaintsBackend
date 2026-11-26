@@ -165,6 +165,28 @@ export abstract class BaseRepository<T, TCreateData, TUpdateData> {
         });
     };
 
+    countAll = async (
+        data: PaginationData,
+        filters: any,
+        searchFields: string[] = []
+    ): Promise<number> => {
+        let where: any = {};
+
+        if (this.config.statusField) {
+            where[this.config.statusField] = null;
+        }
+
+        where = serverUtils.buildWhere(
+            where,
+            filters,
+            { ...data, lastId: undefined, lastCreatedAt: undefined },
+            searchFields,
+            this.config.hasCreatedAt
+        );
+
+        return await this.model.count({ where });
+    };
+
     update = async (data: TUpdateData, id: string, userId?: string) => {
         try {
             const where: any = {
