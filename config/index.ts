@@ -15,7 +15,7 @@ interface Config {
 }
 
 const config: Config = {
-    get port() { return Number(process.env.PORT || 4000); },
+    get port() { return Number(4000); },
     get jwtSecret() { return process.env.JWT_SECRET || "sheeladecor"; },
     get directDbConnection() { return process.env.DIRECT_URL ?? ""; },
     get databaseUrl() { return process.env.DATABASE_URL ?? ""; },
