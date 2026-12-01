@@ -208,3 +208,24 @@ All API responses follow a consistent JSON structure:
 ```
 
 HTTP status codes follow REST conventions: `200` for success, `201` for creation, `400` for bad input, `401` for unauthenticated, `403` for forbidden, `404` for not found, `409` for conflict (duplicate), `500` for server error.
+
+---
+
+## 14. Cursor Pagination & Total Count
+
+List endpoints powered by `BaseService.fetchAll` and `BaseRepository.fetchAll` return cursor-paginated responses:
+
+```json
+{
+  "records": [...],
+  "total": 85,
+  "nextCursor": {
+    "lastId": "...",
+    "lastCreatedAt": "..."
+  }
+}
+```
+
+- `BaseRepository.countAll` computes `total` using the same `filters` and `search` criteria (without cursor bounds `lastId`/`lastCreatedAt`) so the UI can display exact counts (`X of Y loaded`).
+- Query params: `limit` (defaults to `10` if omitted; frontend paginated lists and dropdowns pass `limit=20`), `search`, `lastId`, and `lastCreatedAt`.
+- `nextCursor` is `null` when `records.length < limit`.
