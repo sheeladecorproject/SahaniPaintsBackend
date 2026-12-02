@@ -448,25 +448,16 @@ class ReportRepository {
                             material: true,
                         }
                     },
-                    projectProducts: {
-                        select: {
-                            id: true,
-                            productId: true,
-                            area: true,
-                            rate: true,
-                            product: {
-                                select: {
-                                    price: true,
-                                    size: true,
-                                }
-                            }
-                        }
-                    },
                     materialLogs: {
                         select: {
                             id: true,
                             productId: true,
                             quantity: true,
+                            product: {
+                                select: {
+                                    price: true,
+                                }
+                            }
                         }
                     },
                 },
@@ -499,22 +490,9 @@ class ReportRepository {
             },
             statusBreakdown,
             topProjects: topProjects.map((p) => {
-                // Compute Product Cost
-                const productCost = p.projectProducts.reduce((sum: number, pp: any) => {
-                    const packPrice = Number(pp.product?.price || 0);
-                    const packSizeL = this.getProductSizeInLitres(pp.product?.size);
-                    const priceLitre = packSizeL > 0 ? packPrice / packSizeL : packPrice;
-
-                    // Find the logged litres used for this product in this project
-                    const loggedProducts = p.materialLogs.filter((log: any) => log.productId === pp.productId);
-                    const totalLoggedQuantity = loggedProducts.reduce((s: number, log: any) => s + Number(log.quantity || 0), 0);
-
-                    if (totalLoggedQuantity > 0) {
-                        return sum + (totalLoggedQuantity * packSizeL) * priceLitre;
-                    }
-
-                    // Fallback: area * rate
-                    return sum + Number(pp.rate) * Number(pp.area);
+                // Compute Product Cost strictly from actual material usage logs (not quoted Measurements/revenue)
+                const productCost = p.materialLogs.reduce((sum: number, log: any) => {
+                    return sum + Number(log.quantity || 0) * Number(log.product?.price || 0);
                 }, 0);
 
                 // Compute Labour Cost
