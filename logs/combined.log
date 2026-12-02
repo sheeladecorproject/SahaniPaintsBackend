@@ -8255,3 +8255,21 @@
 {"level":"info","message":"GET /v1/products?limit=10000 996.975 ms","timestamp":"2026-11-28 19:52:57"}
 {"level":"info","message":"PROJECT records fetched","timestamp":"2026-11-28 19:52:57"}
 {"level":"info","message":"GET /v1/projects?limit=10000 1073.255 ms","timestamp":"2026-11-28 19:52:57"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT fetch all request received","timestamp":"2026-11-28 20:02:29","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"LOW_MATERIALS fetch all request received","timestamp":"2026-11-28 20:02:29","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"PRODUCT fetch all request received","timestamp":"2026-11-28 20:02:29","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"info","message":"LOW_MATERIALS records fetched","timestamp":"2026-11-28 20:02:32"}
+{"level":"info","message":"GET /v1/low-materials?limit=10000 2797.741 ms","timestamp":"2026-11-28 20:02:32"}
+{"level":"info","message":"PROJECT records fetched","timestamp":"2026-11-28 20:02:32"}
+{"level":"info","message":"GET /v1/projects?limit=10000 3604.989 ms","timestamp":"2026-11-28 20:02:32"}
+{"level":"info","message":"PRODUCT records fetched","timestamp":"2026-11-28 20:02:33"}
+{"level":"info","message":"GET /v1/products?limit=10000 3924.508 ms","timestamp":"2026-11-28 20:02:33"}
+{"ip":"127.0.0.1","level":"http","message":"LOW_MATERIALS fetch all request received","timestamp":"2026-11-28 20:02:49","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT fetch all request received","timestamp":"2026-11-28 20:02:49","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"PRODUCT fetch all request received","timestamp":"2026-11-28 20:02:49","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"info","message":"LOW_MATERIALS records fetched","timestamp":"2026-11-28 20:02:53"}
+{"level":"info","message":"GET /v1/low-materials?limit=10000 4092.253 ms","timestamp":"2026-11-28 20:02:53"}
+{"level":"info","message":"PRODUCT records fetched","timestamp":"2026-11-28 20:02:54"}
+{"level":"info","message":"GET /v1/products?limit=10000 4987.573 ms","timestamp":"2026-11-28 20:02:54"}
+{"level":"info","message":"PROJECT records fetched","timestamp":"2026-11-28 20:02:55"}
+{"level":"info","message":"GET /v1/projects?limit=10000 5946.209 ms","timestamp":"2026-11-28 20:02:55"}
