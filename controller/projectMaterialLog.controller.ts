@@ -30,6 +30,64 @@ class ProjectMaterialLogController extends BaseController<ProjectMaterialLogServ
 
         return ApiResponse.success(res, controllerMessages.FETCHALL.res, logs);
     }
+
+    fetchProjectSummaries = async (req: Request, res: Response) => {
+        logger.http(controllerMessages.FETCHALL.req, {
+            ip: req.ip,
+            userId: req.user?.id ?? "NA",
+            summary: "projects"
+        });
+
+        const result = await this.service.fetchProjectSummaries({
+            limit: Number(req.query.limit) || 20,
+            offset: Number(req.query.offset) || 0,
+            search: req.query.search?.toString(),
+            productSearch: req.query.productSearch?.toString(),
+            projectId: req.query.projectId?.toString(),
+            date: req.query.date?.toString(),
+        });
+
+        const isAdmin = req.user?.role === "ADMIN";
+        const records = isAdmin
+            ? result.records
+            : result.records.map(({ totalValue: _omit, ...rest }) => rest);
+
+        return ApiResponse.success(res, controllerMessages.FETCHALL.res, {
+            ...result,
+            records,
+        });
+    }
+
+    fetchDateSummaries = async (req: Request, res: Response) => {
+        logger.http(controllerMessages.FETCHALL.req, {
+            ip: req.ip,
+            userId: req.user?.id ?? "NA",
+            summary: "dates"
+        });
+
+        const projectId = req.query.projectId?.toString();
+        if (!projectId) {
+            return ApiResponse.error(res, "projectId is required", 400);
+        }
+
+        const result = await this.service.fetchDateSummaries({
+            projectId,
+            limit: Number(req.query.limit) || 20,
+            offset: Number(req.query.offset) || 0,
+            date: req.query.date?.toString(),
+            productSearch: req.query.productSearch?.toString(),
+        });
+
+        const isAdmin = req.user?.role === "ADMIN";
+        const records = isAdmin
+            ? result.records
+            : result.records.map(({ totalValue: _omit, ...rest }) => rest);
+
+        return ApiResponse.success(res, controllerMessages.FETCHALL.res, {
+            ...result,
+            records,
+        });
+    }
 }
 
 export { ProjectMaterialLogController };

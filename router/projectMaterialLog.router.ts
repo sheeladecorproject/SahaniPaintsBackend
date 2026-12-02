@@ -8,6 +8,8 @@ import { errorHandler } from "../factory/error.factory.js";
 const router = express.Router();
 const controller = GeneralFactory.create(ProjectMaterialLogRepository, ProjectMaterialLogService, ProjectMaterialLogController);
 
+router.get("/summary/projects", errorHandler.wrapper(controller.fetchProjectSummaries));
+router.get("/summary/dates", errorHandler.wrapper(controller.fetchDateSummaries));
 router.get("/:id", errorHandler.wrapper(controller.fetch));
 router.get("/", errorHandler.wrapper(controller.fetchAll));
 router.post("/bulk", errorHandler.wrapper(controller.createMany));

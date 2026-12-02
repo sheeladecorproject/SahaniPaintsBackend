@@ -8273,3 +8273,35 @@
 {"level":"info","message":"GET /v1/products?limit=10000 4987.573 ms","timestamp":"2026-11-28 20:02:54"}
 {"level":"info","message":"PROJECT records fetched","timestamp":"2026-11-28 20:02:55"}
 {"level":"info","message":"GET /v1/projects?limit=10000 5946.209 ms","timestamp":"2026-11-28 20:02:55"}
+{"ip":"127.0.0.1","level":"http","message":"Fetch state request received","timestamp":"2026-12-02 19:49:24"}
+{"level":"info","message":"GET /v1/auth/ 1332.561 ms","timestamp":"2026-12-02 19:49:26"}
+{"ip":"127.0.0.1","level":"http","message":"Fetch state request received","timestamp":"2026-12-02 19:49:26"}
+{"ip":"127.0.0.1","level":"http","message":"CUSTOMER fetch all request received","timestamp":"2026-12-02 19:49:26","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT fetch all request received","timestamp":"2026-12-02 19:49:26","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"LABOUR fetch all request received","timestamp":"2026-12-02 19:49:26","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"PRODUCT fetch all request received","timestamp":"2026-12-02 19:49:26","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"CONTRACTOR fetch all request received","timestamp":"2026-12-02 19:49:26","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"info","message":"CONTRACTOR records fetched","timestamp":"2026-12-02 19:49:26"}
+{"level":"info","message":"GET /v1/contractors?limit=10000 255.669 ms","timestamp":"2026-12-02 19:49:26"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT_MATERIAL_LOG fetch all request received","summary":"projects","timestamp":"2026-12-02 19:49:26","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"info","message":"GET /v1/auth/ 486.234 ms","timestamp":"2026-12-02 19:49:26"}
+{"level":"info","message":"GET /v1/project-material-logs/summary/projects?offset=0&limit=20 300.519 ms","timestamp":"2026-12-02 19:49:26"}
+{"level":"info","message":"LABOUR records fetched","timestamp":"2026-12-02 19:49:27"}
+{"level":"info","message":"GET /v1/labours?limit=10000 879.557 ms","timestamp":"2026-12-02 19:49:27"}
+{"level":"info","message":"CUSTOMER records fetched","timestamp":"2026-12-02 19:49:27"}
+{"level":"info","message":"GET /v1/customers?limit=10000 909.092 ms","timestamp":"2026-12-02 19:49:27"}
+{"level":"info","message":"PROJECT records fetched","timestamp":"2026-12-02 19:49:27"}
+{"level":"info","message":"GET /v1/projects?limit=10000 1086.946 ms","timestamp":"2026-12-02 19:49:27"}
+{"level":"info","message":"PRODUCT records fetched","timestamp":"2026-12-02 19:49:27"}
+{"level":"info","message":"GET /v1/products?limit=10000 1404.970 ms","timestamp":"2026-12-02 19:49:27"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT fetch request received","timestamp":"2026-12-02 19:49:29","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT_MATERIAL_LOG fetch all request received","summary":"dates","timestamp":"2026-12-02 19:49:29","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"info","message":"GET /v1/project-material-logs/summary/dates?offset=0&projectId=89d1c9ae-bbfa-4b7f-aa9c-b62c649fe9e8&limit=20 203.441 ms","timestamp":"2026-12-02 19:49:29"}
+{"id":"89d1c9ae-bbfa-4b7f-aa9c-b62c649fe9e8","level":"info","message":"PROJECT fetched","timestamp":"2026-12-02 19:49:30"}
+{"level":"info","message":"GET /v1/projects/89d1c9ae-bbfa-4b7f-aa9c-b62c649fe9e8 703.977 ms","timestamp":"2026-12-02 19:49:30"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT fetch request received","timestamp":"2026-12-02 19:49:35","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT_MATERIAL_LOG fetch all request received","timestamp":"2026-12-02 19:49:35","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"info","message":"PROJECT_MATERIAL_LOG records fetched","timestamp":"2026-12-02 19:49:35"}
+{"level":"info","message":"GET /v1/project-material-logs?limit=20&projectId=89d1c9ae-bbfa-4b7f-aa9c-b62c649fe9e8&date=2026-12-01 427.979 ms","timestamp":"2026-12-02 19:49:35"}
+{"id":"89d1c9ae-bbfa-4b7f-aa9c-b62c649fe9e8","level":"info","message":"PROJECT fetched","timestamp":"2026-12-02 19:49:35"}
+{"level":"info","message":"GET /v1/projects/89d1c9ae-bbfa-4b7f-aa9c-b62c649fe9e8 767.964 ms","timestamp":"2026-12-02 19:49:35"}

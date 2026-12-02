@@ -81,13 +81,9 @@ class ProjectPaymentRepository extends BaseRepository<ProjectPayment, ProjectPay
         }
     }
 
-    fetchAll = async (
-        data: any,
-        filters: any,
-        searchFields: string[] = []
-    ): Promise<any[]> => {
-        let where: any = {};
-        
+    private buildFilterWhere = (data: any, filters: any) => {
+        const where: any = {};
+
         if (data.search) {
             where.project = {
                 name: {
@@ -101,9 +97,30 @@ class ProjectPaymentRepository extends BaseRepository<ProjectPayment, ProjectPay
             where.projectId = filters.projectId;
         }
 
+        return where;
+    };
+
+    countAll = async (
+        data: any,
+        filters: any,
+        _searchFields: string[] = []
+    ): Promise<number> => {
+        const where = this.buildFilterWhere(data, filters);
+        // @ts-ignore
+        return await prisma.project_payments.count({ where });
+    };
+
+    fetchAll = async (
+        data: any,
+        filters: any,
+        searchFields: string[] = []
+    ): Promise<any[]> => {
+        const where = this.buildFilterWhere(data, filters);
+
         // @ts-ignore
         return await prisma.project_payments.findMany({
             take: data.limit || 1000,
+            ...(data.lastId ? { cursor: { id: data.lastId }, skip: 1 } : {}),
             where,
             include: {
                 project: {
@@ -114,7 +131,8 @@ class ProjectPaymentRepository extends BaseRepository<ProjectPayment, ProjectPay
             },
             orderBy: [
                 { paymentDate: "desc" as const },
-                { createdAt: "desc" as const }
+                { createdAt: "desc" as const },
+                { id: "desc" as const }
             ]
         });
     }

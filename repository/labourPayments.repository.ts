@@ -8,12 +8,8 @@ class LabourPaymentsRepository extends BaseRepository<LabourPayments, LabourPaym
         super(prisma.labour_payments, "LABOUR_PAYMENTS");
     }
 
-    fetchAll = async (
-        data: any,
-        filters: any,
-        searchFields: string[] = []
-    ): Promise<any[]> => {
-        let where: any = {};
+    private buildFilterWhere = (filters: any) => {
+        const where: any = {};
 
         if (filters.labourId) {
             where.labourId = filters.labourId;
@@ -23,8 +19,28 @@ class LabourPaymentsRepository extends BaseRepository<LabourPayments, LabourPaym
             where.projectId = filters.projectId;
         }
 
+        return where;
+    };
+
+    countAll = async (
+        _data: any,
+        filters: any,
+        _searchFields: string[] = []
+    ): Promise<number> => {
+        const where = this.buildFilterWhere(filters);
+        return await prisma.labour_payments.count({ where });
+    };
+
+    fetchAll = async (
+        data: any,
+        filters: any,
+        searchFields: string[] = []
+    ): Promise<any[]> => {
+        const where = this.buildFilterWhere(filters);
+
         return await prisma.labour_payments.findMany({
             take: data.limit || 1000,
+            ...(data.lastId ? { cursor: { id: data.lastId }, skip: 1 } : {}),
             where,
             include: {
                 labour: {
@@ -40,7 +56,8 @@ class LabourPaymentsRepository extends BaseRepository<LabourPayments, LabourPaym
             },
             orderBy: [
                 { paymentDate: "desc" as const },
-                { createdAt: "desc" as const }
+                { createdAt: "desc" as const },
+                { id: "desc" as const }
             ]
         });
     }

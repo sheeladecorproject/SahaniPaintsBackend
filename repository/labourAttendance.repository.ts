@@ -114,13 +114,9 @@ class LabourAttendanceRepository extends BaseRepository<LabourAttendance, Labour
         }
     };
 
-    fetchAll = async (
-        data: any,
-        filters: any,
-        searchFields: string[] = []
-    ): Promise<any[]> => {
-        let where: any = {};
-        
+    private buildFilterWhere = (data: any, filters: any) => {
+        const where: any = {};
+
         if (data.search) {
             where.labour = {
                 name: {
@@ -149,9 +145,30 @@ class LabourAttendanceRepository extends BaseRepository<LabourAttendance, Labour
             };
         }
 
+        return where;
+    };
+
+    countAll = async (
+        data: any,
+        filters: any,
+        _searchFields: string[] = []
+    ): Promise<number> => {
+        const where = this.buildFilterWhere(data, filters);
+        // @ts-ignore
+        return await prisma.labour_attendance.count({ where });
+    };
+
+    fetchAll = async (
+        data: any,
+        filters: any,
+        searchFields: string[] = []
+    ): Promise<any[]> => {
+        const where = this.buildFilterWhere(data, filters);
+
         // @ts-ignore
         return await prisma.labour_attendance.findMany({
             take: data.limit || 1000,
+            ...(data.lastId ? { cursor: { id: data.lastId }, skip: 1 } : {}),
             where,
             include: {
                 project: {
@@ -175,7 +192,8 @@ class LabourAttendanceRepository extends BaseRepository<LabourAttendance, Labour
             },
             orderBy: [
                 { date: "desc" as const },
-                { createdAt: "desc" as const }
+                { createdAt: "desc" as const },
+                { id: "desc" as const }
             ]
         });
     }

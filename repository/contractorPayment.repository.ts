@@ -8,13 +8,9 @@ class ContractorPaymentRepository extends BaseRepository<ContractorPayment, Cont
         super(prisma.contractor_payments, "CONTRACTOR_PAYMENT");
     }
 
-    fetchAll = async (
-        data: any,
-        filters: any,
-        searchFields: string[] = []
-    ): Promise<any[]> => {
-        let where: any = {};
-        
+    private buildFilterWhere = (data: any, filters: any) => {
+        const where: any = {};
+
         if (data.search) {
             where.remarks = {
                 contains: data.search,
@@ -30,9 +26,30 @@ class ContractorPaymentRepository extends BaseRepository<ContractorPayment, Cont
             where.projectId = filters.projectId;
         }
 
+        return where;
+    };
+
+    countAll = async (
+        data: any,
+        filters: any,
+        _searchFields: string[] = []
+    ): Promise<number> => {
+        const where = this.buildFilterWhere(data, filters);
+        // @ts-ignore
+        return await prisma.contractor_payments.count({ where });
+    };
+
+    fetchAll = async (
+        data: any,
+        filters: any,
+        searchFields: string[] = []
+    ): Promise<any[]> => {
+        const where = this.buildFilterWhere(data, filters);
+
         // @ts-ignore
         return await prisma.contractor_payments.findMany({
             take: data.limit || 1000,
+            ...(data.lastId ? { cursor: { id: data.lastId }, skip: 1 } : {}),
             where,
             include: {
                 contractor: {
@@ -48,7 +65,8 @@ class ContractorPaymentRepository extends BaseRepository<ContractorPayment, Cont
             },
             orderBy: [
                 { paymentDate: "desc" as const },
-                { createdAt: "desc" as const }
+                { createdAt: "desc" as const },
+                { id: "desc" as const }
             ]
         });
     }
