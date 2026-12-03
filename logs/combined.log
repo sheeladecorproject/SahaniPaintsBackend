@@ -8305,3 +8305,91 @@
 {"level":"info","message":"GET /v1/project-material-logs?limit=20&projectId=89d1c9ae-bbfa-4b7f-aa9c-b62c649fe9e8&date=2026-12-01 427.979 ms","timestamp":"2026-12-02 19:49:35"}
 {"id":"89d1c9ae-bbfa-4b7f-aa9c-b62c649fe9e8","level":"info","message":"PROJECT fetched","timestamp":"2026-12-02 19:49:35"}
 {"level":"info","message":"GET /v1/projects/89d1c9ae-bbfa-4b7f-aa9c-b62c649fe9e8 767.964 ms","timestamp":"2026-12-02 19:49:35"}
+{"ip":"127.0.0.1","level":"http","message":"Login request received","timestamp":"2026-12-03 22:50:34"}
+{"level":"info","message":"POST /v1/auth/ 4177.516 ms","timestamp":"2026-12-03 22:50:39"}
+{"ip":"127.0.0.1","level":"http","message":"CUSTOMER fetch all request received","timestamp":"2026-12-03 22:50:39","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT fetch all request received","timestamp":"2026-12-03 22:50:39","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"LABOUR fetch all request received","timestamp":"2026-12-03 22:50:39","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"CONTRACTOR fetch all request received","timestamp":"2026-12-03 22:50:39","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"PRODUCT fetch all request received","timestamp":"2026-12-03 22:50:39","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"info","message":"GET /v1/reports?startDate=2026-04-01&endDate=2027-03-31 1193.539 ms","timestamp":"2026-12-03 22:50:40"}
+{"ip":"127.0.0.1","level":"http","message":"TASK fetch all request received","timestamp":"2026-12-03 22:50:40","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"info","message":"CUSTOMER records fetched","timestamp":"2026-12-03 22:50:40"}
+{"level":"info","message":"GET /v1/customers?limit=10000 1430.033 ms","timestamp":"2026-12-03 22:50:40"}
+{"level":"info","message":"GET /v1/payments?limit=10000 1.546 ms","timestamp":"2026-12-03 22:50:40"}
+{"ip":"127.0.0.1","level":"http","message":"CONTRACTOR_PAYMENT fetch all request received","timestamp":"2026-12-03 22:50:40","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"info","message":"CONTRACTOR records fetched","timestamp":"2026-12-03 22:50:40"}
+{"level":"info","message":"GET /v1/contractors?limit=10000 1509.765 ms","timestamp":"2026-12-03 22:50:40"}
+{"ip":"127.0.0.1","level":"http","message":"LOW_MATERIALS fetch all request received","timestamp":"2026-12-03 22:50:40","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"info","message":"LABOUR records fetched","timestamp":"2026-12-03 22:50:40"}
+{"level":"info","message":"GET /v1/labours?limit=10000 1612.339 ms","timestamp":"2026-12-03 22:50:40"}
+{"level":"warn","message":"No TASK records found","timestamp":"2026-12-03 22:50:40"}
+{"level":"info","message":"GET /v1/tasks?limit=10000 400.101 ms","timestamp":"2026-12-03 22:50:40"}
+{"ip":"127.0.0.1","level":"http","message":"LABOUR_PAYMENTS fetch all request received","timestamp":"2026-12-03 22:50:40","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"INQUIRY fetch all request received","timestamp":"2026-12-03 22:50:40","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"warn","message":"No CONTRACTOR_PAYMENT records found","timestamp":"2026-12-03 22:50:41"}
+{"level":"info","message":"GET /v1/contractor-payments?limit=10000 398.920 ms","timestamp":"2026-12-03 22:50:41"}
+{"level":"info","message":"PROJECT records fetched","timestamp":"2026-12-03 22:50:41"}
+{"level":"info","message":"GET /v1/projects?limit=10000 1827.423 ms","timestamp":"2026-12-03 22:50:41"}
+{"level":"warn","message":"No INQUIRY records found","timestamp":"2026-12-03 22:50:41"}
+{"level":"info","message":"GET /v1/inquiries?limit=10000 286.344 ms","timestamp":"2026-12-03 22:50:41"}
+{"level":"info","message":"LOW_MATERIALS records fetched","timestamp":"2026-12-03 22:50:41"}
+{"level":"info","message":"GET /v1/low-materials?limit=10000 425.330 ms","timestamp":"2026-12-03 22:50:41"}
+{"level":"info","message":"GET /v1/reports?startDate=2026-04-01&endDate=2027-03-31 177.444 ms","timestamp":"2026-12-03 22:50:41"}
+{"level":"info","message":"PRODUCT records fetched","timestamp":"2026-12-03 22:50:41"}
+{"level":"info","message":"GET /v1/products?limit=10000 2112.577 ms","timestamp":"2026-12-03 22:50:41"}
+{"level":"warn","message":"No LABOUR_PAYMENTS records found","timestamp":"2026-12-03 22:50:41"}
+{"level":"info","message":"GET /v1/labour-payments?limit=10000 512.069 ms","timestamp":"2026-12-03 22:50:41"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT_MATERIAL_LOG fetch all request received","summary":"projects","timestamp":"2026-12-03 22:50:50","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"info","message":"GET /v1/project-material-logs/summary/projects?offset=0&limit=20 201.870 ms","timestamp":"2026-12-03 22:50:51"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT fetch request received","timestamp":"2026-12-03 22:50:52","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT_MATERIAL_LOG fetch all request received","summary":"dates","timestamp":"2026-12-03 22:50:52","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"info","message":"GET /v1/project-material-logs/summary/dates?offset=0&projectId=e8ba1b03-5d9d-42d3-a5b0-e765f5e55b00&limit=20 853.264 ms","timestamp":"2026-12-03 22:50:53"}
+{"id":"e8ba1b03-5d9d-42d3-a5b0-e765f5e55b00","level":"info","message":"PROJECT fetched","timestamp":"2026-12-03 22:50:54"}
+{"level":"info","message":"GET /v1/projects/e8ba1b03-5d9d-42d3-a5b0-e765f5e55b00 1310.780 ms","timestamp":"2026-12-03 22:50:54"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT fetch request received","timestamp":"2026-12-03 22:51:04","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT_MATERIAL_LOG fetch all request received","timestamp":"2026-12-03 22:51:04","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"info","message":"PROJECT_MATERIAL_LOG records fetched","timestamp":"2026-12-03 22:51:05"}
+{"level":"info","message":"GET /v1/project-material-logs?limit=20&projectId=e8ba1b03-5d9d-42d3-a5b0-e765f5e55b00&date=2026-11-22 1631.380 ms","timestamp":"2026-12-03 22:51:05"}
+{"id":"e8ba1b03-5d9d-42d3-a5b0-e765f5e55b00","level":"info","message":"PROJECT fetched","timestamp":"2026-12-03 22:51:06"}
+{"level":"info","message":"GET /v1/projects/e8ba1b03-5d9d-42d3-a5b0-e765f5e55b00 2300.846 ms","timestamp":"2026-12-03 22:51:06"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT_MATERIAL_LOG fetch all request received","summary":"dates","timestamp":"2026-12-03 22:51:15","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT fetch request received","timestamp":"2026-12-03 22:51:15","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"info","message":"GET /v1/project-material-logs/summary/dates?offset=0&projectId=1bd56374-f47e-44f7-b519-cdcb95a5e32f&limit=20 180.422 ms","timestamp":"2026-12-03 22:51:15"}
+{"id":"1bd56374-f47e-44f7-b519-cdcb95a5e32f","level":"info","message":"PROJECT fetched","timestamp":"2026-12-03 22:51:15"}
+{"level":"info","message":"GET /v1/projects/1bd56374-f47e-44f7-b519-cdcb95a5e32f 712.682 ms","timestamp":"2026-12-03 22:51:15"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT fetch request received","timestamp":"2026-12-03 22:51:17","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"id":"1bd56374-f47e-44f7-b519-cdcb95a5e32f","level":"info","message":"PROJECT fetched","timestamp":"2026-12-03 22:51:18"}
+{"level":"info","message":"GET /v1/projects/1bd56374-f47e-44f7-b519-cdcb95a5e32f 763.604 ms","timestamp":"2026-12-03 22:51:18"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT_MATERIAL_LOG create request received","timestamp":"2026-12-03 22:51:31","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"id":"51113802-ebad-4663-b244-ab496682791d","level":"info","message":"PROJECT_MATERIAL_LOG created","timestamp":"2026-12-03 22:51:33"}
+{"level":"info","message":"POST /v1/project-material-logs 2031.757 ms","timestamp":"2026-12-03 22:51:33"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT_MATERIAL_LOG fetch all request received","summary":"projects","timestamp":"2026-12-03 22:51:33","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT_MATERIAL_LOG fetch all request received","summary":"dates","timestamp":"2026-12-03 22:51:33","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"info","message":"GET /v1/project-material-logs/summary/dates?offset=0&projectId=1bd56374-f47e-44f7-b519-cdcb95a5e32f&limit=20 1121.268 ms","timestamp":"2026-12-03 22:51:34"}
+{"level":"info","message":"GET /v1/project-material-logs/summary/projects?offset=0&limit=20 1130.440 ms","timestamp":"2026-12-03 22:51:34"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT fetch request received","timestamp":"2026-12-03 22:51:37","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"id":"1bd56374-f47e-44f7-b519-cdcb95a5e32f","level":"info","message":"PROJECT fetched","timestamp":"2026-12-03 22:51:39"}
+{"level":"info","message":"GET /v1/projects/1bd56374-f47e-44f7-b519-cdcb95a5e32f 1313.097 ms","timestamp":"2026-12-03 22:51:39"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT fetch request received","timestamp":"2026-12-03 22:51:42","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT_MATERIAL_LOG fetch all request received","timestamp":"2026-12-03 22:51:42","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"info","message":"PROJECT_MATERIAL_LOG records fetched","timestamp":"2026-12-03 22:51:42"}
+{"level":"info","message":"GET /v1/project-material-logs?limit=20&projectId=1bd56374-f47e-44f7-b519-cdcb95a5e32f&date=2026-12-03 518.040 ms","timestamp":"2026-12-03 22:51:42"}
+{"id":"1bd56374-f47e-44f7-b519-cdcb95a5e32f","level":"info","message":"PROJECT fetched","timestamp":"2026-12-03 22:51:42"}
+{"level":"info","message":"GET /v1/projects/1bd56374-f47e-44f7-b519-cdcb95a5e32f 702.854 ms","timestamp":"2026-12-03 22:51:42"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT fetch request received","timestamp":"2026-12-03 22:51:47","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"id":"1bd56374-f47e-44f7-b519-cdcb95a5e32f","level":"info","message":"PROJECT fetched","timestamp":"2026-12-03 22:51:48"}
+{"level":"info","message":"GET /v1/projects/1bd56374-f47e-44f7-b519-cdcb95a5e32f 902.883 ms","timestamp":"2026-12-03 22:51:48"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT_MATERIAL_LOG create request received","timestamp":"2026-12-03 22:52:03","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"id":"1b97fd84-4b83-45ab-abfd-4181c672035f","level":"info","message":"PROJECT_MATERIAL_LOG created","timestamp":"2026-12-03 22:52:06"}
+{"level":"info","message":"POST /v1/project-material-logs 3555.956 ms","timestamp":"2026-12-03 22:52:06"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT_MATERIAL_LOG fetch all request received","summary":"projects","timestamp":"2026-12-03 22:52:06","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT_MATERIAL_LOG fetch all request received","summary":"dates","timestamp":"2026-12-03 22:52:06","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"info","message":"GET /v1/project-material-logs/summary/dates?offset=0&projectId=1bd56374-f47e-44f7-b519-cdcb95a5e32f&limit=20 1623.222 ms","timestamp":"2026-12-03 22:52:08"}
+{"level":"info","message":"GET /v1/project-material-logs/summary/projects?offset=0&limit=20 1631.657 ms","timestamp":"2026-12-03 22:52:08"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT fetch request received","timestamp":"2026-12-03 22:52:08","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT_MATERIAL_LOG fetch all request received","timestamp":"2026-12-03 22:52:08","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"info","message":"PROJECT_MATERIAL_LOG records fetched","timestamp":"2026-12-03 22:52:09"}
+{"level":"info","message":"GET /v1/project-material-logs?limit=20&projectId=1bd56374-f47e-44f7-b519-cdcb95a5e32f&date=2026-12-03 704.531 ms","timestamp":"2026-12-03 22:52:09"}
+{"id":"1bd56374-f47e-44f7-b519-cdcb95a5e32f","level":"info","message":"PROJECT fetched","timestamp":"2026-12-03 22:52:10"}
+{"level":"info","message":"GET /v1/projects/1bd56374-f47e-44f7-b519-cdcb95a5e32f 1896.932 ms","timestamp":"2026-12-03 22:52:10"}
