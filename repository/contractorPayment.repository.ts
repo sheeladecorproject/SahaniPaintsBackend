@@ -8,6 +8,53 @@ class ContractorPaymentRepository extends BaseRepository<ContractorPayment, Cont
         super(prisma.contractor_payments, "CONTRACTOR_PAYMENT");
     }
 
+    create = async (data: any): Promise<any> => {
+        try {
+            const payload: any = { ...data };
+            if (payload.projectId && !payload.projectName) {
+                const proj = await prisma.projects.findUnique({
+                    where: { id: payload.projectId },
+                    select: { name: true },
+                });
+                payload.projectName = proj?.name ?? null;
+            }
+            return await prisma.contractor_payments.create({
+                data: payload,
+                include: {
+                    contractor: { select: { name: true } },
+                    project: { select: { name: true } },
+                },
+            });
+        } catch (error) {
+            this.handlePrismaError(error);
+        }
+    };
+
+    update = async (data: any, id: string): Promise<any> => {
+        try {
+            const payload: any = { ...data };
+            if (payload.projectId) {
+                const proj = await prisma.projects.findUnique({
+                    where: { id: payload.projectId },
+                    select: { name: true },
+                });
+                if (proj?.name) payload.projectName = proj.name;
+            } else if (payload.projectId === null) {
+                payload.projectName = null;
+            }
+            return await prisma.contractor_payments.update({
+                where: { id },
+                data: payload,
+                include: {
+                    contractor: { select: { name: true } },
+                    project: { select: { name: true } },
+                },
+            });
+        } catch (error) {
+            this.handlePrismaError(error);
+        }
+    };
+
     private buildFilterWhere = (data: any, filters: any) => {
         const where: any = {};
 

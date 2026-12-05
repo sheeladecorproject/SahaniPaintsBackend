@@ -22,6 +22,7 @@ class ProjectPaymentController extends BaseController<ProjectPaymentService> {
             this.getPagination(req),
             {
                 projectId: req.query.projectId?.toString(),
+                customerId: req.query.customerId?.toString(),
             },
             []
         );

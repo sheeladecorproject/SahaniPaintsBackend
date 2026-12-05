@@ -64,9 +64,12 @@ class ProjectRepository extends BaseRepository<Project, ProjectData, any> {
                 });
 
                 if (data.paid && Number(data.paid) > 0) {
-                    await tx.project_payments.create({
+                    await (tx.project_payments as any).create({
                         data: {
                             projectId: project.id,
+                            projectName: project.name,
+                            customerId: project.customerId || null,
+                            customerName: project.customer?.name || null,
                             amount: Number(data.paid),
                             type: "INCOMING",
                             paymentMode: "CASH",
@@ -148,8 +151,24 @@ class ProjectRepository extends BaseRepository<Project, ProjectData, any> {
                 const project = await tx.projects.update({
                     where: { id },
                     data: updatePayload,
-                    select: { id: true }
+                    select: {
+                        id: true,
+                        name: true,
+                        customerId: true,
+                        customer: { select: { name: true } }
+                    }
                 });
+
+                if (data.name !== undefined || customerId !== undefined) {
+                    await (tx.project_payments as any).updateMany({
+                        where: { projectId: id },
+                        data: {
+                            projectName: project.name,
+                            customerId: project.customerId || null,
+                            customerName: project.customer?.name || null,
+                        }
+                    });
+                }
 
                 if (data.projectProducts !== undefined) {
                     await tx.project_products.deleteMany({
@@ -329,6 +348,52 @@ class ProjectRepository extends BaseRepository<Project, ProjectData, any> {
                 { id: "desc" as const }
             ]
         });
+    }
+
+    hardDelete = async (id: string): Promise<any> => {
+        try {
+            return await prisma.$transaction(async (tx) => {
+                const existing = await tx.projects.findUnique({
+                    where: { id },
+                    select: {
+                        id: true,
+                        name: true,
+                        customerId: true,
+                        customer: { select: { name: true } },
+                    },
+                });
+
+                if (!existing) {
+                    return await tx.projects.delete({ where: { id } });
+                }
+
+                // Stamp projectName and customer info onto payment tables before deleting the project (SetNull preserves payments)
+                await Promise.all([
+                    (tx.project_payments as any).updateMany({
+                        where: { projectId: id },
+                        data: {
+                            projectName: existing.name,
+                            ...(existing.customerId ? { customerId: existing.customerId } : {}),
+                            ...(existing.customer?.name ? { customerName: existing.customer.name } : {}),
+                        },
+                    }),
+                    (tx.labour_payments as any).updateMany({
+                        where: { projectId: id },
+                        data: { projectName: existing.name },
+                    }),
+                    (tx.contractor_payments as any).updateMany({
+                        where: { projectId: id },
+                        data: { projectName: existing.name },
+                    }),
+                ]);
+
+                return await tx.projects.delete({
+                    where: { id },
+                });
+            }, { maxWait: 15000, timeout: 20000 });
+        } catch (error) {
+            this.handlePrismaError(error);
+        }
     }
 }
 

@@ -8393,3 +8393,35 @@
 {"level":"info","message":"GET /v1/project-material-logs?limit=20&projectId=1bd56374-f47e-44f7-b519-cdcb95a5e32f&date=2026-12-03 704.531 ms","timestamp":"2026-12-03 22:52:09"}
 {"id":"1bd56374-f47e-44f7-b519-cdcb95a5e32f","level":"info","message":"PROJECT fetched","timestamp":"2026-12-03 22:52:10"}
 {"level":"info","message":"GET /v1/projects/1bd56374-f47e-44f7-b519-cdcb95a5e32f 1896.932 ms","timestamp":"2026-12-03 22:52:10"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT_PAYMENT delete request received","timestamp":"2026-12-05 13:56:38","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"id":"455f6617-a5e8-476c-a4c3-8097adf09f3d","level":"info","message":"PROJECT_PAYMENT record hard deleted","timestamp":"2026-12-05 13:56:39"}
+{"level":"info","message":"DELETE /v1/project-payments/455f6617-a5e8-476c-a4c3-8097adf09f3d 1660.069 ms","timestamp":"2026-12-05 13:56:39"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT fetch all request received","timestamp":"2026-12-05 13:56:42","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"USER fetch all request received","timestamp":"2026-12-05 13:56:42","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"INTERIOR fetch all request received","timestamp":"2026-12-05 13:56:42","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"info","message":"INTERIOR records fetched","timestamp":"2026-12-05 13:56:43"}
+{"level":"info","message":"GET /v1/interiors?limit=10000 1333.324 ms","timestamp":"2026-12-05 13:56:43"}
+{"level":"info","message":"USER records fetched","timestamp":"2026-12-05 13:56:43"}
+{"level":"info","message":"GET /v1/users?limit=10000 1344.319 ms","timestamp":"2026-12-05 13:56:43"}
+{"level":"info","message":"PROJECT records fetched","timestamp":"2026-12-05 13:56:43"}
+{"level":"info","message":"GET /v1/projects?limit=20 1412.899 ms","timestamp":"2026-12-05 13:56:43"}
+{"id":"fc4d058b-5cb0-40eb-8132-ff6af0b5553f","level":"info","message":"PROJECT created","timestamp":"2026-12-05 13:56:50"}
+{"level":"info","message":"POST /v1/projects 1279.842 ms","timestamp":"2026-12-05 13:56:50"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT_PAYMENT create request received","timestamp":"2026-12-05 13:56:59","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"id":"643cf82b-93db-4f5d-a7a5-af090855d624","level":"info","message":"PROJECT_PAYMENT created","timestamp":"2026-12-05 13:57:01"}
+{"level":"info","message":"POST /v1/project-payments 1585.323 ms","timestamp":"2026-12-05 13:57:01"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT delete request received","timestamp":"2026-12-05 13:57:28","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"id":"fc4d058b-5cb0-40eb-8132-ff6af0b5553f","level":"info","message":"PROJECT record hard deleted","timestamp":"2026-12-05 13:57:30"}
+{"level":"info","message":"DELETE /v1/projects/fc4d058b-5cb0-40eb-8132-ff6af0b5553f 2320.727 ms","timestamp":"2026-12-05 13:57:30"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT_PAYMENT fetch all request received","timestamp":"2026-12-05 13:57:31","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"info","message":"PROJECT_PAYMENT records fetched","timestamp":"2026-12-05 13:57:32"}
+{"level":"info","message":"GET /v1/project-payments?limit=20 939.423 ms","timestamp":"2026-12-05 13:57:32"}
+{"ip":"127.0.0.1","level":"http","message":"CUSTOMER fetch all request received","timestamp":"2026-12-05 13:57:34","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"info","message":"CUSTOMER records fetched","timestamp":"2026-12-05 13:57:34"}
+{"level":"info","message":"GET /v1/customers?limit=20 299.278 ms","timestamp":"2026-12-05 13:57:34"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT fetch all request received","timestamp":"2026-12-05 13:57:35","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"ip":"127.0.0.1","level":"http","message":"PROJECT_PAYMENT fetch all request received","timestamp":"2026-12-05 13:57:35","userId":"bb8863bb-c8a2-4e3c-9f12-38a5b8fb9dbe"}
+{"level":"info","message":"PROJECT_PAYMENT records fetched","timestamp":"2026-12-05 13:57:36"}
+{"level":"info","message":"GET /v1/project-payments?limit=10000&customerId=88c3b6e9-3e2e-4cdc-9e78-a038c251fe35 1002.787 ms","timestamp":"2026-12-05 13:57:36"}
+{"level":"warn","message":"No PROJECT records found","timestamp":"2026-12-05 13:57:36"}
+{"level":"info","message":"GET /v1/projects?limit=10000&customerId=88c3b6e9-3e2e-4cdc-9e78-a038c251fe35 1039.613 ms","timestamp":"2026-12-05 13:57:36"}

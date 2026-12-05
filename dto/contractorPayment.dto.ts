@@ -2,6 +2,7 @@ interface ContractorPayment {
     id: string;
     contractorId: string;
     projectId?: string | null;
+    projectName?: string | null;
     amount: number | any;
     type: string;
     paymentMode?: string | null;
@@ -13,12 +14,13 @@ interface ContractorPayment {
     };
     project?: {
         name: string;
-    };
+    } | null;
 }
 
 interface ContractorPaymentData {
     contractorId: string;
     projectId?: string | null;
+    projectName?: string | null;
     amount: number | any;
     type?: string;
     paymentMode?: string | null;

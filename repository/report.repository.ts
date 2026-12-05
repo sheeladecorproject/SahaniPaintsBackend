@@ -249,18 +249,21 @@ class ReportRepository {
                                 select: { id: true, name: true, phonenumber: true }
                             }
                         }
+                    },
+                    customer: {
+                        select: { id: true, name: true, phonenumber: true }
                     }
                 },
                 orderBy: { createdAt: "desc" }
             });
 
-            const formatted = payments.map(p => ({
+            const formatted = payments.map((p: any) => ({
                 id: p.id,
                 projectId: p.projectId,
-                projectName: p.project?.name ?? "—",
+                projectName: p.project?.name || p.projectName || "—",
                 projectStatus: p.project?.status ?? "—",
-                customerName: p.project?.customer?.name ?? "—",
-                customerPhone: p.project?.customer?.phonenumber ?? null,
+                customerName: p.project?.customer?.name || p.customer?.name || p.customerName || "—",
+                customerPhone: p.project?.customer?.phonenumber || p.customer?.phonenumber || null,
                 amount: Number(p.amount ?? 0),
                 paymentMode: (p.paymentMode || "CASH").toUpperCase(),
                 type: p.type || "INCOMING",
@@ -560,8 +563,11 @@ class ReportRepository {
                     type: true,
                     remarks: true,
                     createdAt: true,
+                    projectName: true,
+                    customerName: true,
                     project: { select: { name: true, customer: { select: { name: true } } } },
-                },
+                    customer: { select: { name: true } },
+                } as any,
             }),
         ]);
 
@@ -588,15 +594,15 @@ class ReportRepository {
             },
             modeBreakdown,
             typeBreakdown,
-            recentPayments: recentPayments.map((p) => ({
+            recentPayments: recentPayments.map((p: any) => ({
                 id: p.id,
                 amount: Number(p.amount ?? 0),
                 paymentMode: p.paymentMode,
                 type: p.type,
                 remarks: p.remarks ?? "—",
                 createdAt: p.createdAt,
-                customerName: p.project?.customer?.name ?? "—",
-                projectName: p.project?.name ?? "—",
+                customerName: p.project?.customer?.name || p.customer?.name || p.customerName || "—",
+                projectName: p.project?.name || p.projectName || "—",
             })),
         };
     }

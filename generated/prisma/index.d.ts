@@ -3191,10 +3191,12 @@ export namespace Prisma {
 
   export type CustomersCountOutputType = {
     projects: number
+    projectPayments: number
   }
 
   export type CustomersCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     projects?: boolean | CustomersCountOutputTypeCountProjectsArgs
+    projectPayments?: boolean | CustomersCountOutputTypeCountProjectPaymentsArgs
   }
 
   // Custom InputTypes
@@ -3213,6 +3215,13 @@ export namespace Prisma {
    */
   export type CustomersCountOutputTypeCountProjectsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: projectsWhereInput
+  }
+
+  /**
+   * CustomersCountOutputType without action
+   */
+  export type CustomersCountOutputTypeCountProjectPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: project_paymentsWhereInput
   }
 
 
@@ -7137,6 +7146,7 @@ export namespace Prisma {
     address?: boolean
     createdAt?: boolean
     projects?: boolean | customers$projectsArgs<ExtArgs>
+    projectPayments?: boolean | customers$projectPaymentsArgs<ExtArgs>
     _count?: boolean | CustomersCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["customers"]>
 
@@ -7173,6 +7183,7 @@ export namespace Prisma {
   export type customersOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "phonenumber" | "alternatePhonenumber" | "address" | "createdAt", ExtArgs["result"]["customers"]>
   export type customersInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     projects?: boolean | customers$projectsArgs<ExtArgs>
+    projectPayments?: boolean | customers$projectPaymentsArgs<ExtArgs>
     _count?: boolean | CustomersCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type customersIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -7182,6 +7193,7 @@ export namespace Prisma {
     name: "customers"
     objects: {
       projects: Prisma.$projectsPayload<ExtArgs>[]
+      projectPayments: Prisma.$project_paymentsPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -7586,6 +7598,7 @@ export namespace Prisma {
   export interface Prisma__customersClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     projects<T extends customers$projectsArgs<ExtArgs> = {}>(args?: Subset<T, customers$projectsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$projectsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    projectPayments<T extends customers$projectPaymentsArgs<ExtArgs> = {}>(args?: Subset<T, customers$projectPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$project_paymentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8036,6 +8049,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ProjectsScalarFieldEnum | ProjectsScalarFieldEnum[]
+  }
+
+  /**
+   * customers.projectPayments
+   */
+  export type customers$projectPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the project_payments
+     */
+    select?: project_paymentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the project_payments
+     */
+    omit?: project_paymentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: project_paymentsInclude<ExtArgs> | null
+    where?: project_paymentsWhereInput
+    orderBy?: project_paymentsOrderByWithRelationInput | project_paymentsOrderByWithRelationInput[]
+    cursor?: project_paymentsWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: Project_paymentsScalarFieldEnum | Project_paymentsScalarFieldEnum[]
   }
 
   /**
@@ -21841,6 +21878,7 @@ export namespace Prisma {
     id: string | null
     labourId: string | null
     projectId: string | null
+    projectName: string | null
     amount: Decimal | null
     type: string | null
     paymentMode: string | null
@@ -21853,6 +21891,7 @@ export namespace Prisma {
     id: string | null
     labourId: string | null
     projectId: string | null
+    projectName: string | null
     amount: Decimal | null
     type: string | null
     paymentMode: string | null
@@ -21865,6 +21904,7 @@ export namespace Prisma {
     id: number
     labourId: number
     projectId: number
+    projectName: number
     amount: number
     type: number
     paymentMode: number
@@ -21887,6 +21927,7 @@ export namespace Prisma {
     id?: true
     labourId?: true
     projectId?: true
+    projectName?: true
     amount?: true
     type?: true
     paymentMode?: true
@@ -21899,6 +21940,7 @@ export namespace Prisma {
     id?: true
     labourId?: true
     projectId?: true
+    projectName?: true
     amount?: true
     type?: true
     paymentMode?: true
@@ -21911,6 +21953,7 @@ export namespace Prisma {
     id?: true
     labourId?: true
     projectId?: true
+    projectName?: true
     amount?: true
     type?: true
     paymentMode?: true
@@ -22010,6 +22053,7 @@ export namespace Prisma {
     id: string
     labourId: string
     projectId: string | null
+    projectName: string | null
     amount: Decimal
     type: string
     paymentMode: string | null
@@ -22041,6 +22085,7 @@ export namespace Prisma {
     id?: boolean
     labourId?: boolean
     projectId?: boolean
+    projectName?: boolean
     amount?: boolean
     type?: boolean
     paymentMode?: boolean
@@ -22055,6 +22100,7 @@ export namespace Prisma {
     id?: boolean
     labourId?: boolean
     projectId?: boolean
+    projectName?: boolean
     amount?: boolean
     type?: boolean
     paymentMode?: boolean
@@ -22069,6 +22115,7 @@ export namespace Prisma {
     id?: boolean
     labourId?: boolean
     projectId?: boolean
+    projectName?: boolean
     amount?: boolean
     type?: boolean
     paymentMode?: boolean
@@ -22083,6 +22130,7 @@ export namespace Prisma {
     id?: boolean
     labourId?: boolean
     projectId?: boolean
+    projectName?: boolean
     amount?: boolean
     type?: boolean
     paymentMode?: boolean
@@ -22091,7 +22139,7 @@ export namespace Prisma {
     createdAt?: boolean
   }
 
-  export type labour_paymentsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "labourId" | "projectId" | "amount" | "type" | "paymentMode" | "paymentDate" | "remarks" | "createdAt", ExtArgs["result"]["labour_payments"]>
+  export type labour_paymentsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "labourId" | "projectId" | "projectName" | "amount" | "type" | "paymentMode" | "paymentDate" | "remarks" | "createdAt", ExtArgs["result"]["labour_payments"]>
   export type labour_paymentsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     labour?: boolean | laboursDefaultArgs<ExtArgs>
     project?: boolean | labour_payments$projectArgs<ExtArgs>
@@ -22115,6 +22163,7 @@ export namespace Prisma {
       id: string
       labourId: string
       projectId: string | null
+      projectName: string | null
       amount: Prisma.Decimal
       type: string
       paymentMode: string | null
@@ -22549,6 +22598,7 @@ export namespace Prisma {
     readonly id: FieldRef<"labour_payments", 'String'>
     readonly labourId: FieldRef<"labour_payments", 'String'>
     readonly projectId: FieldRef<"labour_payments", 'String'>
+    readonly projectName: FieldRef<"labour_payments", 'String'>
     readonly amount: FieldRef<"labour_payments", 'Decimal'>
     readonly type: FieldRef<"labour_payments", 'String'>
     readonly paymentMode: FieldRef<"labour_payments", 'String'>
@@ -25286,6 +25336,9 @@ export namespace Prisma {
   export type Project_paymentsMinAggregateOutputType = {
     id: string | null
     projectId: string | null
+    projectName: string | null
+    customerId: string | null
+    customerName: string | null
     amount: Decimal | null
     type: string | null
     paymentMode: string | null
@@ -25297,6 +25350,9 @@ export namespace Prisma {
   export type Project_paymentsMaxAggregateOutputType = {
     id: string | null
     projectId: string | null
+    projectName: string | null
+    customerId: string | null
+    customerName: string | null
     amount: Decimal | null
     type: string | null
     paymentMode: string | null
@@ -25308,6 +25364,9 @@ export namespace Prisma {
   export type Project_paymentsCountAggregateOutputType = {
     id: number
     projectId: number
+    projectName: number
+    customerId: number
+    customerName: number
     amount: number
     type: number
     paymentMode: number
@@ -25329,6 +25388,9 @@ export namespace Prisma {
   export type Project_paymentsMinAggregateInputType = {
     id?: true
     projectId?: true
+    projectName?: true
+    customerId?: true
+    customerName?: true
     amount?: true
     type?: true
     paymentMode?: true
@@ -25340,6 +25402,9 @@ export namespace Prisma {
   export type Project_paymentsMaxAggregateInputType = {
     id?: true
     projectId?: true
+    projectName?: true
+    customerId?: true
+    customerName?: true
     amount?: true
     type?: true
     paymentMode?: true
@@ -25351,6 +25416,9 @@ export namespace Prisma {
   export type Project_paymentsCountAggregateInputType = {
     id?: true
     projectId?: true
+    projectName?: true
+    customerId?: true
+    customerName?: true
     amount?: true
     type?: true
     paymentMode?: true
@@ -25448,7 +25516,10 @@ export namespace Prisma {
 
   export type Project_paymentsGroupByOutputType = {
     id: string
-    projectId: string
+    projectId: string | null
+    projectName: string | null
+    customerId: string | null
+    customerName: string | null
     amount: Decimal
     type: string
     paymentMode: string | null
@@ -25479,42 +25550,57 @@ export namespace Prisma {
   export type project_paymentsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     projectId?: boolean
+    projectName?: boolean
+    customerId?: boolean
+    customerName?: boolean
     amount?: boolean
     type?: boolean
     paymentMode?: boolean
     paymentDate?: boolean
     remarks?: boolean
     createdAt?: boolean
-    project?: boolean | projectsDefaultArgs<ExtArgs>
+    project?: boolean | project_payments$projectArgs<ExtArgs>
+    customer?: boolean | project_payments$customerArgs<ExtArgs>
   }, ExtArgs["result"]["project_payments"]>
 
   export type project_paymentsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     projectId?: boolean
+    projectName?: boolean
+    customerId?: boolean
+    customerName?: boolean
     amount?: boolean
     type?: boolean
     paymentMode?: boolean
     paymentDate?: boolean
     remarks?: boolean
     createdAt?: boolean
-    project?: boolean | projectsDefaultArgs<ExtArgs>
+    project?: boolean | project_payments$projectArgs<ExtArgs>
+    customer?: boolean | project_payments$customerArgs<ExtArgs>
   }, ExtArgs["result"]["project_payments"]>
 
   export type project_paymentsSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     projectId?: boolean
+    projectName?: boolean
+    customerId?: boolean
+    customerName?: boolean
     amount?: boolean
     type?: boolean
     paymentMode?: boolean
     paymentDate?: boolean
     remarks?: boolean
     createdAt?: boolean
-    project?: boolean | projectsDefaultArgs<ExtArgs>
+    project?: boolean | project_payments$projectArgs<ExtArgs>
+    customer?: boolean | project_payments$customerArgs<ExtArgs>
   }, ExtArgs["result"]["project_payments"]>
 
   export type project_paymentsSelectScalar = {
     id?: boolean
     projectId?: boolean
+    projectName?: boolean
+    customerId?: boolean
+    customerName?: boolean
     amount?: boolean
     type?: boolean
     paymentMode?: boolean
@@ -25523,25 +25609,32 @@ export namespace Prisma {
     createdAt?: boolean
   }
 
-  export type project_paymentsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "projectId" | "amount" | "type" | "paymentMode" | "paymentDate" | "remarks" | "createdAt", ExtArgs["result"]["project_payments"]>
+  export type project_paymentsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "projectId" | "projectName" | "customerId" | "customerName" | "amount" | "type" | "paymentMode" | "paymentDate" | "remarks" | "createdAt", ExtArgs["result"]["project_payments"]>
   export type project_paymentsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    project?: boolean | projectsDefaultArgs<ExtArgs>
+    project?: boolean | project_payments$projectArgs<ExtArgs>
+    customer?: boolean | project_payments$customerArgs<ExtArgs>
   }
   export type project_paymentsIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    project?: boolean | projectsDefaultArgs<ExtArgs>
+    project?: boolean | project_payments$projectArgs<ExtArgs>
+    customer?: boolean | project_payments$customerArgs<ExtArgs>
   }
   export type project_paymentsIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    project?: boolean | projectsDefaultArgs<ExtArgs>
+    project?: boolean | project_payments$projectArgs<ExtArgs>
+    customer?: boolean | project_payments$customerArgs<ExtArgs>
   }
 
   export type $project_paymentsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "project_payments"
     objects: {
-      project: Prisma.$projectsPayload<ExtArgs>
+      project: Prisma.$projectsPayload<ExtArgs> | null
+      customer: Prisma.$customersPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      projectId: string
+      projectId: string | null
+      projectName: string | null
+      customerId: string | null
+      customerName: string | null
       amount: Prisma.Decimal
       type: string
       paymentMode: string | null
@@ -25942,7 +26035,8 @@ export namespace Prisma {
    */
   export interface Prisma__project_paymentsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    project<T extends projectsDefaultArgs<ExtArgs> = {}>(args?: Subset<T, projectsDefaultArgs<ExtArgs>>): Prisma__projectsClient<$Result.GetResult<Prisma.$projectsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    project<T extends project_payments$projectArgs<ExtArgs> = {}>(args?: Subset<T, project_payments$projectArgs<ExtArgs>>): Prisma__projectsClient<$Result.GetResult<Prisma.$projectsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    customer<T extends project_payments$customerArgs<ExtArgs> = {}>(args?: Subset<T, project_payments$customerArgs<ExtArgs>>): Prisma__customersClient<$Result.GetResult<Prisma.$customersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -25974,6 +26068,9 @@ export namespace Prisma {
   interface project_paymentsFieldRefs {
     readonly id: FieldRef<"project_payments", 'String'>
     readonly projectId: FieldRef<"project_payments", 'String'>
+    readonly projectName: FieldRef<"project_payments", 'String'>
+    readonly customerId: FieldRef<"project_payments", 'String'>
+    readonly customerName: FieldRef<"project_payments", 'String'>
     readonly amount: FieldRef<"project_payments", 'Decimal'>
     readonly type: FieldRef<"project_payments", 'String'>
     readonly paymentMode: FieldRef<"project_payments", 'String'>
@@ -26378,6 +26475,44 @@ export namespace Prisma {
      * Limit how many project_payments to delete.
      */
     limit?: number
+  }
+
+  /**
+   * project_payments.project
+   */
+  export type project_payments$projectArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the projects
+     */
+    select?: projectsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the projects
+     */
+    omit?: projectsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: projectsInclude<ExtArgs> | null
+    where?: projectsWhereInput
+  }
+
+  /**
+   * project_payments.customer
+   */
+  export type project_payments$customerArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the customers
+     */
+    select?: customersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the customers
+     */
+    omit?: customersOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: customersInclude<ExtArgs> | null
+    where?: customersWhereInput
   }
 
   /**
@@ -27552,6 +27687,7 @@ export namespace Prisma {
     id: string | null
     contractorId: string | null
     projectId: string | null
+    projectName: string | null
     amount: Decimal | null
     type: string | null
     paymentMode: string | null
@@ -27564,6 +27700,7 @@ export namespace Prisma {
     id: string | null
     contractorId: string | null
     projectId: string | null
+    projectName: string | null
     amount: Decimal | null
     type: string | null
     paymentMode: string | null
@@ -27576,6 +27713,7 @@ export namespace Prisma {
     id: number
     contractorId: number
     projectId: number
+    projectName: number
     amount: number
     type: number
     paymentMode: number
@@ -27598,6 +27736,7 @@ export namespace Prisma {
     id?: true
     contractorId?: true
     projectId?: true
+    projectName?: true
     amount?: true
     type?: true
     paymentMode?: true
@@ -27610,6 +27749,7 @@ export namespace Prisma {
     id?: true
     contractorId?: true
     projectId?: true
+    projectName?: true
     amount?: true
     type?: true
     paymentMode?: true
@@ -27622,6 +27762,7 @@ export namespace Prisma {
     id?: true
     contractorId?: true
     projectId?: true
+    projectName?: true
     amount?: true
     type?: true
     paymentMode?: true
@@ -27721,6 +27862,7 @@ export namespace Prisma {
     id: string
     contractorId: string
     projectId: string | null
+    projectName: string | null
     amount: Decimal
     type: string
     paymentMode: string | null
@@ -27752,6 +27894,7 @@ export namespace Prisma {
     id?: boolean
     contractorId?: boolean
     projectId?: boolean
+    projectName?: boolean
     amount?: boolean
     type?: boolean
     paymentMode?: boolean
@@ -27766,6 +27909,7 @@ export namespace Prisma {
     id?: boolean
     contractorId?: boolean
     projectId?: boolean
+    projectName?: boolean
     amount?: boolean
     type?: boolean
     paymentMode?: boolean
@@ -27780,6 +27924,7 @@ export namespace Prisma {
     id?: boolean
     contractorId?: boolean
     projectId?: boolean
+    projectName?: boolean
     amount?: boolean
     type?: boolean
     paymentMode?: boolean
@@ -27794,6 +27939,7 @@ export namespace Prisma {
     id?: boolean
     contractorId?: boolean
     projectId?: boolean
+    projectName?: boolean
     amount?: boolean
     type?: boolean
     paymentMode?: boolean
@@ -27802,7 +27948,7 @@ export namespace Prisma {
     createdAt?: boolean
   }
 
-  export type contractor_paymentsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "contractorId" | "projectId" | "amount" | "type" | "paymentMode" | "paymentDate" | "remarks" | "createdAt", ExtArgs["result"]["contractor_payments"]>
+  export type contractor_paymentsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "contractorId" | "projectId" | "projectName" | "amount" | "type" | "paymentMode" | "paymentDate" | "remarks" | "createdAt", ExtArgs["result"]["contractor_payments"]>
   export type contractor_paymentsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     contractor?: boolean | contractorsDefaultArgs<ExtArgs>
     project?: boolean | contractor_payments$projectArgs<ExtArgs>
@@ -27826,6 +27972,7 @@ export namespace Prisma {
       id: string
       contractorId: string
       projectId: string | null
+      projectName: string | null
       amount: Prisma.Decimal
       type: string
       paymentMode: string | null
@@ -28260,6 +28407,7 @@ export namespace Prisma {
     readonly id: FieldRef<"contractor_payments", 'String'>
     readonly contractorId: FieldRef<"contractor_payments", 'String'>
     readonly projectId: FieldRef<"contractor_payments", 'String'>
+    readonly projectName: FieldRef<"contractor_payments", 'String'>
     readonly amount: FieldRef<"contractor_payments", 'Decimal'>
     readonly type: FieldRef<"contractor_payments", 'String'>
     readonly paymentMode: FieldRef<"contractor_payments", 'String'>
@@ -32326,6 +32474,7 @@ export namespace Prisma {
     id: 'id',
     labourId: 'labourId',
     projectId: 'projectId',
+    projectName: 'projectName',
     amount: 'amount',
     type: 'type',
     paymentMode: 'paymentMode',
@@ -32366,6 +32515,9 @@ export namespace Prisma {
   export const Project_paymentsScalarFieldEnum: {
     id: 'id',
     projectId: 'projectId',
+    projectName: 'projectName',
+    customerId: 'customerId',
+    customerName: 'customerName',
     amount: 'amount',
     type: 'type',
     paymentMode: 'paymentMode',
@@ -32394,6 +32546,7 @@ export namespace Prisma {
     id: 'id',
     contractorId: 'contractorId',
     projectId: 'projectId',
+    projectName: 'projectName',
     amount: 'amount',
     type: 'type',
     paymentMode: 'paymentMode',
@@ -32822,6 +32975,7 @@ export namespace Prisma {
     address?: StringNullableFilter<"customers"> | string | null
     createdAt?: DateTimeFilter<"customers"> | Date | string
     projects?: ProjectsListRelationFilter
+    projectPayments?: Project_paymentsListRelationFilter
   }
 
   export type customersOrderByWithRelationInput = {
@@ -32833,6 +32987,7 @@ export namespace Prisma {
     address?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     projects?: projectsOrderByRelationAggregateInput
+    projectPayments?: project_paymentsOrderByRelationAggregateInput
   }
 
   export type customersWhereUniqueInput = Prisma.AtLeast<{
@@ -32847,6 +33002,7 @@ export namespace Prisma {
     address?: StringNullableFilter<"customers"> | string | null
     createdAt?: DateTimeFilter<"customers"> | Date | string
     projects?: ProjectsListRelationFilter
+    projectPayments?: Project_paymentsListRelationFilter
   }, "id" | "name">
 
   export type customersOrderByWithAggregationInput = {
@@ -33744,6 +33900,7 @@ export namespace Prisma {
     id?: UuidFilter<"labour_payments"> | string
     labourId?: UuidFilter<"labour_payments"> | string
     projectId?: UuidNullableFilter<"labour_payments"> | string | null
+    projectName?: StringNullableFilter<"labour_payments"> | string | null
     amount?: DecimalFilter<"labour_payments"> | Decimal | DecimalJsLike | number | string
     type?: StringFilter<"labour_payments"> | string
     paymentMode?: StringNullableFilter<"labour_payments"> | string | null
@@ -33758,6 +33915,7 @@ export namespace Prisma {
     id?: SortOrder
     labourId?: SortOrder
     projectId?: SortOrderInput | SortOrder
+    projectName?: SortOrderInput | SortOrder
     amount?: SortOrder
     type?: SortOrder
     paymentMode?: SortOrderInput | SortOrder
@@ -33775,6 +33933,7 @@ export namespace Prisma {
     NOT?: labour_paymentsWhereInput | labour_paymentsWhereInput[]
     labourId?: UuidFilter<"labour_payments"> | string
     projectId?: UuidNullableFilter<"labour_payments"> | string | null
+    projectName?: StringNullableFilter<"labour_payments"> | string | null
     amount?: DecimalFilter<"labour_payments"> | Decimal | DecimalJsLike | number | string
     type?: StringFilter<"labour_payments"> | string
     paymentMode?: StringNullableFilter<"labour_payments"> | string | null
@@ -33789,6 +33948,7 @@ export namespace Prisma {
     id?: SortOrder
     labourId?: SortOrder
     projectId?: SortOrderInput | SortOrder
+    projectName?: SortOrderInput | SortOrder
     amount?: SortOrder
     type?: SortOrder
     paymentMode?: SortOrderInput | SortOrder
@@ -33809,6 +33969,7 @@ export namespace Prisma {
     id?: UuidWithAggregatesFilter<"labour_payments"> | string
     labourId?: UuidWithAggregatesFilter<"labour_payments"> | string
     projectId?: UuidNullableWithAggregatesFilter<"labour_payments"> | string | null
+    projectName?: StringNullableWithAggregatesFilter<"labour_payments"> | string | null
     amount?: DecimalWithAggregatesFilter<"labour_payments"> | Decimal | DecimalJsLike | number | string
     type?: StringWithAggregatesFilter<"labour_payments"> | string
     paymentMode?: StringNullableWithAggregatesFilter<"labour_payments"> | string | null
@@ -33962,19 +34123,26 @@ export namespace Prisma {
     OR?: project_paymentsWhereInput[]
     NOT?: project_paymentsWhereInput | project_paymentsWhereInput[]
     id?: UuidFilter<"project_payments"> | string
-    projectId?: UuidFilter<"project_payments"> | string
+    projectId?: UuidNullableFilter<"project_payments"> | string | null
+    projectName?: StringNullableFilter<"project_payments"> | string | null
+    customerId?: UuidNullableFilter<"project_payments"> | string | null
+    customerName?: StringNullableFilter<"project_payments"> | string | null
     amount?: DecimalFilter<"project_payments"> | Decimal | DecimalJsLike | number | string
     type?: StringFilter<"project_payments"> | string
     paymentMode?: StringNullableFilter<"project_payments"> | string | null
     paymentDate?: DateTimeFilter<"project_payments"> | Date | string
     remarks?: StringNullableFilter<"project_payments"> | string | null
     createdAt?: DateTimeFilter<"project_payments"> | Date | string
-    project?: XOR<ProjectsScalarRelationFilter, projectsWhereInput>
+    project?: XOR<ProjectsNullableScalarRelationFilter, projectsWhereInput> | null
+    customer?: XOR<CustomersNullableScalarRelationFilter, customersWhereInput> | null
   }
 
   export type project_paymentsOrderByWithRelationInput = {
     id?: SortOrder
-    projectId?: SortOrder
+    projectId?: SortOrderInput | SortOrder
+    projectName?: SortOrderInput | SortOrder
+    customerId?: SortOrderInput | SortOrder
+    customerName?: SortOrderInput | SortOrder
     amount?: SortOrder
     type?: SortOrder
     paymentMode?: SortOrderInput | SortOrder
@@ -33982,6 +34150,7 @@ export namespace Prisma {
     remarks?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     project?: projectsOrderByWithRelationInput
+    customer?: customersOrderByWithRelationInput
   }
 
   export type project_paymentsWhereUniqueInput = Prisma.AtLeast<{
@@ -33989,19 +34158,26 @@ export namespace Prisma {
     AND?: project_paymentsWhereInput | project_paymentsWhereInput[]
     OR?: project_paymentsWhereInput[]
     NOT?: project_paymentsWhereInput | project_paymentsWhereInput[]
-    projectId?: UuidFilter<"project_payments"> | string
+    projectId?: UuidNullableFilter<"project_payments"> | string | null
+    projectName?: StringNullableFilter<"project_payments"> | string | null
+    customerId?: UuidNullableFilter<"project_payments"> | string | null
+    customerName?: StringNullableFilter<"project_payments"> | string | null
     amount?: DecimalFilter<"project_payments"> | Decimal | DecimalJsLike | number | string
     type?: StringFilter<"project_payments"> | string
     paymentMode?: StringNullableFilter<"project_payments"> | string | null
     paymentDate?: DateTimeFilter<"project_payments"> | Date | string
     remarks?: StringNullableFilter<"project_payments"> | string | null
     createdAt?: DateTimeFilter<"project_payments"> | Date | string
-    project?: XOR<ProjectsScalarRelationFilter, projectsWhereInput>
+    project?: XOR<ProjectsNullableScalarRelationFilter, projectsWhereInput> | null
+    customer?: XOR<CustomersNullableScalarRelationFilter, customersWhereInput> | null
   }, "id">
 
   export type project_paymentsOrderByWithAggregationInput = {
     id?: SortOrder
-    projectId?: SortOrder
+    projectId?: SortOrderInput | SortOrder
+    projectName?: SortOrderInput | SortOrder
+    customerId?: SortOrderInput | SortOrder
+    customerName?: SortOrderInput | SortOrder
     amount?: SortOrder
     type?: SortOrder
     paymentMode?: SortOrderInput | SortOrder
@@ -34020,7 +34196,10 @@ export namespace Prisma {
     OR?: project_paymentsScalarWhereWithAggregatesInput[]
     NOT?: project_paymentsScalarWhereWithAggregatesInput | project_paymentsScalarWhereWithAggregatesInput[]
     id?: UuidWithAggregatesFilter<"project_payments"> | string
-    projectId?: UuidWithAggregatesFilter<"project_payments"> | string
+    projectId?: UuidNullableWithAggregatesFilter<"project_payments"> | string | null
+    projectName?: StringNullableWithAggregatesFilter<"project_payments"> | string | null
+    customerId?: UuidNullableWithAggregatesFilter<"project_payments"> | string | null
+    customerName?: StringNullableWithAggregatesFilter<"project_payments"> | string | null
     amount?: DecimalWithAggregatesFilter<"project_payments"> | Decimal | DecimalJsLike | number | string
     type?: StringWithAggregatesFilter<"project_payments"> | string
     paymentMode?: StringNullableWithAggregatesFilter<"project_payments"> | string | null
@@ -34104,6 +34283,7 @@ export namespace Prisma {
     id?: UuidFilter<"contractor_payments"> | string
     contractorId?: UuidFilter<"contractor_payments"> | string
     projectId?: UuidNullableFilter<"contractor_payments"> | string | null
+    projectName?: StringNullableFilter<"contractor_payments"> | string | null
     amount?: DecimalFilter<"contractor_payments"> | Decimal | DecimalJsLike | number | string
     type?: StringFilter<"contractor_payments"> | string
     paymentMode?: StringNullableFilter<"contractor_payments"> | string | null
@@ -34118,6 +34298,7 @@ export namespace Prisma {
     id?: SortOrder
     contractorId?: SortOrder
     projectId?: SortOrderInput | SortOrder
+    projectName?: SortOrderInput | SortOrder
     amount?: SortOrder
     type?: SortOrder
     paymentMode?: SortOrderInput | SortOrder
@@ -34135,6 +34316,7 @@ export namespace Prisma {
     NOT?: contractor_paymentsWhereInput | contractor_paymentsWhereInput[]
     contractorId?: UuidFilter<"contractor_payments"> | string
     projectId?: UuidNullableFilter<"contractor_payments"> | string | null
+    projectName?: StringNullableFilter<"contractor_payments"> | string | null
     amount?: DecimalFilter<"contractor_payments"> | Decimal | DecimalJsLike | number | string
     type?: StringFilter<"contractor_payments"> | string
     paymentMode?: StringNullableFilter<"contractor_payments"> | string | null
@@ -34149,6 +34331,7 @@ export namespace Prisma {
     id?: SortOrder
     contractorId?: SortOrder
     projectId?: SortOrderInput | SortOrder
+    projectName?: SortOrderInput | SortOrder
     amount?: SortOrder
     type?: SortOrder
     paymentMode?: SortOrderInput | SortOrder
@@ -34169,6 +34352,7 @@ export namespace Prisma {
     id?: UuidWithAggregatesFilter<"contractor_payments"> | string
     contractorId?: UuidWithAggregatesFilter<"contractor_payments"> | string
     projectId?: UuidNullableWithAggregatesFilter<"contractor_payments"> | string | null
+    projectName?: StringNullableWithAggregatesFilter<"contractor_payments"> | string | null
     amount?: DecimalWithAggregatesFilter<"contractor_payments"> | Decimal | DecimalJsLike | number | string
     type?: StringWithAggregatesFilter<"contractor_payments"> | string
     paymentMode?: StringNullableWithAggregatesFilter<"contractor_payments"> | string | null
@@ -34622,6 +34806,7 @@ export namespace Prisma {
     address?: string | null
     createdAt?: Date | string
     projects?: projectsCreateNestedManyWithoutCustomerInput
+    projectPayments?: project_paymentsCreateNestedManyWithoutCustomerInput
   }
 
   export type customersUncheckedCreateInput = {
@@ -34633,6 +34818,7 @@ export namespace Prisma {
     address?: string | null
     createdAt?: Date | string
     projects?: projectsUncheckedCreateNestedManyWithoutCustomerInput
+    projectPayments?: project_paymentsUncheckedCreateNestedManyWithoutCustomerInput
   }
 
   export type customersUpdateInput = {
@@ -34644,6 +34830,7 @@ export namespace Prisma {
     address?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     projects?: projectsUpdateManyWithoutCustomerNestedInput
+    projectPayments?: project_paymentsUpdateManyWithoutCustomerNestedInput
   }
 
   export type customersUncheckedUpdateInput = {
@@ -34655,6 +34842,7 @@ export namespace Prisma {
     address?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     projects?: projectsUncheckedUpdateManyWithoutCustomerNestedInput
+    projectPayments?: project_paymentsUncheckedUpdateManyWithoutCustomerNestedInput
   }
 
   export type customersCreateManyInput = {
@@ -35603,6 +35791,7 @@ export namespace Prisma {
 
   export type labour_paymentsCreateInput = {
     id?: string
+    projectName?: string | null
     amount: Decimal | DecimalJsLike | number | string
     type?: string
     paymentMode?: string | null
@@ -35617,6 +35806,7 @@ export namespace Prisma {
     id?: string
     labourId: string
     projectId?: string | null
+    projectName?: string | null
     amount: Decimal | DecimalJsLike | number | string
     type?: string
     paymentMode?: string | null
@@ -35627,6 +35817,7 @@ export namespace Prisma {
 
   export type labour_paymentsUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     type?: StringFieldUpdateOperationsInput | string
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -35641,6 +35832,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     labourId?: StringFieldUpdateOperationsInput | string
     projectId?: NullableStringFieldUpdateOperationsInput | string | null
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     type?: StringFieldUpdateOperationsInput | string
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -35653,6 +35845,7 @@ export namespace Prisma {
     id?: string
     labourId: string
     projectId?: string | null
+    projectName?: string | null
     amount: Decimal | DecimalJsLike | number | string
     type?: string
     paymentMode?: string | null
@@ -35663,6 +35856,7 @@ export namespace Prisma {
 
   export type labour_paymentsUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     type?: StringFieldUpdateOperationsInput | string
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -35675,6 +35869,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     labourId?: StringFieldUpdateOperationsInput | string
     projectId?: NullableStringFieldUpdateOperationsInput | string | null
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     type?: StringFieldUpdateOperationsInput | string
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -35821,18 +36016,24 @@ export namespace Prisma {
 
   export type project_paymentsCreateInput = {
     id?: string
+    projectName?: string | null
+    customerName?: string | null
     amount: Decimal | DecimalJsLike | number | string
     type?: string
     paymentMode?: string | null
     paymentDate?: Date | string
     remarks?: string | null
     createdAt?: Date | string
-    project: projectsCreateNestedOneWithoutProjectPaymentsInput
+    project?: projectsCreateNestedOneWithoutProjectPaymentsInput
+    customer?: customersCreateNestedOneWithoutProjectPaymentsInput
   }
 
   export type project_paymentsUncheckedCreateInput = {
     id?: string
-    projectId: string
+    projectId?: string | null
+    projectName?: string | null
+    customerId?: string | null
+    customerName?: string | null
     amount: Decimal | DecimalJsLike | number | string
     type?: string
     paymentMode?: string | null
@@ -35843,18 +36044,24 @@ export namespace Prisma {
 
   export type project_paymentsUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
+    customerName?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     type?: StringFieldUpdateOperationsInput | string
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
     paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
     remarks?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    project?: projectsUpdateOneRequiredWithoutProjectPaymentsNestedInput
+    project?: projectsUpdateOneWithoutProjectPaymentsNestedInput
+    customer?: customersUpdateOneWithoutProjectPaymentsNestedInput
   }
 
   export type project_paymentsUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    projectId?: StringFieldUpdateOperationsInput | string
+    projectId?: NullableStringFieldUpdateOperationsInput | string | null
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
+    customerId?: NullableStringFieldUpdateOperationsInput | string | null
+    customerName?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     type?: StringFieldUpdateOperationsInput | string
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -35865,7 +36072,10 @@ export namespace Prisma {
 
   export type project_paymentsCreateManyInput = {
     id?: string
-    projectId: string
+    projectId?: string | null
+    projectName?: string | null
+    customerId?: string | null
+    customerName?: string | null
     amount: Decimal | DecimalJsLike | number | string
     type?: string
     paymentMode?: string | null
@@ -35876,6 +36086,8 @@ export namespace Prisma {
 
   export type project_paymentsUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
+    customerName?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     type?: StringFieldUpdateOperationsInput | string
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -35886,7 +36098,10 @@ export namespace Prisma {
 
   export type project_paymentsUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    projectId?: StringFieldUpdateOperationsInput | string
+    projectId?: NullableStringFieldUpdateOperationsInput | string | null
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
+    customerId?: NullableStringFieldUpdateOperationsInput | string | null
+    customerName?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     type?: StringFieldUpdateOperationsInput | string
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -35975,6 +36190,7 @@ export namespace Prisma {
 
   export type contractor_paymentsCreateInput = {
     id?: string
+    projectName?: string | null
     amount: Decimal | DecimalJsLike | number | string
     type?: string
     paymentMode?: string | null
@@ -35989,6 +36205,7 @@ export namespace Prisma {
     id?: string
     contractorId: string
     projectId?: string | null
+    projectName?: string | null
     amount: Decimal | DecimalJsLike | number | string
     type?: string
     paymentMode?: string | null
@@ -35999,6 +36216,7 @@ export namespace Prisma {
 
   export type contractor_paymentsUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     type?: StringFieldUpdateOperationsInput | string
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -36013,6 +36231,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     contractorId?: StringFieldUpdateOperationsInput | string
     projectId?: NullableStringFieldUpdateOperationsInput | string | null
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     type?: StringFieldUpdateOperationsInput | string
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -36025,6 +36244,7 @@ export namespace Prisma {
     id?: string
     contractorId: string
     projectId?: string | null
+    projectName?: string | null
     amount: Decimal | DecimalJsLike | number | string
     type?: string
     paymentMode?: string | null
@@ -36035,6 +36255,7 @@ export namespace Prisma {
 
   export type contractor_paymentsUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     type?: StringFieldUpdateOperationsInput | string
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -36047,6 +36268,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     contractorId?: StringFieldUpdateOperationsInput | string
     projectId?: NullableStringFieldUpdateOperationsInput | string | null
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     type?: StringFieldUpdateOperationsInput | string
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -36590,6 +36812,16 @@ export namespace Prisma {
     access?: SortOrder
   }
 
+  export type Project_paymentsListRelationFilter = {
+    every?: project_paymentsWhereInput
+    some?: project_paymentsWhereInput
+    none?: project_paymentsWhereInput
+  }
+
+  export type project_paymentsOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type customersCountOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
@@ -36887,12 +37119,6 @@ export namespace Prisma {
     none?: labour_paymentsWhereInput
   }
 
-  export type Project_paymentsListRelationFilter = {
-    every?: project_paymentsWhereInput
-    some?: project_paymentsWhereInput
-    none?: project_paymentsWhereInput
-  }
-
   export type Contractor_paymentsListRelationFilter = {
     every?: contractor_paymentsWhereInput
     some?: contractor_paymentsWhereInput
@@ -36920,10 +37146,6 @@ export namespace Prisma {
   }
 
   export type labour_paymentsOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type project_paymentsOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -37413,6 +37635,7 @@ export namespace Prisma {
     id?: SortOrder
     labourId?: SortOrder
     projectId?: SortOrder
+    projectName?: SortOrder
     amount?: SortOrder
     type?: SortOrder
     paymentMode?: SortOrder
@@ -37429,6 +37652,7 @@ export namespace Prisma {
     id?: SortOrder
     labourId?: SortOrder
     projectId?: SortOrder
+    projectName?: SortOrder
     amount?: SortOrder
     type?: SortOrder
     paymentMode?: SortOrder
@@ -37441,6 +37665,7 @@ export namespace Prisma {
     id?: SortOrder
     labourId?: SortOrder
     projectId?: SortOrder
+    projectName?: SortOrder
     amount?: SortOrder
     type?: SortOrder
     paymentMode?: SortOrder
@@ -37541,6 +37766,9 @@ export namespace Prisma {
   export type project_paymentsCountOrderByAggregateInput = {
     id?: SortOrder
     projectId?: SortOrder
+    projectName?: SortOrder
+    customerId?: SortOrder
+    customerName?: SortOrder
     amount?: SortOrder
     type?: SortOrder
     paymentMode?: SortOrder
@@ -37556,6 +37784,9 @@ export namespace Prisma {
   export type project_paymentsMaxOrderByAggregateInput = {
     id?: SortOrder
     projectId?: SortOrder
+    projectName?: SortOrder
+    customerId?: SortOrder
+    customerName?: SortOrder
     amount?: SortOrder
     type?: SortOrder
     paymentMode?: SortOrder
@@ -37567,6 +37798,9 @@ export namespace Prisma {
   export type project_paymentsMinOrderByAggregateInput = {
     id?: SortOrder
     projectId?: SortOrder
+    projectName?: SortOrder
+    customerId?: SortOrder
+    customerName?: SortOrder
     amount?: SortOrder
     type?: SortOrder
     paymentMode?: SortOrder
@@ -37618,6 +37852,7 @@ export namespace Prisma {
     id?: SortOrder
     contractorId?: SortOrder
     projectId?: SortOrder
+    projectName?: SortOrder
     amount?: SortOrder
     type?: SortOrder
     paymentMode?: SortOrder
@@ -37634,6 +37869,7 @@ export namespace Prisma {
     id?: SortOrder
     contractorId?: SortOrder
     projectId?: SortOrder
+    projectName?: SortOrder
     amount?: SortOrder
     type?: SortOrder
     paymentMode?: SortOrder
@@ -37646,6 +37882,7 @@ export namespace Prisma {
     id?: SortOrder
     contractorId?: SortOrder
     projectId?: SortOrder
+    projectName?: SortOrder
     amount?: SortOrder
     type?: SortOrder
     paymentMode?: SortOrder
@@ -38080,11 +38317,25 @@ export namespace Prisma {
     connect?: projectsWhereUniqueInput | projectsWhereUniqueInput[]
   }
 
+  export type project_paymentsCreateNestedManyWithoutCustomerInput = {
+    create?: XOR<project_paymentsCreateWithoutCustomerInput, project_paymentsUncheckedCreateWithoutCustomerInput> | project_paymentsCreateWithoutCustomerInput[] | project_paymentsUncheckedCreateWithoutCustomerInput[]
+    connectOrCreate?: project_paymentsCreateOrConnectWithoutCustomerInput | project_paymentsCreateOrConnectWithoutCustomerInput[]
+    createMany?: project_paymentsCreateManyCustomerInputEnvelope
+    connect?: project_paymentsWhereUniqueInput | project_paymentsWhereUniqueInput[]
+  }
+
   export type projectsUncheckedCreateNestedManyWithoutCustomerInput = {
     create?: XOR<projectsCreateWithoutCustomerInput, projectsUncheckedCreateWithoutCustomerInput> | projectsCreateWithoutCustomerInput[] | projectsUncheckedCreateWithoutCustomerInput[]
     connectOrCreate?: projectsCreateOrConnectWithoutCustomerInput | projectsCreateOrConnectWithoutCustomerInput[]
     createMany?: projectsCreateManyCustomerInputEnvelope
     connect?: projectsWhereUniqueInput | projectsWhereUniqueInput[]
+  }
+
+  export type project_paymentsUncheckedCreateNestedManyWithoutCustomerInput = {
+    create?: XOR<project_paymentsCreateWithoutCustomerInput, project_paymentsUncheckedCreateWithoutCustomerInput> | project_paymentsCreateWithoutCustomerInput[] | project_paymentsUncheckedCreateWithoutCustomerInput[]
+    connectOrCreate?: project_paymentsCreateOrConnectWithoutCustomerInput | project_paymentsCreateOrConnectWithoutCustomerInput[]
+    createMany?: project_paymentsCreateManyCustomerInputEnvelope
+    connect?: project_paymentsWhereUniqueInput | project_paymentsWhereUniqueInput[]
   }
 
   export type projectsUpdateManyWithoutCustomerNestedInput = {
@@ -38101,6 +38352,20 @@ export namespace Prisma {
     deleteMany?: projectsScalarWhereInput | projectsScalarWhereInput[]
   }
 
+  export type project_paymentsUpdateManyWithoutCustomerNestedInput = {
+    create?: XOR<project_paymentsCreateWithoutCustomerInput, project_paymentsUncheckedCreateWithoutCustomerInput> | project_paymentsCreateWithoutCustomerInput[] | project_paymentsUncheckedCreateWithoutCustomerInput[]
+    connectOrCreate?: project_paymentsCreateOrConnectWithoutCustomerInput | project_paymentsCreateOrConnectWithoutCustomerInput[]
+    upsert?: project_paymentsUpsertWithWhereUniqueWithoutCustomerInput | project_paymentsUpsertWithWhereUniqueWithoutCustomerInput[]
+    createMany?: project_paymentsCreateManyCustomerInputEnvelope
+    set?: project_paymentsWhereUniqueInput | project_paymentsWhereUniqueInput[]
+    disconnect?: project_paymentsWhereUniqueInput | project_paymentsWhereUniqueInput[]
+    delete?: project_paymentsWhereUniqueInput | project_paymentsWhereUniqueInput[]
+    connect?: project_paymentsWhereUniqueInput | project_paymentsWhereUniqueInput[]
+    update?: project_paymentsUpdateWithWhereUniqueWithoutCustomerInput | project_paymentsUpdateWithWhereUniqueWithoutCustomerInput[]
+    updateMany?: project_paymentsUpdateManyWithWhereWithoutCustomerInput | project_paymentsUpdateManyWithWhereWithoutCustomerInput[]
+    deleteMany?: project_paymentsScalarWhereInput | project_paymentsScalarWhereInput[]
+  }
+
   export type projectsUncheckedUpdateManyWithoutCustomerNestedInput = {
     create?: XOR<projectsCreateWithoutCustomerInput, projectsUncheckedCreateWithoutCustomerInput> | projectsCreateWithoutCustomerInput[] | projectsUncheckedCreateWithoutCustomerInput[]
     connectOrCreate?: projectsCreateOrConnectWithoutCustomerInput | projectsCreateOrConnectWithoutCustomerInput[]
@@ -38113,6 +38378,20 @@ export namespace Prisma {
     update?: projectsUpdateWithWhereUniqueWithoutCustomerInput | projectsUpdateWithWhereUniqueWithoutCustomerInput[]
     updateMany?: projectsUpdateManyWithWhereWithoutCustomerInput | projectsUpdateManyWithWhereWithoutCustomerInput[]
     deleteMany?: projectsScalarWhereInput | projectsScalarWhereInput[]
+  }
+
+  export type project_paymentsUncheckedUpdateManyWithoutCustomerNestedInput = {
+    create?: XOR<project_paymentsCreateWithoutCustomerInput, project_paymentsUncheckedCreateWithoutCustomerInput> | project_paymentsCreateWithoutCustomerInput[] | project_paymentsUncheckedCreateWithoutCustomerInput[]
+    connectOrCreate?: project_paymentsCreateOrConnectWithoutCustomerInput | project_paymentsCreateOrConnectWithoutCustomerInput[]
+    upsert?: project_paymentsUpsertWithWhereUniqueWithoutCustomerInput | project_paymentsUpsertWithWhereUniqueWithoutCustomerInput[]
+    createMany?: project_paymentsCreateManyCustomerInputEnvelope
+    set?: project_paymentsWhereUniqueInput | project_paymentsWhereUniqueInput[]
+    disconnect?: project_paymentsWhereUniqueInput | project_paymentsWhereUniqueInput[]
+    delete?: project_paymentsWhereUniqueInput | project_paymentsWhereUniqueInput[]
+    connect?: project_paymentsWhereUniqueInput | project_paymentsWhereUniqueInput[]
+    update?: project_paymentsUpdateWithWhereUniqueWithoutCustomerInput | project_paymentsUpdateWithWhereUniqueWithoutCustomerInput[]
+    updateMany?: project_paymentsUpdateManyWithWhereWithoutCustomerInput | project_paymentsUpdateManyWithWhereWithoutCustomerInput[]
+    deleteMany?: project_paymentsScalarWhereInput | project_paymentsScalarWhereInput[]
   }
 
   export type productsCreateNestedManyWithoutBrandInput = {
@@ -39179,12 +39458,30 @@ export namespace Prisma {
     connect?: projectsWhereUniqueInput
   }
 
-  export type projectsUpdateOneRequiredWithoutProjectPaymentsNestedInput = {
+  export type customersCreateNestedOneWithoutProjectPaymentsInput = {
+    create?: XOR<customersCreateWithoutProjectPaymentsInput, customersUncheckedCreateWithoutProjectPaymentsInput>
+    connectOrCreate?: customersCreateOrConnectWithoutProjectPaymentsInput
+    connect?: customersWhereUniqueInput
+  }
+
+  export type projectsUpdateOneWithoutProjectPaymentsNestedInput = {
     create?: XOR<projectsCreateWithoutProjectPaymentsInput, projectsUncheckedCreateWithoutProjectPaymentsInput>
     connectOrCreate?: projectsCreateOrConnectWithoutProjectPaymentsInput
     upsert?: projectsUpsertWithoutProjectPaymentsInput
+    disconnect?: projectsWhereInput | boolean
+    delete?: projectsWhereInput | boolean
     connect?: projectsWhereUniqueInput
     update?: XOR<XOR<projectsUpdateToOneWithWhereWithoutProjectPaymentsInput, projectsUpdateWithoutProjectPaymentsInput>, projectsUncheckedUpdateWithoutProjectPaymentsInput>
+  }
+
+  export type customersUpdateOneWithoutProjectPaymentsNestedInput = {
+    create?: XOR<customersCreateWithoutProjectPaymentsInput, customersUncheckedCreateWithoutProjectPaymentsInput>
+    connectOrCreate?: customersCreateOrConnectWithoutProjectPaymentsInput
+    upsert?: customersUpsertWithoutProjectPaymentsInput
+    disconnect?: customersWhereInput | boolean
+    delete?: customersWhereInput | boolean
+    connect?: customersWhereUniqueInput
+    update?: XOR<XOR<customersUpdateToOneWithWhereWithoutProjectPaymentsInput, customersUpdateWithoutProjectPaymentsInput>, customersUncheckedUpdateWithoutProjectPaymentsInput>
   }
 
   export type contractor_paymentsCreateNestedManyWithoutContractorInput = {
@@ -40340,6 +40637,42 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type project_paymentsCreateWithoutCustomerInput = {
+    id?: string
+    projectName?: string | null
+    customerName?: string | null
+    amount: Decimal | DecimalJsLike | number | string
+    type?: string
+    paymentMode?: string | null
+    paymentDate?: Date | string
+    remarks?: string | null
+    createdAt?: Date | string
+    project?: projectsCreateNestedOneWithoutProjectPaymentsInput
+  }
+
+  export type project_paymentsUncheckedCreateWithoutCustomerInput = {
+    id?: string
+    projectId?: string | null
+    projectName?: string | null
+    customerName?: string | null
+    amount: Decimal | DecimalJsLike | number | string
+    type?: string
+    paymentMode?: string | null
+    paymentDate?: Date | string
+    remarks?: string | null
+    createdAt?: Date | string
+  }
+
+  export type project_paymentsCreateOrConnectWithoutCustomerInput = {
+    where: project_paymentsWhereUniqueInput
+    create: XOR<project_paymentsCreateWithoutCustomerInput, project_paymentsUncheckedCreateWithoutCustomerInput>
+  }
+
+  export type project_paymentsCreateManyCustomerInputEnvelope = {
+    data: project_paymentsCreateManyCustomerInput | project_paymentsCreateManyCustomerInput[]
+    skipDuplicates?: boolean
+  }
+
   export type projectsUpsertWithWhereUniqueWithoutCustomerInput = {
     where: projectsWhereUniqueInput
     update: XOR<projectsUpdateWithoutCustomerInput, projectsUncheckedUpdateWithoutCustomerInput>
@@ -40354,6 +40687,39 @@ export namespace Prisma {
   export type projectsUpdateManyWithWhereWithoutCustomerInput = {
     where: projectsScalarWhereInput
     data: XOR<projectsUpdateManyMutationInput, projectsUncheckedUpdateManyWithoutCustomerInput>
+  }
+
+  export type project_paymentsUpsertWithWhereUniqueWithoutCustomerInput = {
+    where: project_paymentsWhereUniqueInput
+    update: XOR<project_paymentsUpdateWithoutCustomerInput, project_paymentsUncheckedUpdateWithoutCustomerInput>
+    create: XOR<project_paymentsCreateWithoutCustomerInput, project_paymentsUncheckedCreateWithoutCustomerInput>
+  }
+
+  export type project_paymentsUpdateWithWhereUniqueWithoutCustomerInput = {
+    where: project_paymentsWhereUniqueInput
+    data: XOR<project_paymentsUpdateWithoutCustomerInput, project_paymentsUncheckedUpdateWithoutCustomerInput>
+  }
+
+  export type project_paymentsUpdateManyWithWhereWithoutCustomerInput = {
+    where: project_paymentsScalarWhereInput
+    data: XOR<project_paymentsUpdateManyMutationInput, project_paymentsUncheckedUpdateManyWithoutCustomerInput>
+  }
+
+  export type project_paymentsScalarWhereInput = {
+    AND?: project_paymentsScalarWhereInput | project_paymentsScalarWhereInput[]
+    OR?: project_paymentsScalarWhereInput[]
+    NOT?: project_paymentsScalarWhereInput | project_paymentsScalarWhereInput[]
+    id?: UuidFilter<"project_payments"> | string
+    projectId?: UuidNullableFilter<"project_payments"> | string | null
+    projectName?: StringNullableFilter<"project_payments"> | string | null
+    customerId?: UuidNullableFilter<"project_payments"> | string | null
+    customerName?: StringNullableFilter<"project_payments"> | string | null
+    amount?: DecimalFilter<"project_payments"> | Decimal | DecimalJsLike | number | string
+    type?: StringFilter<"project_payments"> | string
+    paymentMode?: StringNullableFilter<"project_payments"> | string | null
+    paymentDate?: DateTimeFilter<"project_payments"> | Date | string
+    remarks?: StringNullableFilter<"project_payments"> | string | null
+    createdAt?: DateTimeFilter<"project_payments"> | Date | string
   }
 
   export type productsCreateWithoutBrandInput = {
@@ -40708,6 +41074,7 @@ export namespace Prisma {
     alternatePhonenumber?: string | null
     address?: string | null
     createdAt?: Date | string
+    projectPayments?: project_paymentsCreateNestedManyWithoutCustomerInput
   }
 
   export type customersUncheckedCreateWithoutProjectsInput = {
@@ -40718,6 +41085,7 @@ export namespace Prisma {
     alternatePhonenumber?: string | null
     address?: string | null
     createdAt?: Date | string
+    projectPayments?: project_paymentsUncheckedCreateNestedManyWithoutCustomerInput
   }
 
   export type customersCreateOrConnectWithoutProjectsInput = {
@@ -40881,6 +41249,7 @@ export namespace Prisma {
 
   export type labour_paymentsCreateWithoutProjectInput = {
     id?: string
+    projectName?: string | null
     amount: Decimal | DecimalJsLike | number | string
     type?: string
     paymentMode?: string | null
@@ -40893,6 +41262,7 @@ export namespace Prisma {
   export type labour_paymentsUncheckedCreateWithoutProjectInput = {
     id?: string
     labourId: string
+    projectName?: string | null
     amount: Decimal | DecimalJsLike | number | string
     type?: string
     paymentMode?: string | null
@@ -40969,16 +41339,22 @@ export namespace Prisma {
 
   export type project_paymentsCreateWithoutProjectInput = {
     id?: string
+    projectName?: string | null
+    customerName?: string | null
     amount: Decimal | DecimalJsLike | number | string
     type?: string
     paymentMode?: string | null
     paymentDate?: Date | string
     remarks?: string | null
     createdAt?: Date | string
+    customer?: customersCreateNestedOneWithoutProjectPaymentsInput
   }
 
   export type project_paymentsUncheckedCreateWithoutProjectInput = {
     id?: string
+    projectName?: string | null
+    customerId?: string | null
+    customerName?: string | null
     amount: Decimal | DecimalJsLike | number | string
     type?: string
     paymentMode?: string | null
@@ -40999,6 +41375,7 @@ export namespace Prisma {
 
   export type contractor_paymentsCreateWithoutProjectInput = {
     id?: string
+    projectName?: string | null
     amount: Decimal | DecimalJsLike | number | string
     type?: string
     paymentMode?: string | null
@@ -41011,6 +41388,7 @@ export namespace Prisma {
   export type contractor_paymentsUncheckedCreateWithoutProjectInput = {
     id?: string
     contractorId: string
+    projectName?: string | null
     amount: Decimal | DecimalJsLike | number | string
     type?: string
     paymentMode?: string | null
@@ -41155,6 +41533,7 @@ export namespace Prisma {
     alternatePhonenumber?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    projectPayments?: project_paymentsUpdateManyWithoutCustomerNestedInput
   }
 
   export type customersUncheckedUpdateWithoutProjectsInput = {
@@ -41165,6 +41544,7 @@ export namespace Prisma {
     alternatePhonenumber?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    projectPayments?: project_paymentsUncheckedUpdateManyWithoutCustomerNestedInput
   }
 
   export type interiorsUpsertWithoutProjectsInput = {
@@ -41343,6 +41723,7 @@ export namespace Prisma {
     id?: UuidFilter<"labour_payments"> | string
     labourId?: UuidFilter<"labour_payments"> | string
     projectId?: UuidNullableFilter<"labour_payments"> | string | null
+    projectName?: StringNullableFilter<"labour_payments"> | string | null
     amount?: DecimalFilter<"labour_payments"> | Decimal | DecimalJsLike | number | string
     type?: StringFilter<"labour_payments"> | string
     paymentMode?: StringNullableFilter<"labour_payments"> | string | null
@@ -41399,20 +41780,6 @@ export namespace Prisma {
     data: XOR<project_paymentsUpdateManyMutationInput, project_paymentsUncheckedUpdateManyWithoutProjectInput>
   }
 
-  export type project_paymentsScalarWhereInput = {
-    AND?: project_paymentsScalarWhereInput | project_paymentsScalarWhereInput[]
-    OR?: project_paymentsScalarWhereInput[]
-    NOT?: project_paymentsScalarWhereInput | project_paymentsScalarWhereInput[]
-    id?: UuidFilter<"project_payments"> | string
-    projectId?: UuidFilter<"project_payments"> | string
-    amount?: DecimalFilter<"project_payments"> | Decimal | DecimalJsLike | number | string
-    type?: StringFilter<"project_payments"> | string
-    paymentMode?: StringNullableFilter<"project_payments"> | string | null
-    paymentDate?: DateTimeFilter<"project_payments"> | Date | string
-    remarks?: StringNullableFilter<"project_payments"> | string | null
-    createdAt?: DateTimeFilter<"project_payments"> | Date | string
-  }
-
   export type contractor_paymentsUpsertWithWhereUniqueWithoutProjectInput = {
     where: contractor_paymentsWhereUniqueInput
     update: XOR<contractor_paymentsUpdateWithoutProjectInput, contractor_paymentsUncheckedUpdateWithoutProjectInput>
@@ -41436,6 +41803,7 @@ export namespace Prisma {
     id?: UuidFilter<"contractor_payments"> | string
     contractorId?: UuidFilter<"contractor_payments"> | string
     projectId?: UuidNullableFilter<"contractor_payments"> | string | null
+    projectName?: StringNullableFilter<"contractor_payments"> | string | null
     amount?: DecimalFilter<"contractor_payments"> | Decimal | DecimalJsLike | number | string
     type?: StringFilter<"contractor_payments"> | string
     paymentMode?: StringNullableFilter<"contractor_payments"> | string | null
@@ -41957,6 +42325,7 @@ export namespace Prisma {
 
   export type labour_paymentsCreateWithoutLabourInput = {
     id?: string
+    projectName?: string | null
     amount: Decimal | DecimalJsLike | number | string
     type?: string
     paymentMode?: string | null
@@ -41969,6 +42338,7 @@ export namespace Prisma {
   export type labour_paymentsUncheckedCreateWithoutLabourInput = {
     id?: string
     projectId?: string | null
+    projectName?: string | null
     amount: Decimal | DecimalJsLike | number | string
     type?: string
     paymentMode?: string | null
@@ -42914,6 +43284,33 @@ export namespace Prisma {
     create: XOR<projectsCreateWithoutProjectPaymentsInput, projectsUncheckedCreateWithoutProjectPaymentsInput>
   }
 
+  export type customersCreateWithoutProjectPaymentsInput = {
+    id?: string
+    name: string
+    email?: string | null
+    phonenumber?: string | null
+    alternatePhonenumber?: string | null
+    address?: string | null
+    createdAt?: Date | string
+    projects?: projectsCreateNestedManyWithoutCustomerInput
+  }
+
+  export type customersUncheckedCreateWithoutProjectPaymentsInput = {
+    id?: string
+    name: string
+    email?: string | null
+    phonenumber?: string | null
+    alternatePhonenumber?: string | null
+    address?: string | null
+    createdAt?: Date | string
+    projects?: projectsUncheckedCreateNestedManyWithoutCustomerInput
+  }
+
+  export type customersCreateOrConnectWithoutProjectPaymentsInput = {
+    where: customersWhereUniqueInput
+    create: XOR<customersCreateWithoutProjectPaymentsInput, customersUncheckedCreateWithoutProjectPaymentsInput>
+  }
+
   export type projectsUpsertWithoutProjectPaymentsInput = {
     update: XOR<projectsUpdateWithoutProjectPaymentsInput, projectsUncheckedUpdateWithoutProjectPaymentsInput>
     create: XOR<projectsCreateWithoutProjectPaymentsInput, projectsUncheckedCreateWithoutProjectPaymentsInput>
@@ -42979,8 +43376,42 @@ export namespace Prisma {
     lowMaterials?: low_materialsUncheckedUpdateManyWithoutProjectNestedInput
   }
 
+  export type customersUpsertWithoutProjectPaymentsInput = {
+    update: XOR<customersUpdateWithoutProjectPaymentsInput, customersUncheckedUpdateWithoutProjectPaymentsInput>
+    create: XOR<customersCreateWithoutProjectPaymentsInput, customersUncheckedCreateWithoutProjectPaymentsInput>
+    where?: customersWhereInput
+  }
+
+  export type customersUpdateToOneWithWhereWithoutProjectPaymentsInput = {
+    where?: customersWhereInput
+    data: XOR<customersUpdateWithoutProjectPaymentsInput, customersUncheckedUpdateWithoutProjectPaymentsInput>
+  }
+
+  export type customersUpdateWithoutProjectPaymentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phonenumber?: NullableStringFieldUpdateOperationsInput | string | null
+    alternatePhonenumber?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    projects?: projectsUpdateManyWithoutCustomerNestedInput
+  }
+
+  export type customersUncheckedUpdateWithoutProjectPaymentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phonenumber?: NullableStringFieldUpdateOperationsInput | string | null
+    alternatePhonenumber?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    projects?: projectsUncheckedUpdateManyWithoutCustomerNestedInput
+  }
+
   export type contractor_paymentsCreateWithoutContractorInput = {
     id?: string
+    projectName?: string | null
     amount: Decimal | DecimalJsLike | number | string
     type?: string
     paymentMode?: string | null
@@ -42993,6 +43424,7 @@ export namespace Prisma {
   export type contractor_paymentsUncheckedCreateWithoutContractorInput = {
     id?: string
     projectId?: string | null
+    projectName?: string | null
     amount: Decimal | DecimalJsLike | number | string
     type?: string
     paymentMode?: string | null
@@ -43980,6 +44412,19 @@ export namespace Prisma {
     supervisorId?: string | null
   }
 
+  export type project_paymentsCreateManyCustomerInput = {
+    id?: string
+    projectId?: string | null
+    projectName?: string | null
+    customerName?: string | null
+    amount: Decimal | DecimalJsLike | number | string
+    type?: string
+    paymentMode?: string | null
+    paymentDate?: Date | string
+    remarks?: string | null
+    createdAt?: Date | string
+  }
+
   export type projectsUpdateWithoutCustomerInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -44049,6 +44494,45 @@ export namespace Prisma {
     projectDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     supervisorId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type project_paymentsUpdateWithoutCustomerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
+    customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    type?: StringFieldUpdateOperationsInput | string
+    paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    project?: projectsUpdateOneWithoutProjectPaymentsNestedInput
+  }
+
+  export type project_paymentsUncheckedUpdateWithoutCustomerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: NullableStringFieldUpdateOperationsInput | string | null
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
+    customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    type?: StringFieldUpdateOperationsInput | string
+    paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type project_paymentsUncheckedUpdateManyWithoutCustomerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: NullableStringFieldUpdateOperationsInput | string | null
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
+    customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    type?: StringFieldUpdateOperationsInput | string
+    paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type productsCreateManyBrandInput = {
@@ -44291,6 +44775,7 @@ export namespace Prisma {
   export type labour_paymentsCreateManyProjectInput = {
     id?: string
     labourId: string
+    projectName?: string | null
     amount: Decimal | DecimalJsLike | number | string
     type?: string
     paymentMode?: string | null
@@ -44319,6 +44804,9 @@ export namespace Prisma {
 
   export type project_paymentsCreateManyProjectInput = {
     id?: string
+    projectName?: string | null
+    customerId?: string | null
+    customerName?: string | null
     amount: Decimal | DecimalJsLike | number | string
     type?: string
     paymentMode?: string | null
@@ -44330,6 +44818,7 @@ export namespace Prisma {
   export type contractor_paymentsCreateManyProjectInput = {
     id?: string
     contractorId: string
+    projectName?: string | null
     amount: Decimal | DecimalJsLike | number | string
     type?: string
     paymentMode?: string | null
@@ -44448,6 +44937,7 @@ export namespace Prisma {
 
   export type labour_paymentsUpdateWithoutProjectInput = {
     id?: StringFieldUpdateOperationsInput | string
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     type?: StringFieldUpdateOperationsInput | string
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -44460,6 +44950,7 @@ export namespace Prisma {
   export type labour_paymentsUncheckedUpdateWithoutProjectInput = {
     id?: StringFieldUpdateOperationsInput | string
     labourId?: StringFieldUpdateOperationsInput | string
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     type?: StringFieldUpdateOperationsInput | string
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -44471,6 +44962,7 @@ export namespace Prisma {
   export type labour_paymentsUncheckedUpdateManyWithoutProjectInput = {
     id?: StringFieldUpdateOperationsInput | string
     labourId?: StringFieldUpdateOperationsInput | string
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     type?: StringFieldUpdateOperationsInput | string
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -44535,16 +45027,22 @@ export namespace Prisma {
 
   export type project_paymentsUpdateWithoutProjectInput = {
     id?: StringFieldUpdateOperationsInput | string
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
+    customerName?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     type?: StringFieldUpdateOperationsInput | string
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
     paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
     remarks?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    customer?: customersUpdateOneWithoutProjectPaymentsNestedInput
   }
 
   export type project_paymentsUncheckedUpdateWithoutProjectInput = {
     id?: StringFieldUpdateOperationsInput | string
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
+    customerId?: NullableStringFieldUpdateOperationsInput | string | null
+    customerName?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     type?: StringFieldUpdateOperationsInput | string
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -44555,6 +45053,9 @@ export namespace Prisma {
 
   export type project_paymentsUncheckedUpdateManyWithoutProjectInput = {
     id?: StringFieldUpdateOperationsInput | string
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
+    customerId?: NullableStringFieldUpdateOperationsInput | string | null
+    customerName?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     type?: StringFieldUpdateOperationsInput | string
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -44565,6 +45066,7 @@ export namespace Prisma {
 
   export type contractor_paymentsUpdateWithoutProjectInput = {
     id?: StringFieldUpdateOperationsInput | string
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     type?: StringFieldUpdateOperationsInput | string
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -44577,6 +45079,7 @@ export namespace Prisma {
   export type contractor_paymentsUncheckedUpdateWithoutProjectInput = {
     id?: StringFieldUpdateOperationsInput | string
     contractorId?: StringFieldUpdateOperationsInput | string
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     type?: StringFieldUpdateOperationsInput | string
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -44588,6 +45091,7 @@ export namespace Prisma {
   export type contractor_paymentsUncheckedUpdateManyWithoutProjectInput = {
     id?: StringFieldUpdateOperationsInput | string
     contractorId?: StringFieldUpdateOperationsInput | string
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     type?: StringFieldUpdateOperationsInput | string
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -44744,6 +45248,7 @@ export namespace Prisma {
   export type labour_paymentsCreateManyLabourInput = {
     id?: string
     projectId?: string | null
+    projectName?: string | null
     amount: Decimal | DecimalJsLike | number | string
     type?: string
     paymentMode?: string | null
@@ -44784,6 +45289,7 @@ export namespace Prisma {
 
   export type labour_paymentsUpdateWithoutLabourInput = {
     id?: StringFieldUpdateOperationsInput | string
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     type?: StringFieldUpdateOperationsInput | string
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -44796,6 +45302,7 @@ export namespace Prisma {
   export type labour_paymentsUncheckedUpdateWithoutLabourInput = {
     id?: StringFieldUpdateOperationsInput | string
     projectId?: NullableStringFieldUpdateOperationsInput | string | null
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     type?: StringFieldUpdateOperationsInput | string
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -44807,6 +45314,7 @@ export namespace Prisma {
   export type labour_paymentsUncheckedUpdateManyWithoutLabourInput = {
     id?: StringFieldUpdateOperationsInput | string
     projectId?: NullableStringFieldUpdateOperationsInput | string | null
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     type?: StringFieldUpdateOperationsInput | string
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -44818,6 +45326,7 @@ export namespace Prisma {
   export type contractor_paymentsCreateManyContractorInput = {
     id?: string
     projectId?: string | null
+    projectName?: string | null
     amount: Decimal | DecimalJsLike | number | string
     type?: string
     paymentMode?: string | null
@@ -44839,6 +45348,7 @@ export namespace Prisma {
 
   export type contractor_paymentsUpdateWithoutContractorInput = {
     id?: StringFieldUpdateOperationsInput | string
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     type?: StringFieldUpdateOperationsInput | string
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -44851,6 +45361,7 @@ export namespace Prisma {
   export type contractor_paymentsUncheckedUpdateWithoutContractorInput = {
     id?: StringFieldUpdateOperationsInput | string
     projectId?: NullableStringFieldUpdateOperationsInput | string | null
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     type?: StringFieldUpdateOperationsInput | string
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -44862,6 +45373,7 @@ export namespace Prisma {
   export type contractor_paymentsUncheckedUpdateManyWithoutContractorInput = {
     id?: StringFieldUpdateOperationsInput | string
     projectId?: NullableStringFieldUpdateOperationsInput | string | null
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     type?: StringFieldUpdateOperationsInput | string
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null

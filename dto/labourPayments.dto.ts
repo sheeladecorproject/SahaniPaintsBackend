@@ -2,6 +2,7 @@ interface LabourPayments {
     id: string;
     labourId: string;
     projectId?: string | null;
+    projectName?: string | null;
     amount: number | any;
     type: string;
     paymentMode?: string | null;
@@ -15,6 +16,7 @@ interface LabourPayments {
 interface LabourPaymentsData {
     labourId: string;
     projectId?: string | null;
+    projectName?: string | null;
     amount: number;
     type?: string;
     paymentMode?: string | null;

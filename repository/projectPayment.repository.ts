@@ -12,9 +12,38 @@ class ProjectPaymentRepository extends BaseRepository<ProjectPayment, ProjectPay
         try {
             return await prisma.$transaction(async (tx) => {
                 const isIncoming = data.type !== "OUTGOING";
-                const payment = await tx.project_payments.create({
+                let resolvedProjectName: string | null = data.projectName ?? null;
+                let resolvedCustomerId: string | null = data.customerId ?? null;
+                let resolvedCustomerName: string | null = data.customerName ?? null;
+
+                if (data.projectId) {
+                    const proj = await tx.projects.findUnique({
+                        where: { id: data.projectId },
+                        select: {
+                            name: true,
+                            customerId: true,
+                            customer: { select: { name: true } },
+                        },
+                    });
+                    if (proj) {
+                        if (!resolvedProjectName) resolvedProjectName = proj.name;
+                        if (!resolvedCustomerId) resolvedCustomerId = proj.customerId ?? null;
+                        if (!resolvedCustomerName) resolvedCustomerName = proj.customer?.name ?? null;
+                    }
+                } else if (resolvedCustomerId && !resolvedCustomerName) {
+                    const cust = await tx.customers.findUnique({
+                        where: { id: resolvedCustomerId },
+                        select: { name: true },
+                    });
+                    resolvedCustomerName = cust?.name ?? null;
+                }
+
+                const payment = await (tx.project_payments as any).create({
                     data: {
-                        projectId: data.projectId,
+                        projectId: data.projectId || null,
+                        projectName: resolvedProjectName,
+                        customerId: resolvedCustomerId,
+                        customerName: resolvedCustomerName,
                         amount: Number(data.amount),
                         type: isIncoming ? "INCOMING" : "OUTGOING",
                         paymentMode: data.paymentMode || "CASH",
@@ -24,24 +53,87 @@ class ProjectPaymentRepository extends BaseRepository<ProjectPayment, ProjectPay
                     include: {
                         project: {
                             select: {
-                                name: true
+                                name: true,
+                                customerId: true,
+                            }
+                        },
+                        customer: {
+                            select: {
+                                id: true,
+                                name: true,
                             }
                         }
                     }
                 });
 
-                // Update paid field on projects
-                await tx.projects.update({
-                    where: { id: data.projectId },
-                    data: {
-                        paid: {
-                            [isIncoming ? "increment" : "decrement"]: Number(data.amount)
+                // Update paid field on projects when linked to an active project
+                if (data.projectId) {
+                    await tx.projects.update({
+                        where: { id: data.projectId },
+                        data: {
+                            paid: {
+                                [isIncoming ? "increment" : "decrement"]: Number(data.amount)
+                            }
                         }
-                    }
-                });
+                    });
+                }
 
                 return payment;
             }, { maxWait: 15000, timeout: 20000 });
+        } catch (error) {
+            this.handlePrismaError(error);
+        }
+    }
+
+    update = async (data: any, id: string): Promise<any> => {
+        try {
+            const updateData: any = { ...data };
+            if (updateData.amount !== undefined) {
+                updateData.amount = Number(updateData.amount);
+            }
+            if (updateData.projectId) {
+                const proj = await prisma.projects.findUnique({
+                    where: { id: updateData.projectId },
+                    select: {
+                        name: true,
+                        customerId: true,
+                        customer: { select: { name: true } },
+                    },
+                });
+                if (proj) {
+                    updateData.projectName = proj.name;
+                    updateData.customerId = proj.customerId ?? null;
+                    updateData.customerName = proj.customer?.name ?? null;
+                }
+            } else if (updateData.customerId !== undefined) {
+                if (updateData.customerId) {
+                    const cust = await prisma.customers.findUnique({
+                        where: { id: updateData.customerId },
+                        select: { name: true },
+                    });
+                    updateData.customerName = cust?.name ?? null;
+                } else {
+                    updateData.customerName = null;
+                }
+            }
+            return await (prisma.project_payments as any).update({
+                where: { id },
+                data: updateData,
+                include: {
+                    project: {
+                        select: {
+                            name: true,
+                            customerId: true,
+                        }
+                    },
+                    customer: {
+                        select: {
+                            id: true,
+                            name: true,
+                        }
+                    }
+                }
+            });
         } catch (error) {
             this.handlePrismaError(error);
         }
@@ -60,15 +152,17 @@ class ProjectPaymentRepository extends BaseRepository<ProjectPayment, ProjectPay
 
                 const isIncoming = payment.type !== "OUTGOING";
 
-                // Update paid field on projects
-                await tx.projects.update({
-                    where: { id: payment.projectId },
-                    data: {
-                        paid: {
-                            [isIncoming ? "decrement" : "increment"]: Number(payment.amount)
+                // Update paid field only if the linked project still exists
+                if (payment.projectId) {
+                    await tx.projects.update({
+                        where: { id: payment.projectId },
+                        data: {
+                            paid: {
+                                [isIncoming ? "decrement" : "increment"]: Number(payment.amount)
+                            }
                         }
-                    }
-                });
+                    });
+                }
 
                 await tx.project_payments.delete({
                     where: { id }
@@ -82,22 +176,34 @@ class ProjectPaymentRepository extends BaseRepository<ProjectPayment, ProjectPay
     }
 
     private buildFilterWhere = (data: any, filters: any) => {
-        const where: any = {};
+        const andConditions: any[] = [];
 
         if (data.search) {
-            where.project = {
-                name: {
-                    contains: data.search,
-                    mode: "insensitive"
-                }
-            };
+            andConditions.push({
+                OR: [
+                    { project: { name: { contains: data.search, mode: "insensitive" } } },
+                    { projectName: { contains: data.search, mode: "insensitive" } },
+                    { customerName: { contains: data.search, mode: "insensitive" } },
+                ],
+            });
         }
 
         if (filters.projectId) {
-            where.projectId = filters.projectId;
+            andConditions.push({ projectId: filters.projectId });
         }
 
-        return where;
+        if (filters.customerId) {
+            andConditions.push({
+                OR: [
+                    { customerId: filters.customerId },
+                    { project: { customerId: filters.customerId } },
+                ],
+            });
+        }
+
+        if (andConditions.length === 0) return {};
+        if (andConditions.length === 1) return andConditions[0];
+        return { AND: andConditions };
     };
 
     countAll = async (
@@ -125,7 +231,14 @@ class ProjectPaymentRepository extends BaseRepository<ProjectPayment, ProjectPay
             include: {
                 project: {
                     select: {
-                        name: true
+                        name: true,
+                        customerId: true,
+                    }
+                },
+                customer: {
+                    select: {
+                        id: true,
+                        name: true,
                     }
                 }
             },

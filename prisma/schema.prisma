@@ -56,8 +56,9 @@ model customers {
   phonenumber          String?
   alternatePhonenumber String?    @map("alternate_phonenumber")
   address              String?
-  createdAt            DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  createdAt            DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
   projects             projects[]
+  projectPayments      project_payments[]
 
   @@index([id, createdAt])
 }
@@ -280,6 +281,7 @@ model labour_payments {
   id          String   @id @default(uuid()) @db.Uuid
   labourId    String   @map("labour_id") @db.Uuid
   projectId   String?  @map("project_id") @db.Uuid
+  projectName String?  @map("project_name")
   amount      Decimal
   type        String   @default("OUTGOING")
   paymentMode String?  @default("CASH") @map("payment_mode")
@@ -287,8 +289,8 @@ model labour_payments {
   remarks     String?
   createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
 
-  labour      labours  @relation(fields: [labourId], references: [id], onDelete: Cascade)
-  project     projects? @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  labour      labours   @relation(fields: [labourId], references: [id], onDelete: Cascade)
+  project     projects? @relation(fields: [projectId], references: [id], onDelete: SetNull)
 
   @@index([id, createdAt])
   @@map("labour_payments")
@@ -326,18 +328,23 @@ model project_material_logs {
 }
 
 model project_payments {
-  id          String   @id @default(uuid()) @db.Uuid
-  projectId   String   @map("project_id") @db.Uuid
-  amount      Decimal
-  type        String   @default("INCOMING")
-  paymentMode String?  @default("CASH") @map("payment_mode")
-  paymentDate DateTime @default(now()) @map("payment_date") @db.Timestamptz(6)
-  remarks     String?
-  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  id           String   @id @default(uuid()) @db.Uuid
+  projectId    String?  @map("project_id") @db.Uuid
+  projectName  String?  @map("project_name")
+  customerId   String?  @map("customer_id") @db.Uuid
+  customerName String?  @map("customer_name")
+  amount       Decimal
+  type         String   @default("INCOMING")
+  paymentMode  String?  @default("CASH") @map("payment_mode")
+  paymentDate  DateTime @default(now()) @map("payment_date") @db.Timestamptz(6)
+  remarks      String?
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
 
-  project     projects @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  project      projects?  @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  customer     customers? @relation(fields: [customerId], references: [id], onDelete: SetNull)
 
   @@index([id, createdAt])
+  @@index([customerId])
   @@map("project_payments")
 }
 
@@ -361,6 +368,7 @@ model contractor_payments {
   id           String   @id @default(uuid()) @db.Uuid
   contractorId String   @map("contractor_id") @db.Uuid
   projectId    String?  @map("project_id") @db.Uuid
+  projectName  String?  @map("project_name")
   amount       Decimal
   type         String   @default("OUTGOING")
   paymentMode  String?  @default("CASH") @map("payment_mode")
@@ -369,7 +377,7 @@ model contractor_payments {
   createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
 
   contractor   contractors @relation(fields: [contractorId], references: [id], onDelete: Cascade)
-  project      projects?   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  project      projects?   @relation(fields: [projectId], references: [id], onDelete: SetNull)
 
   @@index([id, createdAt])
   @@map("contractor_payments")

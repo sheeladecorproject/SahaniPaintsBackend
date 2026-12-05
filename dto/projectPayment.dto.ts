@@ -1,6 +1,9 @@
 interface ProjectPayment {
     id: string;
-    projectId: string;
+    projectId: string | null;
+    projectName?: string | null;
+    customerId?: string | null;
+    customerName?: string | null;
     amount: number | any;
     type: string;
     paymentMode?: string | null;
@@ -9,11 +12,19 @@ interface ProjectPayment {
     createdAt: Date;
     project?: {
         name: string;
-    };
+        customerId?: string | null;
+    } | null;
+    customer?: {
+        id: string;
+        name: string;
+    } | null;
 }
 
 interface ProjectPaymentData {
-    projectId: string;
+    projectId?: string | null;
+    projectName?: string | null;
+    customerId?: string | null;
+    customerName?: string | null;
     amount: number | any;
     type?: string;
     paymentMode?: string | null;

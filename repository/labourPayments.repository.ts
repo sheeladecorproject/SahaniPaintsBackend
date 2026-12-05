@@ -8,6 +8,53 @@ class LabourPaymentsRepository extends BaseRepository<LabourPayments, LabourPaym
         super(prisma.labour_payments, "LABOUR_PAYMENTS");
     }
 
+    create = async (data: any): Promise<any> => {
+        try {
+            const payload: any = { ...data };
+            if (payload.projectId && !payload.projectName) {
+                const proj = await prisma.projects.findUnique({
+                    where: { id: payload.projectId },
+                    select: { name: true },
+                });
+                payload.projectName = proj?.name ?? null;
+            }
+            return await prisma.labour_payments.create({
+                data: payload,
+                include: {
+                    labour: { select: { name: true } },
+                    project: { select: { name: true } },
+                },
+            });
+        } catch (error) {
+            this.handlePrismaError(error);
+        }
+    };
+
+    update = async (data: any, id: string): Promise<any> => {
+        try {
+            const payload: any = { ...data };
+            if (payload.projectId) {
+                const proj = await prisma.projects.findUnique({
+                    where: { id: payload.projectId },
+                    select: { name: true },
+                });
+                if (proj?.name) payload.projectName = proj.name;
+            } else if (payload.projectId === null) {
+                payload.projectName = null;
+            }
+            return await prisma.labour_payments.update({
+                where: { id },
+                data: payload,
+                include: {
+                    labour: { select: { name: true } },
+                    project: { select: { name: true } },
+                },
+            });
+        } catch (error) {
+            this.handlePrismaError(error);
+        }
+    };
+
     private buildFilterWhere = (filters: any) => {
         const where: any = {};
 
