@@ -21,6 +21,7 @@ function deriveEntityAndDetails(req: Request): { action: string; entity: string;
         "labour-attendance": "Labour Attendance",
         "labour-payments": "Labour Payment",
         "contractor-payments": "Contractor Payment",
+        "interior-payments": "Interior Payment",
         "contractor-work-logs": "Contractor Work Log",
         "project-payments": "Project Payment",
         "project-material-logs": "Material Log",

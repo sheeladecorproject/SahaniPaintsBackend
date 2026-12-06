@@ -124,6 +124,11 @@ export type contractors = $Result.DefaultSelection<Prisma.$contractorsPayload>
  */
 export type contractor_payments = $Result.DefaultSelection<Prisma.$contractor_paymentsPayload>
 /**
+ * Model interior_payments
+ * 
+ */
+export type interior_payments = $Result.DefaultSelection<Prisma.$interior_paymentsPayload>
+/**
  * Model contractor_work_logs
  * 
  */
@@ -543,6 +548,16 @@ export class PrismaClient<
     * ```
     */
   get contractor_payments(): Prisma.contractor_paymentsDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.interior_payments`: Exposes CRUD operations for the **interior_payments** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Interior_payments
+    * const interior_payments = await prisma.interior_payments.findMany()
+    * ```
+    */
+  get interior_payments(): Prisma.interior_paymentsDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.contractor_work_logs`: Exposes CRUD operations for the **contractor_work_logs** model.
@@ -1029,6 +1044,7 @@ export namespace Prisma {
     project_payments: 'project_payments',
     contractors: 'contractors',
     contractor_payments: 'contractor_payments',
+    interior_payments: 'interior_payments',
     contractor_work_logs: 'contractor_work_logs',
     low_materials: 'low_materials',
     activity_logs: 'activity_logs'
@@ -1047,7 +1063,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "users" | "refreshTokens" | "authorizations" | "customers" | "brands" | "products" | "interiors" | "projects" | "colors" | "areas" | "project_area_colors" | "tasks" | "inquiries" | "stores" | "labours" | "labour_attendance" | "labour_payments" | "project_products" | "project_material_logs" | "project_payments" | "contractors" | "contractor_payments" | "contractor_work_logs" | "low_materials" | "activity_logs"
+      modelProps: "users" | "refreshTokens" | "authorizations" | "customers" | "brands" | "products" | "interiors" | "projects" | "colors" | "areas" | "project_area_colors" | "tasks" | "inquiries" | "stores" | "labours" | "labour_attendance" | "labour_payments" | "project_products" | "project_material_logs" | "project_payments" | "contractors" | "contractor_payments" | "interior_payments" | "contractor_work_logs" | "low_materials" | "activity_logs"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2679,6 +2695,80 @@ export namespace Prisma {
           }
         }
       }
+      interior_payments: {
+        payload: Prisma.$interior_paymentsPayload<ExtArgs>
+        fields: Prisma.interior_paymentsFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.interior_paymentsFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$interior_paymentsPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.interior_paymentsFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$interior_paymentsPayload>
+          }
+          findFirst: {
+            args: Prisma.interior_paymentsFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$interior_paymentsPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.interior_paymentsFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$interior_paymentsPayload>
+          }
+          findMany: {
+            args: Prisma.interior_paymentsFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$interior_paymentsPayload>[]
+          }
+          create: {
+            args: Prisma.interior_paymentsCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$interior_paymentsPayload>
+          }
+          createMany: {
+            args: Prisma.interior_paymentsCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.interior_paymentsCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$interior_paymentsPayload>[]
+          }
+          delete: {
+            args: Prisma.interior_paymentsDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$interior_paymentsPayload>
+          }
+          update: {
+            args: Prisma.interior_paymentsUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$interior_paymentsPayload>
+          }
+          deleteMany: {
+            args: Prisma.interior_paymentsDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.interior_paymentsUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.interior_paymentsUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$interior_paymentsPayload>[]
+          }
+          upsert: {
+            args: Prisma.interior_paymentsUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$interior_paymentsPayload>
+          }
+          aggregate: {
+            args: Prisma.Interior_paymentsAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateInterior_payments>
+          }
+          groupBy: {
+            args: Prisma.interior_paymentsGroupByArgs<ExtArgs>
+            result: $Utils.Optional<Interior_paymentsGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.interior_paymentsCountArgs<ExtArgs>
+            result: $Utils.Optional<Interior_paymentsCountAggregateOutputType> | number
+          }
+        }
+      }
       contractor_work_logs: {
         payload: Prisma.$contractor_work_logsPayload<ExtArgs>
         fields: Prisma.contractor_work_logsFieldRefs
@@ -3031,6 +3121,7 @@ export namespace Prisma {
     project_payments?: project_paymentsOmit
     contractors?: contractorsOmit
     contractor_payments?: contractor_paymentsOmit
+    interior_payments?: interior_paymentsOmit
     contractor_work_logs?: contractor_work_logsOmit
     low_materials?: low_materialsOmit
     activity_logs?: activity_logsOmit
@@ -3302,10 +3393,12 @@ export namespace Prisma {
 
   export type InteriorsCountOutputType = {
     projects: number
+    payments: number
   }
 
   export type InteriorsCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     projects?: boolean | InteriorsCountOutputTypeCountProjectsArgs
+    payments?: boolean | InteriorsCountOutputTypeCountPaymentsArgs
   }
 
   // Custom InputTypes
@@ -3326,6 +3419,13 @@ export namespace Prisma {
     where?: projectsWhereInput
   }
 
+  /**
+   * InteriorsCountOutputType without action
+   */
+  export type InteriorsCountOutputTypeCountPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: interior_paymentsWhereInput
+  }
+
 
   /**
    * Count Type ProjectsCountOutputType
@@ -3340,6 +3440,7 @@ export namespace Prisma {
     materialLogs: number
     projectPayments: number
     contractorPayments: number
+    interiorPayments: number
     contractorWorkLogs: number
     lowMaterials: number
   }
@@ -3353,6 +3454,7 @@ export namespace Prisma {
     materialLogs?: boolean | ProjectsCountOutputTypeCountMaterialLogsArgs
     projectPayments?: boolean | ProjectsCountOutputTypeCountProjectPaymentsArgs
     contractorPayments?: boolean | ProjectsCountOutputTypeCountContractorPaymentsArgs
+    interiorPayments?: boolean | ProjectsCountOutputTypeCountInteriorPaymentsArgs
     contractorWorkLogs?: boolean | ProjectsCountOutputTypeCountContractorWorkLogsArgs
     lowMaterials?: boolean | ProjectsCountOutputTypeCountLowMaterialsArgs
   }
@@ -3422,6 +3524,13 @@ export namespace Prisma {
    */
   export type ProjectsCountOutputTypeCountContractorPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: contractor_paymentsWhereInput
+  }
+
+  /**
+   * ProjectsCountOutputType without action
+   */
+  export type ProjectsCountOutputTypeCountInteriorPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: interior_paymentsWhereInput
   }
 
   /**
@@ -10594,6 +10703,7 @@ export namespace Prisma {
     commissionFeePercentage?: boolean
     createdAt?: boolean
     projects?: boolean | interiors$projectsArgs<ExtArgs>
+    payments?: boolean | interiors$paymentsArgs<ExtArgs>
     _count?: boolean | InteriorsCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["interiors"]>
 
@@ -10633,6 +10743,7 @@ export namespace Prisma {
   export type interiorsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "phonenumber" | "alternatePhonenumber" | "address" | "commissionFeePercentage" | "createdAt", ExtArgs["result"]["interiors"]>
   export type interiorsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     projects?: boolean | interiors$projectsArgs<ExtArgs>
+    payments?: boolean | interiors$paymentsArgs<ExtArgs>
     _count?: boolean | InteriorsCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type interiorsIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -10642,6 +10753,7 @@ export namespace Prisma {
     name: "interiors"
     objects: {
       projects: Prisma.$projectsPayload<ExtArgs>[]
+      payments: Prisma.$interior_paymentsPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -11047,6 +11159,7 @@ export namespace Prisma {
   export interface Prisma__interiorsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     projects<T extends interiors$projectsArgs<ExtArgs> = {}>(args?: Subset<T, interiors$projectsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$projectsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    payments<T extends interiors$paymentsArgs<ExtArgs> = {}>(args?: Subset<T, interiors$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$interior_paymentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -11501,6 +11614,30 @@ export namespace Prisma {
   }
 
   /**
+   * interiors.payments
+   */
+  export type interiors$paymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the interior_payments
+     */
+    select?: interior_paymentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the interior_payments
+     */
+    omit?: interior_paymentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: interior_paymentsInclude<ExtArgs> | null
+    where?: interior_paymentsWhereInput
+    orderBy?: interior_paymentsOrderByWithRelationInput | interior_paymentsOrderByWithRelationInput[]
+    cursor?: interior_paymentsWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: Interior_paymentsScalarFieldEnum | Interior_paymentsScalarFieldEnum[]
+  }
+
+  /**
    * interiors without action
    */
   export type interiorsDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -11825,6 +11962,7 @@ export namespace Prisma {
     materialLogs?: boolean | projects$materialLogsArgs<ExtArgs>
     projectPayments?: boolean | projects$projectPaymentsArgs<ExtArgs>
     contractorPayments?: boolean | projects$contractorPaymentsArgs<ExtArgs>
+    interiorPayments?: boolean | projects$interiorPaymentsArgs<ExtArgs>
     contractorWorkLogs?: boolean | projects$contractorWorkLogsArgs<ExtArgs>
     lowMaterials?: boolean | projects$lowMaterialsArgs<ExtArgs>
     _count?: boolean | ProjectsCountOutputTypeDefaultArgs<ExtArgs>
@@ -11906,6 +12044,7 @@ export namespace Prisma {
     materialLogs?: boolean | projects$materialLogsArgs<ExtArgs>
     projectPayments?: boolean | projects$projectPaymentsArgs<ExtArgs>
     contractorPayments?: boolean | projects$contractorPaymentsArgs<ExtArgs>
+    interiorPayments?: boolean | projects$interiorPaymentsArgs<ExtArgs>
     contractorWorkLogs?: boolean | projects$contractorWorkLogsArgs<ExtArgs>
     lowMaterials?: boolean | projects$lowMaterialsArgs<ExtArgs>
     _count?: boolean | ProjectsCountOutputTypeDefaultArgs<ExtArgs>
@@ -11938,6 +12077,7 @@ export namespace Prisma {
       materialLogs: Prisma.$project_material_logsPayload<ExtArgs>[]
       projectPayments: Prisma.$project_paymentsPayload<ExtArgs>[]
       contractorPayments: Prisma.$contractor_paymentsPayload<ExtArgs>[]
+      interiorPayments: Prisma.$interior_paymentsPayload<ExtArgs>[]
       contractorWorkLogs: Prisma.$contractor_work_logsPayload<ExtArgs>[]
       lowMaterials: Prisma.$low_materialsPayload<ExtArgs>[]
     }
@@ -12363,6 +12503,7 @@ export namespace Prisma {
     materialLogs<T extends projects$materialLogsArgs<ExtArgs> = {}>(args?: Subset<T, projects$materialLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$project_material_logsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     projectPayments<T extends projects$projectPaymentsArgs<ExtArgs> = {}>(args?: Subset<T, projects$projectPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$project_paymentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     contractorPayments<T extends projects$contractorPaymentsArgs<ExtArgs> = {}>(args?: Subset<T, projects$contractorPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$contractor_paymentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    interiorPayments<T extends projects$interiorPaymentsArgs<ExtArgs> = {}>(args?: Subset<T, projects$interiorPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$interior_paymentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     contractorWorkLogs<T extends projects$contractorWorkLogsArgs<ExtArgs> = {}>(args?: Subset<T, projects$contractorWorkLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$contractor_work_logsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     lowMaterials<T extends projects$lowMaterialsArgs<ExtArgs> = {}>(args?: Subset<T, projects$lowMaterialsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$low_materialsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
@@ -13056,6 +13197,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: Contractor_paymentsScalarFieldEnum | Contractor_paymentsScalarFieldEnum[]
+  }
+
+  /**
+   * projects.interiorPayments
+   */
+  export type projects$interiorPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the interior_payments
+     */
+    select?: interior_paymentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the interior_payments
+     */
+    omit?: interior_paymentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: interior_paymentsInclude<ExtArgs> | null
+    where?: interior_paymentsWhereInput
+    orderBy?: interior_paymentsOrderByWithRelationInput | interior_paymentsOrderByWithRelationInput[]
+    cursor?: interior_paymentsWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: Interior_paymentsScalarFieldEnum | Interior_paymentsScalarFieldEnum[]
   }
 
   /**
@@ -28853,6 +29018,1195 @@ export namespace Prisma {
 
 
   /**
+   * Model interior_payments
+   */
+
+  export type AggregateInterior_payments = {
+    _count: Interior_paymentsCountAggregateOutputType | null
+    _avg: Interior_paymentsAvgAggregateOutputType | null
+    _sum: Interior_paymentsSumAggregateOutputType | null
+    _min: Interior_paymentsMinAggregateOutputType | null
+    _max: Interior_paymentsMaxAggregateOutputType | null
+  }
+
+  export type Interior_paymentsAvgAggregateOutputType = {
+    amount: Decimal | null
+  }
+
+  export type Interior_paymentsSumAggregateOutputType = {
+    amount: Decimal | null
+  }
+
+  export type Interior_paymentsMinAggregateOutputType = {
+    id: string | null
+    interiorId: string | null
+    projectId: string | null
+    projectName: string | null
+    amount: Decimal | null
+    type: string | null
+    paymentMode: string | null
+    paymentDate: Date | null
+    remarks: string | null
+    createdAt: Date | null
+  }
+
+  export type Interior_paymentsMaxAggregateOutputType = {
+    id: string | null
+    interiorId: string | null
+    projectId: string | null
+    projectName: string | null
+    amount: Decimal | null
+    type: string | null
+    paymentMode: string | null
+    paymentDate: Date | null
+    remarks: string | null
+    createdAt: Date | null
+  }
+
+  export type Interior_paymentsCountAggregateOutputType = {
+    id: number
+    interiorId: number
+    projectId: number
+    projectName: number
+    amount: number
+    type: number
+    paymentMode: number
+    paymentDate: number
+    remarks: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type Interior_paymentsAvgAggregateInputType = {
+    amount?: true
+  }
+
+  export type Interior_paymentsSumAggregateInputType = {
+    amount?: true
+  }
+
+  export type Interior_paymentsMinAggregateInputType = {
+    id?: true
+    interiorId?: true
+    projectId?: true
+    projectName?: true
+    amount?: true
+    type?: true
+    paymentMode?: true
+    paymentDate?: true
+    remarks?: true
+    createdAt?: true
+  }
+
+  export type Interior_paymentsMaxAggregateInputType = {
+    id?: true
+    interiorId?: true
+    projectId?: true
+    projectName?: true
+    amount?: true
+    type?: true
+    paymentMode?: true
+    paymentDate?: true
+    remarks?: true
+    createdAt?: true
+  }
+
+  export type Interior_paymentsCountAggregateInputType = {
+    id?: true
+    interiorId?: true
+    projectId?: true
+    projectName?: true
+    amount?: true
+    type?: true
+    paymentMode?: true
+    paymentDate?: true
+    remarks?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type Interior_paymentsAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which interior_payments to aggregate.
+     */
+    where?: interior_paymentsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of interior_payments to fetch.
+     */
+    orderBy?: interior_paymentsOrderByWithRelationInput | interior_paymentsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: interior_paymentsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` interior_payments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` interior_payments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned interior_payments
+    **/
+    _count?: true | Interior_paymentsCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: Interior_paymentsAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: Interior_paymentsSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: Interior_paymentsMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: Interior_paymentsMaxAggregateInputType
+  }
+
+  export type GetInterior_paymentsAggregateType<T extends Interior_paymentsAggregateArgs> = {
+        [P in keyof T & keyof AggregateInterior_payments]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateInterior_payments[P]>
+      : GetScalarType<T[P], AggregateInterior_payments[P]>
+  }
+
+
+
+
+  export type interior_paymentsGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: interior_paymentsWhereInput
+    orderBy?: interior_paymentsOrderByWithAggregationInput | interior_paymentsOrderByWithAggregationInput[]
+    by: Interior_paymentsScalarFieldEnum[] | Interior_paymentsScalarFieldEnum
+    having?: interior_paymentsScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: Interior_paymentsCountAggregateInputType | true
+    _avg?: Interior_paymentsAvgAggregateInputType
+    _sum?: Interior_paymentsSumAggregateInputType
+    _min?: Interior_paymentsMinAggregateInputType
+    _max?: Interior_paymentsMaxAggregateInputType
+  }
+
+  export type Interior_paymentsGroupByOutputType = {
+    id: string
+    interiorId: string
+    projectId: string | null
+    projectName: string | null
+    amount: Decimal
+    type: string
+    paymentMode: string | null
+    paymentDate: Date
+    remarks: string | null
+    createdAt: Date
+    _count: Interior_paymentsCountAggregateOutputType | null
+    _avg: Interior_paymentsAvgAggregateOutputType | null
+    _sum: Interior_paymentsSumAggregateOutputType | null
+    _min: Interior_paymentsMinAggregateOutputType | null
+    _max: Interior_paymentsMaxAggregateOutputType | null
+  }
+
+  type GetInterior_paymentsGroupByPayload<T extends interior_paymentsGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<Interior_paymentsGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof Interior_paymentsGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], Interior_paymentsGroupByOutputType[P]>
+            : GetScalarType<T[P], Interior_paymentsGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type interior_paymentsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    interiorId?: boolean
+    projectId?: boolean
+    projectName?: boolean
+    amount?: boolean
+    type?: boolean
+    paymentMode?: boolean
+    paymentDate?: boolean
+    remarks?: boolean
+    createdAt?: boolean
+    interior?: boolean | interiorsDefaultArgs<ExtArgs>
+    project?: boolean | interior_payments$projectArgs<ExtArgs>
+  }, ExtArgs["result"]["interior_payments"]>
+
+  export type interior_paymentsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    interiorId?: boolean
+    projectId?: boolean
+    projectName?: boolean
+    amount?: boolean
+    type?: boolean
+    paymentMode?: boolean
+    paymentDate?: boolean
+    remarks?: boolean
+    createdAt?: boolean
+    interior?: boolean | interiorsDefaultArgs<ExtArgs>
+    project?: boolean | interior_payments$projectArgs<ExtArgs>
+  }, ExtArgs["result"]["interior_payments"]>
+
+  export type interior_paymentsSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    interiorId?: boolean
+    projectId?: boolean
+    projectName?: boolean
+    amount?: boolean
+    type?: boolean
+    paymentMode?: boolean
+    paymentDate?: boolean
+    remarks?: boolean
+    createdAt?: boolean
+    interior?: boolean | interiorsDefaultArgs<ExtArgs>
+    project?: boolean | interior_payments$projectArgs<ExtArgs>
+  }, ExtArgs["result"]["interior_payments"]>
+
+  export type interior_paymentsSelectScalar = {
+    id?: boolean
+    interiorId?: boolean
+    projectId?: boolean
+    projectName?: boolean
+    amount?: boolean
+    type?: boolean
+    paymentMode?: boolean
+    paymentDate?: boolean
+    remarks?: boolean
+    createdAt?: boolean
+  }
+
+  export type interior_paymentsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "interiorId" | "projectId" | "projectName" | "amount" | "type" | "paymentMode" | "paymentDate" | "remarks" | "createdAt", ExtArgs["result"]["interior_payments"]>
+  export type interior_paymentsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    interior?: boolean | interiorsDefaultArgs<ExtArgs>
+    project?: boolean | interior_payments$projectArgs<ExtArgs>
+  }
+  export type interior_paymentsIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    interior?: boolean | interiorsDefaultArgs<ExtArgs>
+    project?: boolean | interior_payments$projectArgs<ExtArgs>
+  }
+  export type interior_paymentsIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    interior?: boolean | interiorsDefaultArgs<ExtArgs>
+    project?: boolean | interior_payments$projectArgs<ExtArgs>
+  }
+
+  export type $interior_paymentsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "interior_payments"
+    objects: {
+      interior: Prisma.$interiorsPayload<ExtArgs>
+      project: Prisma.$projectsPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      interiorId: string
+      projectId: string | null
+      projectName: string | null
+      amount: Prisma.Decimal
+      type: string
+      paymentMode: string | null
+      paymentDate: Date
+      remarks: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["interior_payments"]>
+    composites: {}
+  }
+
+  type interior_paymentsGetPayload<S extends boolean | null | undefined | interior_paymentsDefaultArgs> = $Result.GetResult<Prisma.$interior_paymentsPayload, S>
+
+  type interior_paymentsCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<interior_paymentsFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: Interior_paymentsCountAggregateInputType | true
+    }
+
+  export interface interior_paymentsDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['interior_payments'], meta: { name: 'interior_payments' } }
+    /**
+     * Find zero or one Interior_payments that matches the filter.
+     * @param {interior_paymentsFindUniqueArgs} args - Arguments to find a Interior_payments
+     * @example
+     * // Get one Interior_payments
+     * const interior_payments = await prisma.interior_payments.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends interior_paymentsFindUniqueArgs>(args: SelectSubset<T, interior_paymentsFindUniqueArgs<ExtArgs>>): Prisma__interior_paymentsClient<$Result.GetResult<Prisma.$interior_paymentsPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Interior_payments that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {interior_paymentsFindUniqueOrThrowArgs} args - Arguments to find a Interior_payments
+     * @example
+     * // Get one Interior_payments
+     * const interior_payments = await prisma.interior_payments.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends interior_paymentsFindUniqueOrThrowArgs>(args: SelectSubset<T, interior_paymentsFindUniqueOrThrowArgs<ExtArgs>>): Prisma__interior_paymentsClient<$Result.GetResult<Prisma.$interior_paymentsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Interior_payments that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {interior_paymentsFindFirstArgs} args - Arguments to find a Interior_payments
+     * @example
+     * // Get one Interior_payments
+     * const interior_payments = await prisma.interior_payments.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends interior_paymentsFindFirstArgs>(args?: SelectSubset<T, interior_paymentsFindFirstArgs<ExtArgs>>): Prisma__interior_paymentsClient<$Result.GetResult<Prisma.$interior_paymentsPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Interior_payments that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {interior_paymentsFindFirstOrThrowArgs} args - Arguments to find a Interior_payments
+     * @example
+     * // Get one Interior_payments
+     * const interior_payments = await prisma.interior_payments.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends interior_paymentsFindFirstOrThrowArgs>(args?: SelectSubset<T, interior_paymentsFindFirstOrThrowArgs<ExtArgs>>): Prisma__interior_paymentsClient<$Result.GetResult<Prisma.$interior_paymentsPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Interior_payments that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {interior_paymentsFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Interior_payments
+     * const interior_payments = await prisma.interior_payments.findMany()
+     * 
+     * // Get first 10 Interior_payments
+     * const interior_payments = await prisma.interior_payments.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const interior_paymentsWithIdOnly = await prisma.interior_payments.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends interior_paymentsFindManyArgs>(args?: SelectSubset<T, interior_paymentsFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$interior_paymentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Interior_payments.
+     * @param {interior_paymentsCreateArgs} args - Arguments to create a Interior_payments.
+     * @example
+     * // Create one Interior_payments
+     * const Interior_payments = await prisma.interior_payments.create({
+     *   data: {
+     *     // ... data to create a Interior_payments
+     *   }
+     * })
+     * 
+     */
+    create<T extends interior_paymentsCreateArgs>(args: SelectSubset<T, interior_paymentsCreateArgs<ExtArgs>>): Prisma__interior_paymentsClient<$Result.GetResult<Prisma.$interior_paymentsPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Interior_payments.
+     * @param {interior_paymentsCreateManyArgs} args - Arguments to create many Interior_payments.
+     * @example
+     * // Create many Interior_payments
+     * const interior_payments = await prisma.interior_payments.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends interior_paymentsCreateManyArgs>(args?: SelectSubset<T, interior_paymentsCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Interior_payments and returns the data saved in the database.
+     * @param {interior_paymentsCreateManyAndReturnArgs} args - Arguments to create many Interior_payments.
+     * @example
+     * // Create many Interior_payments
+     * const interior_payments = await prisma.interior_payments.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Interior_payments and only return the `id`
+     * const interior_paymentsWithIdOnly = await prisma.interior_payments.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends interior_paymentsCreateManyAndReturnArgs>(args?: SelectSubset<T, interior_paymentsCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$interior_paymentsPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Interior_payments.
+     * @param {interior_paymentsDeleteArgs} args - Arguments to delete one Interior_payments.
+     * @example
+     * // Delete one Interior_payments
+     * const Interior_payments = await prisma.interior_payments.delete({
+     *   where: {
+     *     // ... filter to delete one Interior_payments
+     *   }
+     * })
+     * 
+     */
+    delete<T extends interior_paymentsDeleteArgs>(args: SelectSubset<T, interior_paymentsDeleteArgs<ExtArgs>>): Prisma__interior_paymentsClient<$Result.GetResult<Prisma.$interior_paymentsPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Interior_payments.
+     * @param {interior_paymentsUpdateArgs} args - Arguments to update one Interior_payments.
+     * @example
+     * // Update one Interior_payments
+     * const interior_payments = await prisma.interior_payments.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends interior_paymentsUpdateArgs>(args: SelectSubset<T, interior_paymentsUpdateArgs<ExtArgs>>): Prisma__interior_paymentsClient<$Result.GetResult<Prisma.$interior_paymentsPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Interior_payments.
+     * @param {interior_paymentsDeleteManyArgs} args - Arguments to filter Interior_payments to delete.
+     * @example
+     * // Delete a few Interior_payments
+     * const { count } = await prisma.interior_payments.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends interior_paymentsDeleteManyArgs>(args?: SelectSubset<T, interior_paymentsDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Interior_payments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {interior_paymentsUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Interior_payments
+     * const interior_payments = await prisma.interior_payments.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends interior_paymentsUpdateManyArgs>(args: SelectSubset<T, interior_paymentsUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Interior_payments and returns the data updated in the database.
+     * @param {interior_paymentsUpdateManyAndReturnArgs} args - Arguments to update many Interior_payments.
+     * @example
+     * // Update many Interior_payments
+     * const interior_payments = await prisma.interior_payments.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Interior_payments and only return the `id`
+     * const interior_paymentsWithIdOnly = await prisma.interior_payments.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends interior_paymentsUpdateManyAndReturnArgs>(args: SelectSubset<T, interior_paymentsUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$interior_paymentsPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Interior_payments.
+     * @param {interior_paymentsUpsertArgs} args - Arguments to update or create a Interior_payments.
+     * @example
+     * // Update or create a Interior_payments
+     * const interior_payments = await prisma.interior_payments.upsert({
+     *   create: {
+     *     // ... data to create a Interior_payments
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Interior_payments we want to update
+     *   }
+     * })
+     */
+    upsert<T extends interior_paymentsUpsertArgs>(args: SelectSubset<T, interior_paymentsUpsertArgs<ExtArgs>>): Prisma__interior_paymentsClient<$Result.GetResult<Prisma.$interior_paymentsPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Interior_payments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {interior_paymentsCountArgs} args - Arguments to filter Interior_payments to count.
+     * @example
+     * // Count the number of Interior_payments
+     * const count = await prisma.interior_payments.count({
+     *   where: {
+     *     // ... the filter for the Interior_payments we want to count
+     *   }
+     * })
+    **/
+    count<T extends interior_paymentsCountArgs>(
+      args?: Subset<T, interior_paymentsCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], Interior_paymentsCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Interior_payments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {Interior_paymentsAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends Interior_paymentsAggregateArgs>(args: Subset<T, Interior_paymentsAggregateArgs>): Prisma.PrismaPromise<GetInterior_paymentsAggregateType<T>>
+
+    /**
+     * Group by Interior_payments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {interior_paymentsGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends interior_paymentsGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: interior_paymentsGroupByArgs['orderBy'] }
+        : { orderBy?: interior_paymentsGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, interior_paymentsGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetInterior_paymentsGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the interior_payments model
+   */
+  readonly fields: interior_paymentsFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for interior_payments.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__interior_paymentsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    interior<T extends interiorsDefaultArgs<ExtArgs> = {}>(args?: Subset<T, interiorsDefaultArgs<ExtArgs>>): Prisma__interiorsClient<$Result.GetResult<Prisma.$interiorsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    project<T extends interior_payments$projectArgs<ExtArgs> = {}>(args?: Subset<T, interior_payments$projectArgs<ExtArgs>>): Prisma__projectsClient<$Result.GetResult<Prisma.$projectsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the interior_payments model
+   */
+  interface interior_paymentsFieldRefs {
+    readonly id: FieldRef<"interior_payments", 'String'>
+    readonly interiorId: FieldRef<"interior_payments", 'String'>
+    readonly projectId: FieldRef<"interior_payments", 'String'>
+    readonly projectName: FieldRef<"interior_payments", 'String'>
+    readonly amount: FieldRef<"interior_payments", 'Decimal'>
+    readonly type: FieldRef<"interior_payments", 'String'>
+    readonly paymentMode: FieldRef<"interior_payments", 'String'>
+    readonly paymentDate: FieldRef<"interior_payments", 'DateTime'>
+    readonly remarks: FieldRef<"interior_payments", 'String'>
+    readonly createdAt: FieldRef<"interior_payments", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * interior_payments findUnique
+   */
+  export type interior_paymentsFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the interior_payments
+     */
+    select?: interior_paymentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the interior_payments
+     */
+    omit?: interior_paymentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: interior_paymentsInclude<ExtArgs> | null
+    /**
+     * Filter, which interior_payments to fetch.
+     */
+    where: interior_paymentsWhereUniqueInput
+  }
+
+  /**
+   * interior_payments findUniqueOrThrow
+   */
+  export type interior_paymentsFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the interior_payments
+     */
+    select?: interior_paymentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the interior_payments
+     */
+    omit?: interior_paymentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: interior_paymentsInclude<ExtArgs> | null
+    /**
+     * Filter, which interior_payments to fetch.
+     */
+    where: interior_paymentsWhereUniqueInput
+  }
+
+  /**
+   * interior_payments findFirst
+   */
+  export type interior_paymentsFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the interior_payments
+     */
+    select?: interior_paymentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the interior_payments
+     */
+    omit?: interior_paymentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: interior_paymentsInclude<ExtArgs> | null
+    /**
+     * Filter, which interior_payments to fetch.
+     */
+    where?: interior_paymentsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of interior_payments to fetch.
+     */
+    orderBy?: interior_paymentsOrderByWithRelationInput | interior_paymentsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for interior_payments.
+     */
+    cursor?: interior_paymentsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` interior_payments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` interior_payments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of interior_payments.
+     */
+    distinct?: Interior_paymentsScalarFieldEnum | Interior_paymentsScalarFieldEnum[]
+  }
+
+  /**
+   * interior_payments findFirstOrThrow
+   */
+  export type interior_paymentsFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the interior_payments
+     */
+    select?: interior_paymentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the interior_payments
+     */
+    omit?: interior_paymentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: interior_paymentsInclude<ExtArgs> | null
+    /**
+     * Filter, which interior_payments to fetch.
+     */
+    where?: interior_paymentsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of interior_payments to fetch.
+     */
+    orderBy?: interior_paymentsOrderByWithRelationInput | interior_paymentsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for interior_payments.
+     */
+    cursor?: interior_paymentsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` interior_payments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` interior_payments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of interior_payments.
+     */
+    distinct?: Interior_paymentsScalarFieldEnum | Interior_paymentsScalarFieldEnum[]
+  }
+
+  /**
+   * interior_payments findMany
+   */
+  export type interior_paymentsFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the interior_payments
+     */
+    select?: interior_paymentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the interior_payments
+     */
+    omit?: interior_paymentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: interior_paymentsInclude<ExtArgs> | null
+    /**
+     * Filter, which interior_payments to fetch.
+     */
+    where?: interior_paymentsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of interior_payments to fetch.
+     */
+    orderBy?: interior_paymentsOrderByWithRelationInput | interior_paymentsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing interior_payments.
+     */
+    cursor?: interior_paymentsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` interior_payments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` interior_payments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of interior_payments.
+     */
+    distinct?: Interior_paymentsScalarFieldEnum | Interior_paymentsScalarFieldEnum[]
+  }
+
+  /**
+   * interior_payments create
+   */
+  export type interior_paymentsCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the interior_payments
+     */
+    select?: interior_paymentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the interior_payments
+     */
+    omit?: interior_paymentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: interior_paymentsInclude<ExtArgs> | null
+    /**
+     * The data needed to create a interior_payments.
+     */
+    data: XOR<interior_paymentsCreateInput, interior_paymentsUncheckedCreateInput>
+  }
+
+  /**
+   * interior_payments createMany
+   */
+  export type interior_paymentsCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many interior_payments.
+     */
+    data: interior_paymentsCreateManyInput | interior_paymentsCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * interior_payments createManyAndReturn
+   */
+  export type interior_paymentsCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the interior_payments
+     */
+    select?: interior_paymentsSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the interior_payments
+     */
+    omit?: interior_paymentsOmit<ExtArgs> | null
+    /**
+     * The data used to create many interior_payments.
+     */
+    data: interior_paymentsCreateManyInput | interior_paymentsCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: interior_paymentsIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * interior_payments update
+   */
+  export type interior_paymentsUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the interior_payments
+     */
+    select?: interior_paymentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the interior_payments
+     */
+    omit?: interior_paymentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: interior_paymentsInclude<ExtArgs> | null
+    /**
+     * The data needed to update a interior_payments.
+     */
+    data: XOR<interior_paymentsUpdateInput, interior_paymentsUncheckedUpdateInput>
+    /**
+     * Choose, which interior_payments to update.
+     */
+    where: interior_paymentsWhereUniqueInput
+  }
+
+  /**
+   * interior_payments updateMany
+   */
+  export type interior_paymentsUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update interior_payments.
+     */
+    data: XOR<interior_paymentsUpdateManyMutationInput, interior_paymentsUncheckedUpdateManyInput>
+    /**
+     * Filter which interior_payments to update
+     */
+    where?: interior_paymentsWhereInput
+    /**
+     * Limit how many interior_payments to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * interior_payments updateManyAndReturn
+   */
+  export type interior_paymentsUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the interior_payments
+     */
+    select?: interior_paymentsSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the interior_payments
+     */
+    omit?: interior_paymentsOmit<ExtArgs> | null
+    /**
+     * The data used to update interior_payments.
+     */
+    data: XOR<interior_paymentsUpdateManyMutationInput, interior_paymentsUncheckedUpdateManyInput>
+    /**
+     * Filter which interior_payments to update
+     */
+    where?: interior_paymentsWhereInput
+    /**
+     * Limit how many interior_payments to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: interior_paymentsIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * interior_payments upsert
+   */
+  export type interior_paymentsUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the interior_payments
+     */
+    select?: interior_paymentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the interior_payments
+     */
+    omit?: interior_paymentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: interior_paymentsInclude<ExtArgs> | null
+    /**
+     * The filter to search for the interior_payments to update in case it exists.
+     */
+    where: interior_paymentsWhereUniqueInput
+    /**
+     * In case the interior_payments found by the `where` argument doesn't exist, create a new interior_payments with this data.
+     */
+    create: XOR<interior_paymentsCreateInput, interior_paymentsUncheckedCreateInput>
+    /**
+     * In case the interior_payments was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<interior_paymentsUpdateInput, interior_paymentsUncheckedUpdateInput>
+  }
+
+  /**
+   * interior_payments delete
+   */
+  export type interior_paymentsDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the interior_payments
+     */
+    select?: interior_paymentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the interior_payments
+     */
+    omit?: interior_paymentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: interior_paymentsInclude<ExtArgs> | null
+    /**
+     * Filter which interior_payments to delete.
+     */
+    where: interior_paymentsWhereUniqueInput
+  }
+
+  /**
+   * interior_payments deleteMany
+   */
+  export type interior_paymentsDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which interior_payments to delete
+     */
+    where?: interior_paymentsWhereInput
+    /**
+     * Limit how many interior_payments to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * interior_payments.project
+   */
+  export type interior_payments$projectArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the projects
+     */
+    select?: projectsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the projects
+     */
+    omit?: projectsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: projectsInclude<ExtArgs> | null
+    where?: projectsWhereInput
+  }
+
+  /**
+   * interior_payments without action
+   */
+  export type interior_paymentsDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the interior_payments
+     */
+    select?: interior_paymentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the interior_payments
+     */
+    omit?: interior_paymentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: interior_paymentsInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model contractor_work_logs
    */
 
@@ -32558,6 +33912,22 @@ export namespace Prisma {
   export type Contractor_paymentsScalarFieldEnum = (typeof Contractor_paymentsScalarFieldEnum)[keyof typeof Contractor_paymentsScalarFieldEnum]
 
 
+  export const Interior_paymentsScalarFieldEnum: {
+    id: 'id',
+    interiorId: 'interiorId',
+    projectId: 'projectId',
+    projectName: 'projectName',
+    amount: 'amount',
+    type: 'type',
+    paymentMode: 'paymentMode',
+    paymentDate: 'paymentDate',
+    remarks: 'remarks',
+    createdAt: 'createdAt'
+  };
+
+  export type Interior_paymentsScalarFieldEnum = (typeof Interior_paymentsScalarFieldEnum)[keyof typeof Interior_paymentsScalarFieldEnum]
+
+
   export const Contractor_work_logsScalarFieldEnum: {
     id: 'id',
     date: 'date',
@@ -33178,6 +34548,7 @@ export namespace Prisma {
     commissionFeePercentage?: DecimalNullableFilter<"interiors"> | Decimal | DecimalJsLike | number | string | null
     createdAt?: DateTimeFilter<"interiors"> | Date | string
     projects?: ProjectsListRelationFilter
+    payments?: Interior_paymentsListRelationFilter
   }
 
   export type interiorsOrderByWithRelationInput = {
@@ -33190,6 +34561,7 @@ export namespace Prisma {
     commissionFeePercentage?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     projects?: projectsOrderByRelationAggregateInput
+    payments?: interior_paymentsOrderByRelationAggregateInput
   }
 
   export type interiorsWhereUniqueInput = Prisma.AtLeast<{
@@ -33205,6 +34577,7 @@ export namespace Prisma {
     commissionFeePercentage?: DecimalNullableFilter<"interiors"> | Decimal | DecimalJsLike | number | string | null
     createdAt?: DateTimeFilter<"interiors"> | Date | string
     projects?: ProjectsListRelationFilter
+    payments?: Interior_paymentsListRelationFilter
   }, "id" | "name">
 
   export type interiorsOrderByWithAggregationInput = {
@@ -33268,6 +34641,7 @@ export namespace Prisma {
     materialLogs?: Project_material_logsListRelationFilter
     projectPayments?: Project_paymentsListRelationFilter
     contractorPayments?: Contractor_paymentsListRelationFilter
+    interiorPayments?: Interior_paymentsListRelationFilter
     contractorWorkLogs?: Contractor_work_logsListRelationFilter
     lowMaterials?: Low_materialsListRelationFilter
   }
@@ -33300,6 +34674,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsOrderByRelationAggregateInput
     projectPayments?: project_paymentsOrderByRelationAggregateInput
     contractorPayments?: contractor_paymentsOrderByRelationAggregateInput
+    interiorPayments?: interior_paymentsOrderByRelationAggregateInput
     contractorWorkLogs?: contractor_work_logsOrderByRelationAggregateInput
     lowMaterials?: low_materialsOrderByRelationAggregateInput
   }
@@ -33335,6 +34710,7 @@ export namespace Prisma {
     materialLogs?: Project_material_logsListRelationFilter
     projectPayments?: Project_paymentsListRelationFilter
     contractorPayments?: Contractor_paymentsListRelationFilter
+    interiorPayments?: Interior_paymentsListRelationFilter
     contractorWorkLogs?: Contractor_work_logsListRelationFilter
     lowMaterials?: Low_materialsListRelationFilter
   }, "id" | "name">
@@ -34361,6 +35737,91 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"contractor_payments"> | Date | string
   }
 
+  export type interior_paymentsWhereInput = {
+    AND?: interior_paymentsWhereInput | interior_paymentsWhereInput[]
+    OR?: interior_paymentsWhereInput[]
+    NOT?: interior_paymentsWhereInput | interior_paymentsWhereInput[]
+    id?: UuidFilter<"interior_payments"> | string
+    interiorId?: UuidFilter<"interior_payments"> | string
+    projectId?: UuidNullableFilter<"interior_payments"> | string | null
+    projectName?: StringNullableFilter<"interior_payments"> | string | null
+    amount?: DecimalFilter<"interior_payments"> | Decimal | DecimalJsLike | number | string
+    type?: StringFilter<"interior_payments"> | string
+    paymentMode?: StringNullableFilter<"interior_payments"> | string | null
+    paymentDate?: DateTimeFilter<"interior_payments"> | Date | string
+    remarks?: StringNullableFilter<"interior_payments"> | string | null
+    createdAt?: DateTimeFilter<"interior_payments"> | Date | string
+    interior?: XOR<InteriorsScalarRelationFilter, interiorsWhereInput>
+    project?: XOR<ProjectsNullableScalarRelationFilter, projectsWhereInput> | null
+  }
+
+  export type interior_paymentsOrderByWithRelationInput = {
+    id?: SortOrder
+    interiorId?: SortOrder
+    projectId?: SortOrderInput | SortOrder
+    projectName?: SortOrderInput | SortOrder
+    amount?: SortOrder
+    type?: SortOrder
+    paymentMode?: SortOrderInput | SortOrder
+    paymentDate?: SortOrder
+    remarks?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    interior?: interiorsOrderByWithRelationInput
+    project?: projectsOrderByWithRelationInput
+  }
+
+  export type interior_paymentsWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: interior_paymentsWhereInput | interior_paymentsWhereInput[]
+    OR?: interior_paymentsWhereInput[]
+    NOT?: interior_paymentsWhereInput | interior_paymentsWhereInput[]
+    interiorId?: UuidFilter<"interior_payments"> | string
+    projectId?: UuidNullableFilter<"interior_payments"> | string | null
+    projectName?: StringNullableFilter<"interior_payments"> | string | null
+    amount?: DecimalFilter<"interior_payments"> | Decimal | DecimalJsLike | number | string
+    type?: StringFilter<"interior_payments"> | string
+    paymentMode?: StringNullableFilter<"interior_payments"> | string | null
+    paymentDate?: DateTimeFilter<"interior_payments"> | Date | string
+    remarks?: StringNullableFilter<"interior_payments"> | string | null
+    createdAt?: DateTimeFilter<"interior_payments"> | Date | string
+    interior?: XOR<InteriorsScalarRelationFilter, interiorsWhereInput>
+    project?: XOR<ProjectsNullableScalarRelationFilter, projectsWhereInput> | null
+  }, "id">
+
+  export type interior_paymentsOrderByWithAggregationInput = {
+    id?: SortOrder
+    interiorId?: SortOrder
+    projectId?: SortOrderInput | SortOrder
+    projectName?: SortOrderInput | SortOrder
+    amount?: SortOrder
+    type?: SortOrder
+    paymentMode?: SortOrderInput | SortOrder
+    paymentDate?: SortOrder
+    remarks?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: interior_paymentsCountOrderByAggregateInput
+    _avg?: interior_paymentsAvgOrderByAggregateInput
+    _max?: interior_paymentsMaxOrderByAggregateInput
+    _min?: interior_paymentsMinOrderByAggregateInput
+    _sum?: interior_paymentsSumOrderByAggregateInput
+  }
+
+  export type interior_paymentsScalarWhereWithAggregatesInput = {
+    AND?: interior_paymentsScalarWhereWithAggregatesInput | interior_paymentsScalarWhereWithAggregatesInput[]
+    OR?: interior_paymentsScalarWhereWithAggregatesInput[]
+    NOT?: interior_paymentsScalarWhereWithAggregatesInput | interior_paymentsScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"interior_payments"> | string
+    interiorId?: UuidWithAggregatesFilter<"interior_payments"> | string
+    projectId?: UuidNullableWithAggregatesFilter<"interior_payments"> | string | null
+    projectName?: StringNullableWithAggregatesFilter<"interior_payments"> | string | null
+    amount?: DecimalWithAggregatesFilter<"interior_payments"> | Decimal | DecimalJsLike | number | string
+    type?: StringWithAggregatesFilter<"interior_payments"> | string
+    paymentMode?: StringNullableWithAggregatesFilter<"interior_payments"> | string | null
+    paymentDate?: DateTimeWithAggregatesFilter<"interior_payments"> | Date | string
+    remarks?: StringNullableWithAggregatesFilter<"interior_payments"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"interior_payments"> | Date | string
+  }
+
   export type contractor_work_logsWhereInput = {
     AND?: contractor_work_logsWhereInput | contractor_work_logsWhereInput[]
     OR?: contractor_work_logsWhereInput[]
@@ -35029,6 +36490,7 @@ export namespace Prisma {
     commissionFeePercentage?: Decimal | DecimalJsLike | number | string | null
     createdAt?: Date | string
     projects?: projectsCreateNestedManyWithoutInteriorInput
+    payments?: interior_paymentsCreateNestedManyWithoutInteriorInput
   }
 
   export type interiorsUncheckedCreateInput = {
@@ -35041,6 +36503,7 @@ export namespace Prisma {
     commissionFeePercentage?: Decimal | DecimalJsLike | number | string | null
     createdAt?: Date | string
     projects?: projectsUncheckedCreateNestedManyWithoutInteriorInput
+    payments?: interior_paymentsUncheckedCreateNestedManyWithoutInteriorInput
   }
 
   export type interiorsUpdateInput = {
@@ -35053,6 +36516,7 @@ export namespace Prisma {
     commissionFeePercentage?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     projects?: projectsUpdateManyWithoutInteriorNestedInput
+    payments?: interior_paymentsUpdateManyWithoutInteriorNestedInput
   }
 
   export type interiorsUncheckedUpdateInput = {
@@ -35065,6 +36529,7 @@ export namespace Prisma {
     commissionFeePercentage?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     projects?: projectsUncheckedUpdateManyWithoutInteriorNestedInput
+    payments?: interior_paymentsUncheckedUpdateManyWithoutInteriorNestedInput
   }
 
   export type interiorsCreateManyInput = {
@@ -35124,6 +36589,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsCreateNestedManyWithoutProjectInput
     projectPayments?: project_paymentsCreateNestedManyWithoutProjectInput
     contractorPayments?: contractor_paymentsCreateNestedManyWithoutProjectInput
+    interiorPayments?: interior_paymentsCreateNestedManyWithoutProjectInput
     contractorWorkLogs?: contractor_work_logsCreateNestedManyWithoutProjectInput
     lowMaterials?: low_materialsCreateNestedManyWithoutProjectInput
   }
@@ -35152,6 +36618,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUncheckedCreateNestedManyWithoutProjectInput
     projectPayments?: project_paymentsUncheckedCreateNestedManyWithoutProjectInput
     contractorPayments?: contractor_paymentsUncheckedCreateNestedManyWithoutProjectInput
+    interiorPayments?: interior_paymentsUncheckedCreateNestedManyWithoutProjectInput
     contractorWorkLogs?: contractor_work_logsUncheckedCreateNestedManyWithoutProjectInput
     lowMaterials?: low_materialsUncheckedCreateNestedManyWithoutProjectInput
   }
@@ -35180,6 +36647,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUpdateManyWithoutProjectNestedInput
     projectPayments?: project_paymentsUpdateManyWithoutProjectNestedInput
     contractorPayments?: contractor_paymentsUpdateManyWithoutProjectNestedInput
+    interiorPayments?: interior_paymentsUpdateManyWithoutProjectNestedInput
     contractorWorkLogs?: contractor_work_logsUpdateManyWithoutProjectNestedInput
     lowMaterials?: low_materialsUpdateManyWithoutProjectNestedInput
   }
@@ -35208,6 +36676,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUncheckedUpdateManyWithoutProjectNestedInput
     projectPayments?: project_paymentsUncheckedUpdateManyWithoutProjectNestedInput
     contractorPayments?: contractor_paymentsUncheckedUpdateManyWithoutProjectNestedInput
+    interiorPayments?: interior_paymentsUncheckedUpdateManyWithoutProjectNestedInput
     contractorWorkLogs?: contractor_work_logsUncheckedUpdateManyWithoutProjectNestedInput
     lowMaterials?: low_materialsUncheckedUpdateManyWithoutProjectNestedInput
   }
@@ -36277,6 +37746,95 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type interior_paymentsCreateInput = {
+    id?: string
+    projectName?: string | null
+    amount: Decimal | DecimalJsLike | number | string
+    type?: string
+    paymentMode?: string | null
+    paymentDate?: Date | string
+    remarks?: string | null
+    createdAt?: Date | string
+    interior: interiorsCreateNestedOneWithoutPaymentsInput
+    project?: projectsCreateNestedOneWithoutInteriorPaymentsInput
+  }
+
+  export type interior_paymentsUncheckedCreateInput = {
+    id?: string
+    interiorId: string
+    projectId?: string | null
+    projectName?: string | null
+    amount: Decimal | DecimalJsLike | number | string
+    type?: string
+    paymentMode?: string | null
+    paymentDate?: Date | string
+    remarks?: string | null
+    createdAt?: Date | string
+  }
+
+  export type interior_paymentsUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    type?: StringFieldUpdateOperationsInput | string
+    paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    interior?: interiorsUpdateOneRequiredWithoutPaymentsNestedInput
+    project?: projectsUpdateOneWithoutInteriorPaymentsNestedInput
+  }
+
+  export type interior_paymentsUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    interiorId?: StringFieldUpdateOperationsInput | string
+    projectId?: NullableStringFieldUpdateOperationsInput | string | null
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    type?: StringFieldUpdateOperationsInput | string
+    paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type interior_paymentsCreateManyInput = {
+    id?: string
+    interiorId: string
+    projectId?: string | null
+    projectName?: string | null
+    amount: Decimal | DecimalJsLike | number | string
+    type?: string
+    paymentMode?: string | null
+    paymentDate?: Date | string
+    remarks?: string | null
+    createdAt?: Date | string
+  }
+
+  export type interior_paymentsUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    type?: StringFieldUpdateOperationsInput | string
+    paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type interior_paymentsUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    interiorId?: StringFieldUpdateOperationsInput | string
+    projectId?: NullableStringFieldUpdateOperationsInput | string | null
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    type?: StringFieldUpdateOperationsInput | string
+    paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type contractor_work_logsCreateInput = {
     id?: string
     date: Date | string
@@ -37013,6 +38571,16 @@ export namespace Prisma {
     _sum?: NestedDecimalNullableFilter<$PrismaModel>
     _min?: NestedDecimalNullableFilter<$PrismaModel>
     _max?: NestedDecimalNullableFilter<$PrismaModel>
+  }
+
+  export type Interior_paymentsListRelationFilter = {
+    every?: interior_paymentsWhereInput
+    some?: interior_paymentsWhereInput
+    none?: interior_paymentsWhereInput
+  }
+
+  export type interior_paymentsOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type interiorsCountOrderByAggregateInput = {
@@ -37895,6 +39463,58 @@ export namespace Prisma {
     amount?: SortOrder
   }
 
+  export type InteriorsScalarRelationFilter = {
+    is?: interiorsWhereInput
+    isNot?: interiorsWhereInput
+  }
+
+  export type interior_paymentsCountOrderByAggregateInput = {
+    id?: SortOrder
+    interiorId?: SortOrder
+    projectId?: SortOrder
+    projectName?: SortOrder
+    amount?: SortOrder
+    type?: SortOrder
+    paymentMode?: SortOrder
+    paymentDate?: SortOrder
+    remarks?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type interior_paymentsAvgOrderByAggregateInput = {
+    amount?: SortOrder
+  }
+
+  export type interior_paymentsMaxOrderByAggregateInput = {
+    id?: SortOrder
+    interiorId?: SortOrder
+    projectId?: SortOrder
+    projectName?: SortOrder
+    amount?: SortOrder
+    type?: SortOrder
+    paymentMode?: SortOrder
+    paymentDate?: SortOrder
+    remarks?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type interior_paymentsMinOrderByAggregateInput = {
+    id?: SortOrder
+    interiorId?: SortOrder
+    projectId?: SortOrder
+    projectName?: SortOrder
+    amount?: SortOrder
+    type?: SortOrder
+    paymentMode?: SortOrder
+    paymentDate?: SortOrder
+    remarks?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type interior_paymentsSumOrderByAggregateInput = {
+    amount?: SortOrder
+  }
+
   export type contractor_work_logsCountOrderByAggregateInput = {
     id?: SortOrder
     date?: SortOrder
@@ -38557,11 +40177,25 @@ export namespace Prisma {
     connect?: projectsWhereUniqueInput | projectsWhereUniqueInput[]
   }
 
+  export type interior_paymentsCreateNestedManyWithoutInteriorInput = {
+    create?: XOR<interior_paymentsCreateWithoutInteriorInput, interior_paymentsUncheckedCreateWithoutInteriorInput> | interior_paymentsCreateWithoutInteriorInput[] | interior_paymentsUncheckedCreateWithoutInteriorInput[]
+    connectOrCreate?: interior_paymentsCreateOrConnectWithoutInteriorInput | interior_paymentsCreateOrConnectWithoutInteriorInput[]
+    createMany?: interior_paymentsCreateManyInteriorInputEnvelope
+    connect?: interior_paymentsWhereUniqueInput | interior_paymentsWhereUniqueInput[]
+  }
+
   export type projectsUncheckedCreateNestedManyWithoutInteriorInput = {
     create?: XOR<projectsCreateWithoutInteriorInput, projectsUncheckedCreateWithoutInteriorInput> | projectsCreateWithoutInteriorInput[] | projectsUncheckedCreateWithoutInteriorInput[]
     connectOrCreate?: projectsCreateOrConnectWithoutInteriorInput | projectsCreateOrConnectWithoutInteriorInput[]
     createMany?: projectsCreateManyInteriorInputEnvelope
     connect?: projectsWhereUniqueInput | projectsWhereUniqueInput[]
+  }
+
+  export type interior_paymentsUncheckedCreateNestedManyWithoutInteriorInput = {
+    create?: XOR<interior_paymentsCreateWithoutInteriorInput, interior_paymentsUncheckedCreateWithoutInteriorInput> | interior_paymentsCreateWithoutInteriorInput[] | interior_paymentsUncheckedCreateWithoutInteriorInput[]
+    connectOrCreate?: interior_paymentsCreateOrConnectWithoutInteriorInput | interior_paymentsCreateOrConnectWithoutInteriorInput[]
+    createMany?: interior_paymentsCreateManyInteriorInputEnvelope
+    connect?: interior_paymentsWhereUniqueInput | interior_paymentsWhereUniqueInput[]
   }
 
   export type projectsUpdateManyWithoutInteriorNestedInput = {
@@ -38578,6 +40212,20 @@ export namespace Prisma {
     deleteMany?: projectsScalarWhereInput | projectsScalarWhereInput[]
   }
 
+  export type interior_paymentsUpdateManyWithoutInteriorNestedInput = {
+    create?: XOR<interior_paymentsCreateWithoutInteriorInput, interior_paymentsUncheckedCreateWithoutInteriorInput> | interior_paymentsCreateWithoutInteriorInput[] | interior_paymentsUncheckedCreateWithoutInteriorInput[]
+    connectOrCreate?: interior_paymentsCreateOrConnectWithoutInteriorInput | interior_paymentsCreateOrConnectWithoutInteriorInput[]
+    upsert?: interior_paymentsUpsertWithWhereUniqueWithoutInteriorInput | interior_paymentsUpsertWithWhereUniqueWithoutInteriorInput[]
+    createMany?: interior_paymentsCreateManyInteriorInputEnvelope
+    set?: interior_paymentsWhereUniqueInput | interior_paymentsWhereUniqueInput[]
+    disconnect?: interior_paymentsWhereUniqueInput | interior_paymentsWhereUniqueInput[]
+    delete?: interior_paymentsWhereUniqueInput | interior_paymentsWhereUniqueInput[]
+    connect?: interior_paymentsWhereUniqueInput | interior_paymentsWhereUniqueInput[]
+    update?: interior_paymentsUpdateWithWhereUniqueWithoutInteriorInput | interior_paymentsUpdateWithWhereUniqueWithoutInteriorInput[]
+    updateMany?: interior_paymentsUpdateManyWithWhereWithoutInteriorInput | interior_paymentsUpdateManyWithWhereWithoutInteriorInput[]
+    deleteMany?: interior_paymentsScalarWhereInput | interior_paymentsScalarWhereInput[]
+  }
+
   export type projectsUncheckedUpdateManyWithoutInteriorNestedInput = {
     create?: XOR<projectsCreateWithoutInteriorInput, projectsUncheckedCreateWithoutInteriorInput> | projectsCreateWithoutInteriorInput[] | projectsUncheckedCreateWithoutInteriorInput[]
     connectOrCreate?: projectsCreateOrConnectWithoutInteriorInput | projectsCreateOrConnectWithoutInteriorInput[]
@@ -38590,6 +40238,20 @@ export namespace Prisma {
     update?: projectsUpdateWithWhereUniqueWithoutInteriorInput | projectsUpdateWithWhereUniqueWithoutInteriorInput[]
     updateMany?: projectsUpdateManyWithWhereWithoutInteriorInput | projectsUpdateManyWithWhereWithoutInteriorInput[]
     deleteMany?: projectsScalarWhereInput | projectsScalarWhereInput[]
+  }
+
+  export type interior_paymentsUncheckedUpdateManyWithoutInteriorNestedInput = {
+    create?: XOR<interior_paymentsCreateWithoutInteriorInput, interior_paymentsUncheckedCreateWithoutInteriorInput> | interior_paymentsCreateWithoutInteriorInput[] | interior_paymentsUncheckedCreateWithoutInteriorInput[]
+    connectOrCreate?: interior_paymentsCreateOrConnectWithoutInteriorInput | interior_paymentsCreateOrConnectWithoutInteriorInput[]
+    upsert?: interior_paymentsUpsertWithWhereUniqueWithoutInteriorInput | interior_paymentsUpsertWithWhereUniqueWithoutInteriorInput[]
+    createMany?: interior_paymentsCreateManyInteriorInputEnvelope
+    set?: interior_paymentsWhereUniqueInput | interior_paymentsWhereUniqueInput[]
+    disconnect?: interior_paymentsWhereUniqueInput | interior_paymentsWhereUniqueInput[]
+    delete?: interior_paymentsWhereUniqueInput | interior_paymentsWhereUniqueInput[]
+    connect?: interior_paymentsWhereUniqueInput | interior_paymentsWhereUniqueInput[]
+    update?: interior_paymentsUpdateWithWhereUniqueWithoutInteriorInput | interior_paymentsUpdateWithWhereUniqueWithoutInteriorInput[]
+    updateMany?: interior_paymentsUpdateManyWithWhereWithoutInteriorInput | interior_paymentsUpdateManyWithWhereWithoutInteriorInput[]
+    deleteMany?: interior_paymentsScalarWhereInput | interior_paymentsScalarWhereInput[]
   }
 
   export type usersCreateNestedOneWithoutProjectsInput = {
@@ -38672,6 +40334,13 @@ export namespace Prisma {
     connect?: contractor_paymentsWhereUniqueInput | contractor_paymentsWhereUniqueInput[]
   }
 
+  export type interior_paymentsCreateNestedManyWithoutProjectInput = {
+    create?: XOR<interior_paymentsCreateWithoutProjectInput, interior_paymentsUncheckedCreateWithoutProjectInput> | interior_paymentsCreateWithoutProjectInput[] | interior_paymentsUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: interior_paymentsCreateOrConnectWithoutProjectInput | interior_paymentsCreateOrConnectWithoutProjectInput[]
+    createMany?: interior_paymentsCreateManyProjectInputEnvelope
+    connect?: interior_paymentsWhereUniqueInput | interior_paymentsWhereUniqueInput[]
+  }
+
   export type contractor_work_logsCreateNestedManyWithoutProjectInput = {
     create?: XOR<contractor_work_logsCreateWithoutProjectInput, contractor_work_logsUncheckedCreateWithoutProjectInput> | contractor_work_logsCreateWithoutProjectInput[] | contractor_work_logsUncheckedCreateWithoutProjectInput[]
     connectOrCreate?: contractor_work_logsCreateOrConnectWithoutProjectInput | contractor_work_logsCreateOrConnectWithoutProjectInput[]
@@ -38740,6 +40409,13 @@ export namespace Prisma {
     connectOrCreate?: contractor_paymentsCreateOrConnectWithoutProjectInput | contractor_paymentsCreateOrConnectWithoutProjectInput[]
     createMany?: contractor_paymentsCreateManyProjectInputEnvelope
     connect?: contractor_paymentsWhereUniqueInput | contractor_paymentsWhereUniqueInput[]
+  }
+
+  export type interior_paymentsUncheckedCreateNestedManyWithoutProjectInput = {
+    create?: XOR<interior_paymentsCreateWithoutProjectInput, interior_paymentsUncheckedCreateWithoutProjectInput> | interior_paymentsCreateWithoutProjectInput[] | interior_paymentsUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: interior_paymentsCreateOrConnectWithoutProjectInput | interior_paymentsCreateOrConnectWithoutProjectInput[]
+    createMany?: interior_paymentsCreateManyProjectInputEnvelope
+    connect?: interior_paymentsWhereUniqueInput | interior_paymentsWhereUniqueInput[]
   }
 
   export type contractor_work_logsUncheckedCreateNestedManyWithoutProjectInput = {
@@ -38914,6 +40590,20 @@ export namespace Prisma {
     deleteMany?: contractor_paymentsScalarWhereInput | contractor_paymentsScalarWhereInput[]
   }
 
+  export type interior_paymentsUpdateManyWithoutProjectNestedInput = {
+    create?: XOR<interior_paymentsCreateWithoutProjectInput, interior_paymentsUncheckedCreateWithoutProjectInput> | interior_paymentsCreateWithoutProjectInput[] | interior_paymentsUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: interior_paymentsCreateOrConnectWithoutProjectInput | interior_paymentsCreateOrConnectWithoutProjectInput[]
+    upsert?: interior_paymentsUpsertWithWhereUniqueWithoutProjectInput | interior_paymentsUpsertWithWhereUniqueWithoutProjectInput[]
+    createMany?: interior_paymentsCreateManyProjectInputEnvelope
+    set?: interior_paymentsWhereUniqueInput | interior_paymentsWhereUniqueInput[]
+    disconnect?: interior_paymentsWhereUniqueInput | interior_paymentsWhereUniqueInput[]
+    delete?: interior_paymentsWhereUniqueInput | interior_paymentsWhereUniqueInput[]
+    connect?: interior_paymentsWhereUniqueInput | interior_paymentsWhereUniqueInput[]
+    update?: interior_paymentsUpdateWithWhereUniqueWithoutProjectInput | interior_paymentsUpdateWithWhereUniqueWithoutProjectInput[]
+    updateMany?: interior_paymentsUpdateManyWithWhereWithoutProjectInput | interior_paymentsUpdateManyWithWhereWithoutProjectInput[]
+    deleteMany?: interior_paymentsScalarWhereInput | interior_paymentsScalarWhereInput[]
+  }
+
   export type contractor_work_logsUpdateManyWithoutProjectNestedInput = {
     create?: XOR<contractor_work_logsCreateWithoutProjectInput, contractor_work_logsUncheckedCreateWithoutProjectInput> | contractor_work_logsCreateWithoutProjectInput[] | contractor_work_logsUncheckedCreateWithoutProjectInput[]
     connectOrCreate?: contractor_work_logsCreateOrConnectWithoutProjectInput | contractor_work_logsCreateOrConnectWithoutProjectInput[]
@@ -39052,6 +40742,20 @@ export namespace Prisma {
     update?: contractor_paymentsUpdateWithWhereUniqueWithoutProjectInput | contractor_paymentsUpdateWithWhereUniqueWithoutProjectInput[]
     updateMany?: contractor_paymentsUpdateManyWithWhereWithoutProjectInput | contractor_paymentsUpdateManyWithWhereWithoutProjectInput[]
     deleteMany?: contractor_paymentsScalarWhereInput | contractor_paymentsScalarWhereInput[]
+  }
+
+  export type interior_paymentsUncheckedUpdateManyWithoutProjectNestedInput = {
+    create?: XOR<interior_paymentsCreateWithoutProjectInput, interior_paymentsUncheckedCreateWithoutProjectInput> | interior_paymentsCreateWithoutProjectInput[] | interior_paymentsUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: interior_paymentsCreateOrConnectWithoutProjectInput | interior_paymentsCreateOrConnectWithoutProjectInput[]
+    upsert?: interior_paymentsUpsertWithWhereUniqueWithoutProjectInput | interior_paymentsUpsertWithWhereUniqueWithoutProjectInput[]
+    createMany?: interior_paymentsCreateManyProjectInputEnvelope
+    set?: interior_paymentsWhereUniqueInput | interior_paymentsWhereUniqueInput[]
+    disconnect?: interior_paymentsWhereUniqueInput | interior_paymentsWhereUniqueInput[]
+    delete?: interior_paymentsWhereUniqueInput | interior_paymentsWhereUniqueInput[]
+    connect?: interior_paymentsWhereUniqueInput | interior_paymentsWhereUniqueInput[]
+    update?: interior_paymentsUpdateWithWhereUniqueWithoutProjectInput | interior_paymentsUpdateWithWhereUniqueWithoutProjectInput[]
+    updateMany?: interior_paymentsUpdateManyWithWhereWithoutProjectInput | interior_paymentsUpdateManyWithWhereWithoutProjectInput[]
+    deleteMany?: interior_paymentsScalarWhereInput | interior_paymentsScalarWhereInput[]
   }
 
   export type contractor_work_logsUncheckedUpdateManyWithoutProjectNestedInput = {
@@ -39598,6 +41302,36 @@ export namespace Prisma {
     update?: XOR<XOR<projectsUpdateToOneWithWhereWithoutContractorPaymentsInput, projectsUpdateWithoutContractorPaymentsInput>, projectsUncheckedUpdateWithoutContractorPaymentsInput>
   }
 
+  export type interiorsCreateNestedOneWithoutPaymentsInput = {
+    create?: XOR<interiorsCreateWithoutPaymentsInput, interiorsUncheckedCreateWithoutPaymentsInput>
+    connectOrCreate?: interiorsCreateOrConnectWithoutPaymentsInput
+    connect?: interiorsWhereUniqueInput
+  }
+
+  export type projectsCreateNestedOneWithoutInteriorPaymentsInput = {
+    create?: XOR<projectsCreateWithoutInteriorPaymentsInput, projectsUncheckedCreateWithoutInteriorPaymentsInput>
+    connectOrCreate?: projectsCreateOrConnectWithoutInteriorPaymentsInput
+    connect?: projectsWhereUniqueInput
+  }
+
+  export type interiorsUpdateOneRequiredWithoutPaymentsNestedInput = {
+    create?: XOR<interiorsCreateWithoutPaymentsInput, interiorsUncheckedCreateWithoutPaymentsInput>
+    connectOrCreate?: interiorsCreateOrConnectWithoutPaymentsInput
+    upsert?: interiorsUpsertWithoutPaymentsInput
+    connect?: interiorsWhereUniqueInput
+    update?: XOR<XOR<interiorsUpdateToOneWithWhereWithoutPaymentsInput, interiorsUpdateWithoutPaymentsInput>, interiorsUncheckedUpdateWithoutPaymentsInput>
+  }
+
+  export type projectsUpdateOneWithoutInteriorPaymentsNestedInput = {
+    create?: XOR<projectsCreateWithoutInteriorPaymentsInput, projectsUncheckedCreateWithoutInteriorPaymentsInput>
+    connectOrCreate?: projectsCreateOrConnectWithoutInteriorPaymentsInput
+    upsert?: projectsUpsertWithoutInteriorPaymentsInput
+    disconnect?: projectsWhereInput | boolean
+    delete?: projectsWhereInput | boolean
+    connect?: projectsWhereUniqueInput
+    update?: XOR<XOR<projectsUpdateToOneWithWhereWithoutInteriorPaymentsInput, projectsUpdateWithoutInteriorPaymentsInput>, projectsUncheckedUpdateWithoutInteriorPaymentsInput>
+  }
+
   export type contractorsCreateNestedOneWithoutWorkLogsInput = {
     create?: XOR<contractorsCreateWithoutWorkLogsInput, contractorsUncheckedCreateWithoutWorkLogsInput>
     connectOrCreate?: contractorsCreateOrConnectWithoutWorkLogsInput
@@ -40045,6 +41779,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsCreateNestedManyWithoutProjectInput
     projectPayments?: project_paymentsCreateNestedManyWithoutProjectInput
     contractorPayments?: contractor_paymentsCreateNestedManyWithoutProjectInput
+    interiorPayments?: interior_paymentsCreateNestedManyWithoutProjectInput
     contractorWorkLogs?: contractor_work_logsCreateNestedManyWithoutProjectInput
     lowMaterials?: low_materialsCreateNestedManyWithoutProjectInput
   }
@@ -40072,6 +41807,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUncheckedCreateNestedManyWithoutProjectInput
     projectPayments?: project_paymentsUncheckedCreateNestedManyWithoutProjectInput
     contractorPayments?: contractor_paymentsUncheckedCreateNestedManyWithoutProjectInput
+    interiorPayments?: interior_paymentsUncheckedCreateNestedManyWithoutProjectInput
     contractorWorkLogs?: contractor_work_logsUncheckedCreateNestedManyWithoutProjectInput
     lowMaterials?: low_materialsUncheckedCreateNestedManyWithoutProjectInput
   }
@@ -40109,6 +41845,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsCreateNestedManyWithoutProjectInput
     projectPayments?: project_paymentsCreateNestedManyWithoutProjectInput
     contractorPayments?: contractor_paymentsCreateNestedManyWithoutProjectInput
+    interiorPayments?: interior_paymentsCreateNestedManyWithoutProjectInput
     contractorWorkLogs?: contractor_work_logsCreateNestedManyWithoutProjectInput
     lowMaterials?: low_materialsCreateNestedManyWithoutProjectInput
   }
@@ -40136,6 +41873,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUncheckedCreateNestedManyWithoutProjectInput
     projectPayments?: project_paymentsUncheckedCreateNestedManyWithoutProjectInput
     contractorPayments?: contractor_paymentsUncheckedCreateNestedManyWithoutProjectInput
+    interiorPayments?: interior_paymentsUncheckedCreateNestedManyWithoutProjectInput
     contractorWorkLogs?: contractor_work_logsUncheckedCreateNestedManyWithoutProjectInput
     lowMaterials?: low_materialsUncheckedCreateNestedManyWithoutProjectInput
   }
@@ -40596,6 +42334,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsCreateNestedManyWithoutProjectInput
     projectPayments?: project_paymentsCreateNestedManyWithoutProjectInput
     contractorPayments?: contractor_paymentsCreateNestedManyWithoutProjectInput
+    interiorPayments?: interior_paymentsCreateNestedManyWithoutProjectInput
     contractorWorkLogs?: contractor_work_logsCreateNestedManyWithoutProjectInput
     lowMaterials?: low_materialsCreateNestedManyWithoutProjectInput
   }
@@ -40623,6 +42362,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUncheckedCreateNestedManyWithoutProjectInput
     projectPayments?: project_paymentsUncheckedCreateNestedManyWithoutProjectInput
     contractorPayments?: contractor_paymentsUncheckedCreateNestedManyWithoutProjectInput
+    interiorPayments?: interior_paymentsUncheckedCreateNestedManyWithoutProjectInput
     contractorWorkLogs?: contractor_work_logsUncheckedCreateNestedManyWithoutProjectInput
     lowMaterials?: low_materialsUncheckedCreateNestedManyWithoutProjectInput
   }
@@ -40970,6 +42710,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsCreateNestedManyWithoutProjectInput
     projectPayments?: project_paymentsCreateNestedManyWithoutProjectInput
     contractorPayments?: contractor_paymentsCreateNestedManyWithoutProjectInput
+    interiorPayments?: interior_paymentsCreateNestedManyWithoutProjectInput
     contractorWorkLogs?: contractor_work_logsCreateNestedManyWithoutProjectInput
     lowMaterials?: low_materialsCreateNestedManyWithoutProjectInput
   }
@@ -40997,6 +42738,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUncheckedCreateNestedManyWithoutProjectInput
     projectPayments?: project_paymentsUncheckedCreateNestedManyWithoutProjectInput
     contractorPayments?: contractor_paymentsUncheckedCreateNestedManyWithoutProjectInput
+    interiorPayments?: interior_paymentsUncheckedCreateNestedManyWithoutProjectInput
     contractorWorkLogs?: contractor_work_logsUncheckedCreateNestedManyWithoutProjectInput
     lowMaterials?: low_materialsUncheckedCreateNestedManyWithoutProjectInput
   }
@@ -41008,6 +42750,40 @@ export namespace Prisma {
 
   export type projectsCreateManyInteriorInputEnvelope = {
     data: projectsCreateManyInteriorInput | projectsCreateManyInteriorInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type interior_paymentsCreateWithoutInteriorInput = {
+    id?: string
+    projectName?: string | null
+    amount: Decimal | DecimalJsLike | number | string
+    type?: string
+    paymentMode?: string | null
+    paymentDate?: Date | string
+    remarks?: string | null
+    createdAt?: Date | string
+    project?: projectsCreateNestedOneWithoutInteriorPaymentsInput
+  }
+
+  export type interior_paymentsUncheckedCreateWithoutInteriorInput = {
+    id?: string
+    projectId?: string | null
+    projectName?: string | null
+    amount: Decimal | DecimalJsLike | number | string
+    type?: string
+    paymentMode?: string | null
+    paymentDate?: Date | string
+    remarks?: string | null
+    createdAt?: Date | string
+  }
+
+  export type interior_paymentsCreateOrConnectWithoutInteriorInput = {
+    where: interior_paymentsWhereUniqueInput
+    create: XOR<interior_paymentsCreateWithoutInteriorInput, interior_paymentsUncheckedCreateWithoutInteriorInput>
+  }
+
+  export type interior_paymentsCreateManyInteriorInputEnvelope = {
+    data: interior_paymentsCreateManyInteriorInput | interior_paymentsCreateManyInteriorInput[]
     skipDuplicates?: boolean
   }
 
@@ -41025,6 +42801,38 @@ export namespace Prisma {
   export type projectsUpdateManyWithWhereWithoutInteriorInput = {
     where: projectsScalarWhereInput
     data: XOR<projectsUpdateManyMutationInput, projectsUncheckedUpdateManyWithoutInteriorInput>
+  }
+
+  export type interior_paymentsUpsertWithWhereUniqueWithoutInteriorInput = {
+    where: interior_paymentsWhereUniqueInput
+    update: XOR<interior_paymentsUpdateWithoutInteriorInput, interior_paymentsUncheckedUpdateWithoutInteriorInput>
+    create: XOR<interior_paymentsCreateWithoutInteriorInput, interior_paymentsUncheckedCreateWithoutInteriorInput>
+  }
+
+  export type interior_paymentsUpdateWithWhereUniqueWithoutInteriorInput = {
+    where: interior_paymentsWhereUniqueInput
+    data: XOR<interior_paymentsUpdateWithoutInteriorInput, interior_paymentsUncheckedUpdateWithoutInteriorInput>
+  }
+
+  export type interior_paymentsUpdateManyWithWhereWithoutInteriorInput = {
+    where: interior_paymentsScalarWhereInput
+    data: XOR<interior_paymentsUpdateManyMutationInput, interior_paymentsUncheckedUpdateManyWithoutInteriorInput>
+  }
+
+  export type interior_paymentsScalarWhereInput = {
+    AND?: interior_paymentsScalarWhereInput | interior_paymentsScalarWhereInput[]
+    OR?: interior_paymentsScalarWhereInput[]
+    NOT?: interior_paymentsScalarWhereInput | interior_paymentsScalarWhereInput[]
+    id?: UuidFilter<"interior_payments"> | string
+    interiorId?: UuidFilter<"interior_payments"> | string
+    projectId?: UuidNullableFilter<"interior_payments"> | string | null
+    projectName?: StringNullableFilter<"interior_payments"> | string | null
+    amount?: DecimalFilter<"interior_payments"> | Decimal | DecimalJsLike | number | string
+    type?: StringFilter<"interior_payments"> | string
+    paymentMode?: StringNullableFilter<"interior_payments"> | string | null
+    paymentDate?: DateTimeFilter<"interior_payments"> | Date | string
+    remarks?: StringNullableFilter<"interior_payments"> | string | null
+    createdAt?: DateTimeFilter<"interior_payments"> | Date | string
   }
 
   export type usersCreateWithoutProjectsInput = {
@@ -41102,6 +42910,7 @@ export namespace Prisma {
     address?: string | null
     commissionFeePercentage?: Decimal | DecimalJsLike | number | string | null
     createdAt?: Date | string
+    payments?: interior_paymentsCreateNestedManyWithoutInteriorInput
   }
 
   export type interiorsUncheckedCreateWithoutProjectsInput = {
@@ -41113,6 +42922,7 @@ export namespace Prisma {
     address?: string | null
     commissionFeePercentage?: Decimal | DecimalJsLike | number | string | null
     createdAt?: Date | string
+    payments?: interior_paymentsUncheckedCreateNestedManyWithoutInteriorInput
   }
 
   export type interiorsCreateOrConnectWithoutProjectsInput = {
@@ -41407,6 +43217,40 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type interior_paymentsCreateWithoutProjectInput = {
+    id?: string
+    projectName?: string | null
+    amount: Decimal | DecimalJsLike | number | string
+    type?: string
+    paymentMode?: string | null
+    paymentDate?: Date | string
+    remarks?: string | null
+    createdAt?: Date | string
+    interior: interiorsCreateNestedOneWithoutPaymentsInput
+  }
+
+  export type interior_paymentsUncheckedCreateWithoutProjectInput = {
+    id?: string
+    interiorId: string
+    projectName?: string | null
+    amount: Decimal | DecimalJsLike | number | string
+    type?: string
+    paymentMode?: string | null
+    paymentDate?: Date | string
+    remarks?: string | null
+    createdAt?: Date | string
+  }
+
+  export type interior_paymentsCreateOrConnectWithoutProjectInput = {
+    where: interior_paymentsWhereUniqueInput
+    create: XOR<interior_paymentsCreateWithoutProjectInput, interior_paymentsUncheckedCreateWithoutProjectInput>
+  }
+
+  export type interior_paymentsCreateManyProjectInputEnvelope = {
+    data: interior_paymentsCreateManyProjectInput | interior_paymentsCreateManyProjectInput[]
+    skipDuplicates?: boolean
+  }
+
   export type contractor_work_logsCreateWithoutProjectInput = {
     id?: string
     date: Date | string
@@ -41567,6 +43411,7 @@ export namespace Prisma {
     address?: NullableStringFieldUpdateOperationsInput | string | null
     commissionFeePercentage?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    payments?: interior_paymentsUpdateManyWithoutInteriorNestedInput
   }
 
   export type interiorsUncheckedUpdateWithoutProjectsInput = {
@@ -41578,6 +43423,7 @@ export namespace Prisma {
     address?: NullableStringFieldUpdateOperationsInput | string | null
     commissionFeePercentage?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    payments?: interior_paymentsUncheckedUpdateManyWithoutInteriorNestedInput
   }
 
   export type usersUpsertWithoutSupervisedProjectsInput = {
@@ -41812,6 +43658,22 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"contractor_payments"> | Date | string
   }
 
+  export type interior_paymentsUpsertWithWhereUniqueWithoutProjectInput = {
+    where: interior_paymentsWhereUniqueInput
+    update: XOR<interior_paymentsUpdateWithoutProjectInput, interior_paymentsUncheckedUpdateWithoutProjectInput>
+    create: XOR<interior_paymentsCreateWithoutProjectInput, interior_paymentsUncheckedCreateWithoutProjectInput>
+  }
+
+  export type interior_paymentsUpdateWithWhereUniqueWithoutProjectInput = {
+    where: interior_paymentsWhereUniqueInput
+    data: XOR<interior_paymentsUpdateWithoutProjectInput, interior_paymentsUncheckedUpdateWithoutProjectInput>
+  }
+
+  export type interior_paymentsUpdateManyWithWhereWithoutProjectInput = {
+    where: interior_paymentsScalarWhereInput
+    data: XOR<interior_paymentsUpdateManyMutationInput, interior_paymentsUncheckedUpdateManyWithoutProjectInput>
+  }
+
   export type contractor_work_logsUpsertWithWhereUniqueWithoutProjectInput = {
     where: contractor_work_logsWhereUniqueInput
     update: XOR<contractor_work_logsUpdateWithoutProjectInput, contractor_work_logsUncheckedUpdateWithoutProjectInput>
@@ -41984,6 +43846,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsCreateNestedManyWithoutProjectInput
     projectPayments?: project_paymentsCreateNestedManyWithoutProjectInput
     contractorPayments?: contractor_paymentsCreateNestedManyWithoutProjectInput
+    interiorPayments?: interior_paymentsCreateNestedManyWithoutProjectInput
     contractorWorkLogs?: contractor_work_logsCreateNestedManyWithoutProjectInput
     lowMaterials?: low_materialsCreateNestedManyWithoutProjectInput
   }
@@ -42011,6 +43874,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUncheckedCreateNestedManyWithoutProjectInput
     projectPayments?: project_paymentsUncheckedCreateNestedManyWithoutProjectInput
     contractorPayments?: contractor_paymentsUncheckedCreateNestedManyWithoutProjectInput
+    interiorPayments?: interior_paymentsUncheckedCreateNestedManyWithoutProjectInput
     contractorWorkLogs?: contractor_work_logsUncheckedCreateNestedManyWithoutProjectInput
     lowMaterials?: low_materialsUncheckedCreateNestedManyWithoutProjectInput
   }
@@ -42090,6 +43954,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUpdateManyWithoutProjectNestedInput
     projectPayments?: project_paymentsUpdateManyWithoutProjectNestedInput
     contractorPayments?: contractor_paymentsUpdateManyWithoutProjectNestedInput
+    interiorPayments?: interior_paymentsUpdateManyWithoutProjectNestedInput
     contractorWorkLogs?: contractor_work_logsUpdateManyWithoutProjectNestedInput
     lowMaterials?: low_materialsUpdateManyWithoutProjectNestedInput
   }
@@ -42117,6 +43982,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUncheckedUpdateManyWithoutProjectNestedInput
     projectPayments?: project_paymentsUncheckedUpdateManyWithoutProjectNestedInput
     contractorPayments?: contractor_paymentsUncheckedUpdateManyWithoutProjectNestedInput
+    interiorPayments?: interior_paymentsUncheckedUpdateManyWithoutProjectNestedInput
     contractorWorkLogs?: contractor_work_logsUncheckedUpdateManyWithoutProjectNestedInput
     lowMaterials?: low_materialsUncheckedUpdateManyWithoutProjectNestedInput
   }
@@ -42192,6 +44058,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsCreateNestedManyWithoutProjectInput
     projectPayments?: project_paymentsCreateNestedManyWithoutProjectInput
     contractorPayments?: contractor_paymentsCreateNestedManyWithoutProjectInput
+    interiorPayments?: interior_paymentsCreateNestedManyWithoutProjectInput
     contractorWorkLogs?: contractor_work_logsCreateNestedManyWithoutProjectInput
     lowMaterials?: low_materialsCreateNestedManyWithoutProjectInput
   }
@@ -42219,6 +44086,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUncheckedCreateNestedManyWithoutProjectInput
     projectPayments?: project_paymentsUncheckedCreateNestedManyWithoutProjectInput
     contractorPayments?: contractor_paymentsUncheckedCreateNestedManyWithoutProjectInput
+    interiorPayments?: interior_paymentsUncheckedCreateNestedManyWithoutProjectInput
     contractorWorkLogs?: contractor_work_logsUncheckedCreateNestedManyWithoutProjectInput
     lowMaterials?: low_materialsUncheckedCreateNestedManyWithoutProjectInput
   }
@@ -42262,6 +44130,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUpdateManyWithoutProjectNestedInput
     projectPayments?: project_paymentsUpdateManyWithoutProjectNestedInput
     contractorPayments?: contractor_paymentsUpdateManyWithoutProjectNestedInput
+    interiorPayments?: interior_paymentsUpdateManyWithoutProjectNestedInput
     contractorWorkLogs?: contractor_work_logsUpdateManyWithoutProjectNestedInput
     lowMaterials?: low_materialsUpdateManyWithoutProjectNestedInput
   }
@@ -42289,6 +44158,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUncheckedUpdateManyWithoutProjectNestedInput
     projectPayments?: project_paymentsUncheckedUpdateManyWithoutProjectNestedInput
     contractorPayments?: contractor_paymentsUncheckedUpdateManyWithoutProjectNestedInput
+    interiorPayments?: interior_paymentsUncheckedUpdateManyWithoutProjectNestedInput
     contractorWorkLogs?: contractor_work_logsUncheckedUpdateManyWithoutProjectNestedInput
     lowMaterials?: low_materialsUncheckedUpdateManyWithoutProjectNestedInput
   }
@@ -42412,6 +44282,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsCreateNestedManyWithoutProjectInput
     projectPayments?: project_paymentsCreateNestedManyWithoutProjectInput
     contractorPayments?: contractor_paymentsCreateNestedManyWithoutProjectInput
+    interiorPayments?: interior_paymentsCreateNestedManyWithoutProjectInput
     contractorWorkLogs?: contractor_work_logsCreateNestedManyWithoutProjectInput
     lowMaterials?: low_materialsCreateNestedManyWithoutProjectInput
   }
@@ -42439,6 +44310,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUncheckedCreateNestedManyWithoutProjectInput
     projectPayments?: project_paymentsUncheckedCreateNestedManyWithoutProjectInput
     contractorPayments?: contractor_paymentsUncheckedCreateNestedManyWithoutProjectInput
+    interiorPayments?: interior_paymentsUncheckedCreateNestedManyWithoutProjectInput
     contractorWorkLogs?: contractor_work_logsUncheckedCreateNestedManyWithoutProjectInput
     lowMaterials?: low_materialsUncheckedCreateNestedManyWithoutProjectInput
   }
@@ -42548,6 +44420,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUpdateManyWithoutProjectNestedInput
     projectPayments?: project_paymentsUpdateManyWithoutProjectNestedInput
     contractorPayments?: contractor_paymentsUpdateManyWithoutProjectNestedInput
+    interiorPayments?: interior_paymentsUpdateManyWithoutProjectNestedInput
     contractorWorkLogs?: contractor_work_logsUpdateManyWithoutProjectNestedInput
     lowMaterials?: low_materialsUpdateManyWithoutProjectNestedInput
   }
@@ -42575,6 +44448,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUncheckedUpdateManyWithoutProjectNestedInput
     projectPayments?: project_paymentsUncheckedUpdateManyWithoutProjectNestedInput
     contractorPayments?: contractor_paymentsUncheckedUpdateManyWithoutProjectNestedInput
+    interiorPayments?: interior_paymentsUncheckedUpdateManyWithoutProjectNestedInput
     contractorWorkLogs?: contractor_work_logsUncheckedUpdateManyWithoutProjectNestedInput
     lowMaterials?: low_materialsUncheckedUpdateManyWithoutProjectNestedInput
   }
@@ -42707,6 +44581,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsCreateNestedManyWithoutProjectInput
     projectPayments?: project_paymentsCreateNestedManyWithoutProjectInput
     contractorPayments?: contractor_paymentsCreateNestedManyWithoutProjectInput
+    interiorPayments?: interior_paymentsCreateNestedManyWithoutProjectInput
     contractorWorkLogs?: contractor_work_logsCreateNestedManyWithoutProjectInput
     lowMaterials?: low_materialsCreateNestedManyWithoutProjectInput
   }
@@ -42734,6 +44609,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUncheckedCreateNestedManyWithoutProjectInput
     projectPayments?: project_paymentsUncheckedCreateNestedManyWithoutProjectInput
     contractorPayments?: contractor_paymentsUncheckedCreateNestedManyWithoutProjectInput
+    interiorPayments?: interior_paymentsUncheckedCreateNestedManyWithoutProjectInput
     contractorWorkLogs?: contractor_work_logsUncheckedCreateNestedManyWithoutProjectInput
     lowMaterials?: low_materialsUncheckedCreateNestedManyWithoutProjectInput
   }
@@ -42810,6 +44686,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUpdateManyWithoutProjectNestedInput
     projectPayments?: project_paymentsUpdateManyWithoutProjectNestedInput
     contractorPayments?: contractor_paymentsUpdateManyWithoutProjectNestedInput
+    interiorPayments?: interior_paymentsUpdateManyWithoutProjectNestedInput
     contractorWorkLogs?: contractor_work_logsUpdateManyWithoutProjectNestedInput
     lowMaterials?: low_materialsUpdateManyWithoutProjectNestedInput
   }
@@ -42837,6 +44714,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUncheckedUpdateManyWithoutProjectNestedInput
     projectPayments?: project_paymentsUncheckedUpdateManyWithoutProjectNestedInput
     contractorPayments?: contractor_paymentsUncheckedUpdateManyWithoutProjectNestedInput
+    interiorPayments?: interior_paymentsUncheckedUpdateManyWithoutProjectNestedInput
     contractorWorkLogs?: contractor_work_logsUncheckedUpdateManyWithoutProjectNestedInput
     lowMaterials?: low_materialsUncheckedUpdateManyWithoutProjectNestedInput
   }
@@ -42864,6 +44742,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsCreateNestedManyWithoutProjectInput
     projectPayments?: project_paymentsCreateNestedManyWithoutProjectInput
     contractorPayments?: contractor_paymentsCreateNestedManyWithoutProjectInput
+    interiorPayments?: interior_paymentsCreateNestedManyWithoutProjectInput
     contractorWorkLogs?: contractor_work_logsCreateNestedManyWithoutProjectInput
     lowMaterials?: low_materialsCreateNestedManyWithoutProjectInput
   }
@@ -42891,6 +44770,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUncheckedCreateNestedManyWithoutProjectInput
     projectPayments?: project_paymentsUncheckedCreateNestedManyWithoutProjectInput
     contractorPayments?: contractor_paymentsUncheckedCreateNestedManyWithoutProjectInput
+    interiorPayments?: interior_paymentsUncheckedCreateNestedManyWithoutProjectInput
     contractorWorkLogs?: contractor_work_logsUncheckedCreateNestedManyWithoutProjectInput
     lowMaterials?: low_materialsUncheckedCreateNestedManyWithoutProjectInput
   }
@@ -42965,6 +44845,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUpdateManyWithoutProjectNestedInput
     projectPayments?: project_paymentsUpdateManyWithoutProjectNestedInput
     contractorPayments?: contractor_paymentsUpdateManyWithoutProjectNestedInput
+    interiorPayments?: interior_paymentsUpdateManyWithoutProjectNestedInput
     contractorWorkLogs?: contractor_work_logsUpdateManyWithoutProjectNestedInput
     lowMaterials?: low_materialsUpdateManyWithoutProjectNestedInput
   }
@@ -42992,6 +44873,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUncheckedUpdateManyWithoutProjectNestedInput
     projectPayments?: project_paymentsUncheckedUpdateManyWithoutProjectNestedInput
     contractorPayments?: contractor_paymentsUncheckedUpdateManyWithoutProjectNestedInput
+    interiorPayments?: interior_paymentsUncheckedUpdateManyWithoutProjectNestedInput
     contractorWorkLogs?: contractor_work_logsUncheckedUpdateManyWithoutProjectNestedInput
     lowMaterials?: low_materialsUncheckedUpdateManyWithoutProjectNestedInput
   }
@@ -43056,6 +44938,7 @@ export namespace Prisma {
     projectProducts?: project_productsCreateNestedManyWithoutProjectInput
     projectPayments?: project_paymentsCreateNestedManyWithoutProjectInput
     contractorPayments?: contractor_paymentsCreateNestedManyWithoutProjectInput
+    interiorPayments?: interior_paymentsCreateNestedManyWithoutProjectInput
     contractorWorkLogs?: contractor_work_logsCreateNestedManyWithoutProjectInput
     lowMaterials?: low_materialsCreateNestedManyWithoutProjectInput
   }
@@ -43083,6 +44966,7 @@ export namespace Prisma {
     projectProducts?: project_productsUncheckedCreateNestedManyWithoutProjectInput
     projectPayments?: project_paymentsUncheckedCreateNestedManyWithoutProjectInput
     contractorPayments?: contractor_paymentsUncheckedCreateNestedManyWithoutProjectInput
+    interiorPayments?: interior_paymentsUncheckedCreateNestedManyWithoutProjectInput
     contractorWorkLogs?: contractor_work_logsUncheckedCreateNestedManyWithoutProjectInput
     lowMaterials?: low_materialsUncheckedCreateNestedManyWithoutProjectInput
   }
@@ -43157,6 +45041,7 @@ export namespace Prisma {
     projectProducts?: project_productsUpdateManyWithoutProjectNestedInput
     projectPayments?: project_paymentsUpdateManyWithoutProjectNestedInput
     contractorPayments?: contractor_paymentsUpdateManyWithoutProjectNestedInput
+    interiorPayments?: interior_paymentsUpdateManyWithoutProjectNestedInput
     contractorWorkLogs?: contractor_work_logsUpdateManyWithoutProjectNestedInput
     lowMaterials?: low_materialsUpdateManyWithoutProjectNestedInput
   }
@@ -43184,6 +45069,7 @@ export namespace Prisma {
     projectProducts?: project_productsUncheckedUpdateManyWithoutProjectNestedInput
     projectPayments?: project_paymentsUncheckedUpdateManyWithoutProjectNestedInput
     contractorPayments?: contractor_paymentsUncheckedUpdateManyWithoutProjectNestedInput
+    interiorPayments?: interior_paymentsUncheckedUpdateManyWithoutProjectNestedInput
     contractorWorkLogs?: contractor_work_logsUncheckedUpdateManyWithoutProjectNestedInput
     lowMaterials?: low_materialsUncheckedUpdateManyWithoutProjectNestedInput
   }
@@ -43248,6 +45134,7 @@ export namespace Prisma {
     projectProducts?: project_productsCreateNestedManyWithoutProjectInput
     materialLogs?: project_material_logsCreateNestedManyWithoutProjectInput
     contractorPayments?: contractor_paymentsCreateNestedManyWithoutProjectInput
+    interiorPayments?: interior_paymentsCreateNestedManyWithoutProjectInput
     contractorWorkLogs?: contractor_work_logsCreateNestedManyWithoutProjectInput
     lowMaterials?: low_materialsCreateNestedManyWithoutProjectInput
   }
@@ -43275,6 +45162,7 @@ export namespace Prisma {
     projectProducts?: project_productsUncheckedCreateNestedManyWithoutProjectInput
     materialLogs?: project_material_logsUncheckedCreateNestedManyWithoutProjectInput
     contractorPayments?: contractor_paymentsUncheckedCreateNestedManyWithoutProjectInput
+    interiorPayments?: interior_paymentsUncheckedCreateNestedManyWithoutProjectInput
     contractorWorkLogs?: contractor_work_logsUncheckedCreateNestedManyWithoutProjectInput
     lowMaterials?: low_materialsUncheckedCreateNestedManyWithoutProjectInput
   }
@@ -43345,6 +45233,7 @@ export namespace Prisma {
     projectProducts?: project_productsUpdateManyWithoutProjectNestedInput
     materialLogs?: project_material_logsUpdateManyWithoutProjectNestedInput
     contractorPayments?: contractor_paymentsUpdateManyWithoutProjectNestedInput
+    interiorPayments?: interior_paymentsUpdateManyWithoutProjectNestedInput
     contractorWorkLogs?: contractor_work_logsUpdateManyWithoutProjectNestedInput
     lowMaterials?: low_materialsUpdateManyWithoutProjectNestedInput
   }
@@ -43372,6 +45261,7 @@ export namespace Prisma {
     projectProducts?: project_productsUncheckedUpdateManyWithoutProjectNestedInput
     materialLogs?: project_material_logsUncheckedUpdateManyWithoutProjectNestedInput
     contractorPayments?: contractor_paymentsUncheckedUpdateManyWithoutProjectNestedInput
+    interiorPayments?: interior_paymentsUncheckedUpdateManyWithoutProjectNestedInput
     contractorWorkLogs?: contractor_work_logsUncheckedUpdateManyWithoutProjectNestedInput
     lowMaterials?: low_materialsUncheckedUpdateManyWithoutProjectNestedInput
   }
@@ -43557,6 +45447,7 @@ export namespace Prisma {
     projectProducts?: project_productsCreateNestedManyWithoutProjectInput
     materialLogs?: project_material_logsCreateNestedManyWithoutProjectInput
     projectPayments?: project_paymentsCreateNestedManyWithoutProjectInput
+    interiorPayments?: interior_paymentsCreateNestedManyWithoutProjectInput
     contractorWorkLogs?: contractor_work_logsCreateNestedManyWithoutProjectInput
     lowMaterials?: low_materialsCreateNestedManyWithoutProjectInput
   }
@@ -43584,6 +45475,7 @@ export namespace Prisma {
     projectProducts?: project_productsUncheckedCreateNestedManyWithoutProjectInput
     materialLogs?: project_material_logsUncheckedCreateNestedManyWithoutProjectInput
     projectPayments?: project_paymentsUncheckedCreateNestedManyWithoutProjectInput
+    interiorPayments?: interior_paymentsUncheckedCreateNestedManyWithoutProjectInput
     contractorWorkLogs?: contractor_work_logsUncheckedCreateNestedManyWithoutProjectInput
     lowMaterials?: low_materialsUncheckedCreateNestedManyWithoutProjectInput
   }
@@ -43660,6 +45552,7 @@ export namespace Prisma {
     projectProducts?: project_productsUpdateManyWithoutProjectNestedInput
     materialLogs?: project_material_logsUpdateManyWithoutProjectNestedInput
     projectPayments?: project_paymentsUpdateManyWithoutProjectNestedInput
+    interiorPayments?: interior_paymentsUpdateManyWithoutProjectNestedInput
     contractorWorkLogs?: contractor_work_logsUpdateManyWithoutProjectNestedInput
     lowMaterials?: low_materialsUpdateManyWithoutProjectNestedInput
   }
@@ -43687,6 +45580,199 @@ export namespace Prisma {
     projectProducts?: project_productsUncheckedUpdateManyWithoutProjectNestedInput
     materialLogs?: project_material_logsUncheckedUpdateManyWithoutProjectNestedInput
     projectPayments?: project_paymentsUncheckedUpdateManyWithoutProjectNestedInput
+    interiorPayments?: interior_paymentsUncheckedUpdateManyWithoutProjectNestedInput
+    contractorWorkLogs?: contractor_work_logsUncheckedUpdateManyWithoutProjectNestedInput
+    lowMaterials?: low_materialsUncheckedUpdateManyWithoutProjectNestedInput
+  }
+
+  export type interiorsCreateWithoutPaymentsInput = {
+    id?: string
+    name: string
+    email?: string | null
+    phonenumber?: string | null
+    alternatePhonenumber?: string | null
+    address?: string | null
+    commissionFeePercentage?: Decimal | DecimalJsLike | number | string | null
+    createdAt?: Date | string
+    projects?: projectsCreateNestedManyWithoutInteriorInput
+  }
+
+  export type interiorsUncheckedCreateWithoutPaymentsInput = {
+    id?: string
+    name: string
+    email?: string | null
+    phonenumber?: string | null
+    alternatePhonenumber?: string | null
+    address?: string | null
+    commissionFeePercentage?: Decimal | DecimalJsLike | number | string | null
+    createdAt?: Date | string
+    projects?: projectsUncheckedCreateNestedManyWithoutInteriorInput
+  }
+
+  export type interiorsCreateOrConnectWithoutPaymentsInput = {
+    where: interiorsWhereUniqueInput
+    create: XOR<interiorsCreateWithoutPaymentsInput, interiorsUncheckedCreateWithoutPaymentsInput>
+  }
+
+  export type projectsCreateWithoutInteriorPaymentsInput = {
+    id?: string
+    name: string
+    status: $Enums.ProjectStatus
+    totalAmount?: Decimal | DecimalJsLike | number | string | null
+    paid?: Decimal | DecimalJsLike | number | string | null
+    discount?: Decimal | DecimalJsLike | number | string | null
+    discountType?: string | null
+    tax?: Decimal | DecimalJsLike | number | string | null
+    agreedPrice?: Decimal | DecimalJsLike | number | string | null
+    projectDate?: Date | string | null
+    createdAt?: Date | string
+    creator: usersCreateNestedOneWithoutProjectsInput
+    customer?: customersCreateNestedOneWithoutProjectsInput
+    interior?: interiorsCreateNestedOneWithoutProjectsInput
+    supervisor?: usersCreateNestedOneWithoutSupervisedProjectsInput
+    tasks?: tasksCreateNestedManyWithoutProjectInput
+    projectAreaColors?: project_area_colorsCreateNestedManyWithoutProjectInput
+    attendance?: labour_attendanceCreateNestedManyWithoutProjectInput
+    labourPayments?: labour_paymentsCreateNestedManyWithoutProjectInput
+    projectProducts?: project_productsCreateNestedManyWithoutProjectInput
+    materialLogs?: project_material_logsCreateNestedManyWithoutProjectInput
+    projectPayments?: project_paymentsCreateNestedManyWithoutProjectInput
+    contractorPayments?: contractor_paymentsCreateNestedManyWithoutProjectInput
+    contractorWorkLogs?: contractor_work_logsCreateNestedManyWithoutProjectInput
+    lowMaterials?: low_materialsCreateNestedManyWithoutProjectInput
+  }
+
+  export type projectsUncheckedCreateWithoutInteriorPaymentsInput = {
+    id?: string
+    name: string
+    customerId?: string | null
+    creatorId: string
+    interiorId?: string | null
+    status: $Enums.ProjectStatus
+    totalAmount?: Decimal | DecimalJsLike | number | string | null
+    paid?: Decimal | DecimalJsLike | number | string | null
+    discount?: Decimal | DecimalJsLike | number | string | null
+    discountType?: string | null
+    tax?: Decimal | DecimalJsLike | number | string | null
+    agreedPrice?: Decimal | DecimalJsLike | number | string | null
+    projectDate?: Date | string | null
+    createdAt?: Date | string
+    supervisorId?: string | null
+    tasks?: tasksUncheckedCreateNestedManyWithoutProjectInput
+    projectAreaColors?: project_area_colorsUncheckedCreateNestedManyWithoutProjectInput
+    attendance?: labour_attendanceUncheckedCreateNestedManyWithoutProjectInput
+    labourPayments?: labour_paymentsUncheckedCreateNestedManyWithoutProjectInput
+    projectProducts?: project_productsUncheckedCreateNestedManyWithoutProjectInput
+    materialLogs?: project_material_logsUncheckedCreateNestedManyWithoutProjectInput
+    projectPayments?: project_paymentsUncheckedCreateNestedManyWithoutProjectInput
+    contractorPayments?: contractor_paymentsUncheckedCreateNestedManyWithoutProjectInput
+    contractorWorkLogs?: contractor_work_logsUncheckedCreateNestedManyWithoutProjectInput
+    lowMaterials?: low_materialsUncheckedCreateNestedManyWithoutProjectInput
+  }
+
+  export type projectsCreateOrConnectWithoutInteriorPaymentsInput = {
+    where: projectsWhereUniqueInput
+    create: XOR<projectsCreateWithoutInteriorPaymentsInput, projectsUncheckedCreateWithoutInteriorPaymentsInput>
+  }
+
+  export type interiorsUpsertWithoutPaymentsInput = {
+    update: XOR<interiorsUpdateWithoutPaymentsInput, interiorsUncheckedUpdateWithoutPaymentsInput>
+    create: XOR<interiorsCreateWithoutPaymentsInput, interiorsUncheckedCreateWithoutPaymentsInput>
+    where?: interiorsWhereInput
+  }
+
+  export type interiorsUpdateToOneWithWhereWithoutPaymentsInput = {
+    where?: interiorsWhereInput
+    data: XOR<interiorsUpdateWithoutPaymentsInput, interiorsUncheckedUpdateWithoutPaymentsInput>
+  }
+
+  export type interiorsUpdateWithoutPaymentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phonenumber?: NullableStringFieldUpdateOperationsInput | string | null
+    alternatePhonenumber?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    commissionFeePercentage?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    projects?: projectsUpdateManyWithoutInteriorNestedInput
+  }
+
+  export type interiorsUncheckedUpdateWithoutPaymentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phonenumber?: NullableStringFieldUpdateOperationsInput | string | null
+    alternatePhonenumber?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    commissionFeePercentage?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    projects?: projectsUncheckedUpdateManyWithoutInteriorNestedInput
+  }
+
+  export type projectsUpsertWithoutInteriorPaymentsInput = {
+    update: XOR<projectsUpdateWithoutInteriorPaymentsInput, projectsUncheckedUpdateWithoutInteriorPaymentsInput>
+    create: XOR<projectsCreateWithoutInteriorPaymentsInput, projectsUncheckedCreateWithoutInteriorPaymentsInput>
+    where?: projectsWhereInput
+  }
+
+  export type projectsUpdateToOneWithWhereWithoutInteriorPaymentsInput = {
+    where?: projectsWhereInput
+    data: XOR<projectsUpdateWithoutInteriorPaymentsInput, projectsUncheckedUpdateWithoutInteriorPaymentsInput>
+  }
+
+  export type projectsUpdateWithoutInteriorPaymentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    status?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+    totalAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    paid?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    discount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    discountType?: NullableStringFieldUpdateOperationsInput | string | null
+    tax?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    agreedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    projectDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    creator?: usersUpdateOneRequiredWithoutProjectsNestedInput
+    customer?: customersUpdateOneWithoutProjectsNestedInput
+    interior?: interiorsUpdateOneWithoutProjectsNestedInput
+    supervisor?: usersUpdateOneWithoutSupervisedProjectsNestedInput
+    tasks?: tasksUpdateManyWithoutProjectNestedInput
+    projectAreaColors?: project_area_colorsUpdateManyWithoutProjectNestedInput
+    attendance?: labour_attendanceUpdateManyWithoutProjectNestedInput
+    labourPayments?: labour_paymentsUpdateManyWithoutProjectNestedInput
+    projectProducts?: project_productsUpdateManyWithoutProjectNestedInput
+    materialLogs?: project_material_logsUpdateManyWithoutProjectNestedInput
+    projectPayments?: project_paymentsUpdateManyWithoutProjectNestedInput
+    contractorPayments?: contractor_paymentsUpdateManyWithoutProjectNestedInput
+    contractorWorkLogs?: contractor_work_logsUpdateManyWithoutProjectNestedInput
+    lowMaterials?: low_materialsUpdateManyWithoutProjectNestedInput
+  }
+
+  export type projectsUncheckedUpdateWithoutInteriorPaymentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    customerId?: NullableStringFieldUpdateOperationsInput | string | null
+    creatorId?: StringFieldUpdateOperationsInput | string
+    interiorId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+    totalAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    paid?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    discount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    discountType?: NullableStringFieldUpdateOperationsInput | string | null
+    tax?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    agreedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    projectDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    supervisorId?: NullableStringFieldUpdateOperationsInput | string | null
+    tasks?: tasksUncheckedUpdateManyWithoutProjectNestedInput
+    projectAreaColors?: project_area_colorsUncheckedUpdateManyWithoutProjectNestedInput
+    attendance?: labour_attendanceUncheckedUpdateManyWithoutProjectNestedInput
+    labourPayments?: labour_paymentsUncheckedUpdateManyWithoutProjectNestedInput
+    projectProducts?: project_productsUncheckedUpdateManyWithoutProjectNestedInput
+    materialLogs?: project_material_logsUncheckedUpdateManyWithoutProjectNestedInput
+    projectPayments?: project_paymentsUncheckedUpdateManyWithoutProjectNestedInput
+    contractorPayments?: contractor_paymentsUncheckedUpdateManyWithoutProjectNestedInput
     contractorWorkLogs?: contractor_work_logsUncheckedUpdateManyWithoutProjectNestedInput
     lowMaterials?: low_materialsUncheckedUpdateManyWithoutProjectNestedInput
   }
@@ -43742,6 +45828,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsCreateNestedManyWithoutProjectInput
     projectPayments?: project_paymentsCreateNestedManyWithoutProjectInput
     contractorPayments?: contractor_paymentsCreateNestedManyWithoutProjectInput
+    interiorPayments?: interior_paymentsCreateNestedManyWithoutProjectInput
     lowMaterials?: low_materialsCreateNestedManyWithoutProjectInput
   }
 
@@ -43769,6 +45856,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUncheckedCreateNestedManyWithoutProjectInput
     projectPayments?: project_paymentsUncheckedCreateNestedManyWithoutProjectInput
     contractorPayments?: contractor_paymentsUncheckedCreateNestedManyWithoutProjectInput
+    interiorPayments?: interior_paymentsUncheckedCreateNestedManyWithoutProjectInput
     lowMaterials?: low_materialsUncheckedCreateNestedManyWithoutProjectInput
   }
 
@@ -43845,6 +45933,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUpdateManyWithoutProjectNestedInput
     projectPayments?: project_paymentsUpdateManyWithoutProjectNestedInput
     contractorPayments?: contractor_paymentsUpdateManyWithoutProjectNestedInput
+    interiorPayments?: interior_paymentsUpdateManyWithoutProjectNestedInput
     lowMaterials?: low_materialsUpdateManyWithoutProjectNestedInput
   }
 
@@ -43872,6 +45961,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUncheckedUpdateManyWithoutProjectNestedInput
     projectPayments?: project_paymentsUncheckedUpdateManyWithoutProjectNestedInput
     contractorPayments?: contractor_paymentsUncheckedUpdateManyWithoutProjectNestedInput
+    interiorPayments?: interior_paymentsUncheckedUpdateManyWithoutProjectNestedInput
     lowMaterials?: low_materialsUncheckedUpdateManyWithoutProjectNestedInput
   }
 
@@ -43899,6 +45989,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsCreateNestedManyWithoutProjectInput
     projectPayments?: project_paymentsCreateNestedManyWithoutProjectInput
     contractorPayments?: contractor_paymentsCreateNestedManyWithoutProjectInput
+    interiorPayments?: interior_paymentsCreateNestedManyWithoutProjectInput
     contractorWorkLogs?: contractor_work_logsCreateNestedManyWithoutProjectInput
   }
 
@@ -43926,6 +46017,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUncheckedCreateNestedManyWithoutProjectInput
     projectPayments?: project_paymentsUncheckedCreateNestedManyWithoutProjectInput
     contractorPayments?: contractor_paymentsUncheckedCreateNestedManyWithoutProjectInput
+    interiorPayments?: interior_paymentsUncheckedCreateNestedManyWithoutProjectInput
     contractorWorkLogs?: contractor_work_logsUncheckedCreateNestedManyWithoutProjectInput
   }
 
@@ -43969,6 +46061,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUpdateManyWithoutProjectNestedInput
     projectPayments?: project_paymentsUpdateManyWithoutProjectNestedInput
     contractorPayments?: contractor_paymentsUpdateManyWithoutProjectNestedInput
+    interiorPayments?: interior_paymentsUpdateManyWithoutProjectNestedInput
     contractorWorkLogs?: contractor_work_logsUpdateManyWithoutProjectNestedInput
   }
 
@@ -43996,6 +46089,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUncheckedUpdateManyWithoutProjectNestedInput
     projectPayments?: project_paymentsUncheckedUpdateManyWithoutProjectNestedInput
     contractorPayments?: contractor_paymentsUncheckedUpdateManyWithoutProjectNestedInput
+    interiorPayments?: interior_paymentsUncheckedUpdateManyWithoutProjectNestedInput
     contractorWorkLogs?: contractor_work_logsUncheckedUpdateManyWithoutProjectNestedInput
   }
 
@@ -44189,6 +46283,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUpdateManyWithoutProjectNestedInput
     projectPayments?: project_paymentsUpdateManyWithoutProjectNestedInput
     contractorPayments?: contractor_paymentsUpdateManyWithoutProjectNestedInput
+    interiorPayments?: interior_paymentsUpdateManyWithoutProjectNestedInput
     contractorWorkLogs?: contractor_work_logsUpdateManyWithoutProjectNestedInput
     lowMaterials?: low_materialsUpdateManyWithoutProjectNestedInput
   }
@@ -44216,6 +46311,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUncheckedUpdateManyWithoutProjectNestedInput
     projectPayments?: project_paymentsUncheckedUpdateManyWithoutProjectNestedInput
     contractorPayments?: contractor_paymentsUncheckedUpdateManyWithoutProjectNestedInput
+    interiorPayments?: interior_paymentsUncheckedUpdateManyWithoutProjectNestedInput
     contractorWorkLogs?: contractor_work_logsUncheckedUpdateManyWithoutProjectNestedInput
     lowMaterials?: low_materialsUncheckedUpdateManyWithoutProjectNestedInput
   }
@@ -44260,6 +46356,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUpdateManyWithoutProjectNestedInput
     projectPayments?: project_paymentsUpdateManyWithoutProjectNestedInput
     contractorPayments?: contractor_paymentsUpdateManyWithoutProjectNestedInput
+    interiorPayments?: interior_paymentsUpdateManyWithoutProjectNestedInput
     contractorWorkLogs?: contractor_work_logsUpdateManyWithoutProjectNestedInput
     lowMaterials?: low_materialsUpdateManyWithoutProjectNestedInput
   }
@@ -44287,6 +46384,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUncheckedUpdateManyWithoutProjectNestedInput
     projectPayments?: project_paymentsUncheckedUpdateManyWithoutProjectNestedInput
     contractorPayments?: contractor_paymentsUncheckedUpdateManyWithoutProjectNestedInput
+    interiorPayments?: interior_paymentsUncheckedUpdateManyWithoutProjectNestedInput
     contractorWorkLogs?: contractor_work_logsUncheckedUpdateManyWithoutProjectNestedInput
     lowMaterials?: low_materialsUncheckedUpdateManyWithoutProjectNestedInput
   }
@@ -44448,6 +46546,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUpdateManyWithoutProjectNestedInput
     projectPayments?: project_paymentsUpdateManyWithoutProjectNestedInput
     contractorPayments?: contractor_paymentsUpdateManyWithoutProjectNestedInput
+    interiorPayments?: interior_paymentsUpdateManyWithoutProjectNestedInput
     contractorWorkLogs?: contractor_work_logsUpdateManyWithoutProjectNestedInput
     lowMaterials?: low_materialsUpdateManyWithoutProjectNestedInput
   }
@@ -44475,6 +46574,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUncheckedUpdateManyWithoutProjectNestedInput
     projectPayments?: project_paymentsUncheckedUpdateManyWithoutProjectNestedInput
     contractorPayments?: contractor_paymentsUncheckedUpdateManyWithoutProjectNestedInput
+    interiorPayments?: interior_paymentsUncheckedUpdateManyWithoutProjectNestedInput
     contractorWorkLogs?: contractor_work_logsUncheckedUpdateManyWithoutProjectNestedInput
     lowMaterials?: low_materialsUncheckedUpdateManyWithoutProjectNestedInput
   }
@@ -44672,6 +46772,18 @@ export namespace Prisma {
     supervisorId?: string | null
   }
 
+  export type interior_paymentsCreateManyInteriorInput = {
+    id?: string
+    projectId?: string | null
+    projectName?: string | null
+    amount: Decimal | DecimalJsLike | number | string
+    type?: string
+    paymentMode?: string | null
+    paymentDate?: Date | string
+    remarks?: string | null
+    createdAt?: Date | string
+  }
+
   export type projectsUpdateWithoutInteriorInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -44695,6 +46807,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUpdateManyWithoutProjectNestedInput
     projectPayments?: project_paymentsUpdateManyWithoutProjectNestedInput
     contractorPayments?: contractor_paymentsUpdateManyWithoutProjectNestedInput
+    interiorPayments?: interior_paymentsUpdateManyWithoutProjectNestedInput
     contractorWorkLogs?: contractor_work_logsUpdateManyWithoutProjectNestedInput
     lowMaterials?: low_materialsUpdateManyWithoutProjectNestedInput
   }
@@ -44722,6 +46835,7 @@ export namespace Prisma {
     materialLogs?: project_material_logsUncheckedUpdateManyWithoutProjectNestedInput
     projectPayments?: project_paymentsUncheckedUpdateManyWithoutProjectNestedInput
     contractorPayments?: contractor_paymentsUncheckedUpdateManyWithoutProjectNestedInput
+    interiorPayments?: interior_paymentsUncheckedUpdateManyWithoutProjectNestedInput
     contractorWorkLogs?: contractor_work_logsUncheckedUpdateManyWithoutProjectNestedInput
     lowMaterials?: low_materialsUncheckedUpdateManyWithoutProjectNestedInput
   }
@@ -44741,6 +46855,42 @@ export namespace Prisma {
     projectDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     supervisorId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type interior_paymentsUpdateWithoutInteriorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    type?: StringFieldUpdateOperationsInput | string
+    paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    project?: projectsUpdateOneWithoutInteriorPaymentsNestedInput
+  }
+
+  export type interior_paymentsUncheckedUpdateWithoutInteriorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: NullableStringFieldUpdateOperationsInput | string | null
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    type?: StringFieldUpdateOperationsInput | string
+    paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type interior_paymentsUncheckedUpdateManyWithoutInteriorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: NullableStringFieldUpdateOperationsInput | string | null
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    type?: StringFieldUpdateOperationsInput | string
+    paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type tasksCreateManyProjectInput = {
@@ -44818,6 +46968,18 @@ export namespace Prisma {
   export type contractor_paymentsCreateManyProjectInput = {
     id?: string
     contractorId: string
+    projectName?: string | null
+    amount: Decimal | DecimalJsLike | number | string
+    type?: string
+    paymentMode?: string | null
+    paymentDate?: Date | string
+    remarks?: string | null
+    createdAt?: Date | string
+  }
+
+  export type interior_paymentsCreateManyProjectInput = {
+    id?: string
+    interiorId: string
     projectName?: string | null
     amount: Decimal | DecimalJsLike | number | string
     type?: string
@@ -45091,6 +47253,42 @@ export namespace Prisma {
   export type contractor_paymentsUncheckedUpdateManyWithoutProjectInput = {
     id?: StringFieldUpdateOperationsInput | string
     contractorId?: StringFieldUpdateOperationsInput | string
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    type?: StringFieldUpdateOperationsInput | string
+    paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type interior_paymentsUpdateWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    type?: StringFieldUpdateOperationsInput | string
+    paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    interior?: interiorsUpdateOneRequiredWithoutPaymentsNestedInput
+  }
+
+  export type interior_paymentsUncheckedUpdateWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    interiorId?: StringFieldUpdateOperationsInput | string
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    type?: StringFieldUpdateOperationsInput | string
+    paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type interior_paymentsUncheckedUpdateManyWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    interiorId?: StringFieldUpdateOperationsInput | string
     projectName?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     type?: StringFieldUpdateOperationsInput | string

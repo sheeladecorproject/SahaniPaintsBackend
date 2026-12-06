@@ -99,9 +99,10 @@ model interiors {
   phonenumber             String?
   alternatePhonenumber    String?    @map("alternate_phonenumber")
   address                 String?
-  commissionFeePercentage Decimal?   @map("commission_fee_percentage")
-  createdAt               DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  commissionFeePercentage Decimal?            @map("commission_fee_percentage")
+  createdAt               DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
   projects                projects[]
+  payments                interior_payments[]
 
   @@index([id, createdAt])
 }
@@ -134,6 +135,7 @@ model projects {
   materialLogs       project_material_logs[]
   projectPayments    project_payments[]
   contractorPayments contractor_payments[]
+  interiorPayments   interior_payments[]
   contractorWorkLogs contractor_work_logs[]
   lowMaterials       low_materials[]
 
@@ -381,6 +383,26 @@ model contractor_payments {
 
   @@index([id, createdAt])
   @@map("contractor_payments")
+}
+
+model interior_payments {
+  id          String   @id @default(uuid()) @db.Uuid
+  interiorId  String   @map("interior_id") @db.Uuid
+  projectId   String?  @map("project_id") @db.Uuid
+  projectName String?  @map("project_name")
+  amount      Decimal
+  type        String   @default("OUTGOING")
+  paymentMode String?  @default("CASH") @map("payment_mode")
+  paymentDate DateTime @default(now()) @map("payment_date") @db.Timestamptz(6)
+  remarks     String?
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  interior    interiors @relation(fields: [interiorId], references: [id], onDelete: Cascade)
+  project     projects? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+
+  @@index([id, createdAt])
+  @@index([interiorId])
+  @@map("interior_payments")
 }
 
 model contractor_work_logs {

@@ -349,6 +349,19 @@ exports.Prisma.Contractor_paymentsScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.Interior_paymentsScalarFieldEnum = {
+  id: 'id',
+  interiorId: 'interiorId',
+  projectId: 'projectId',
+  projectName: 'projectName',
+  amount: 'amount',
+  type: 'type',
+  paymentMode: 'paymentMode',
+  paymentDate: 'paymentDate',
+  remarks: 'remarks',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.Contractor_work_logsScalarFieldEnum = {
   id: 'id',
   date: 'date',
@@ -452,6 +465,7 @@ exports.Prisma.ModelName = {
   project_payments: 'project_payments',
   contractors: 'contractors',
   contractor_payments: 'contractor_payments',
+  interior_payments: 'interior_payments',
   contractor_work_logs: 'contractor_work_logs',
   low_materials: 'low_materials',
   activity_logs: 'activity_logs'

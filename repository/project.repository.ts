@@ -385,6 +385,10 @@ class ProjectRepository extends BaseRepository<Project, ProjectData, any> {
                         where: { projectId: id },
                         data: { projectName: existing.name },
                     }),
+                    (tx.interior_payments as any).updateMany({
+                        where: { projectId: id },
+                        data: { projectName: existing.name },
+                    }),
                 ]);
 
                 return await tx.projects.delete({
