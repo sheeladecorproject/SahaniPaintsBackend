@@ -130,8 +130,11 @@ const authorizePage = (pageKeys: string | string[]) => {
         }
 
         const keys = Array.isArray(pageKeys) ? pageKeys : [pageKeys];
-        
-        const hasPermission = keys.some(key => permissions.includes(key));
+        const effectiveKeys = keys.includes("dashboard")
+            ? [...keys, "performance-analytics", "weekly-cashflow"]
+            : keys;
+
+        const hasPermission = effectiveKeys.some(key => permissions.includes(key));
         if (!hasPermission) {
             logger.warn("User access forbidden to endpoint", {
                 userId: req.user?.id,
@@ -145,4 +148,22 @@ const authorizePage = (pageKeys: string | string[]) => {
     };
 };
 
-export { authenticate, authenticateAdmin, authorizePage, service as AuthService };
+const authorizeReadOrAdmin = (pageKeys: string | string[]) => {
+    return async (req: Request, res: Response, next: NextFunction) => {
+        if (req.user?.role === "ADMIN") {
+            return next();
+        }
+        if (req.method === "GET" || req.method === "HEAD") {
+            return authorizePage(pageKeys)(req, res, next);
+        }
+        logger.warn("Non-admin write access forbidden to endpoint", {
+            userId: req.user?.id,
+            role: req.user?.role,
+            method: req.method,
+            url: req.originalUrl,
+        });
+        throw new ServerError(errorMessage.UNAUTHORIZED);
+    };
+};
+
+export { authenticate, authenticateAdmin, authorizePage, authorizeReadOrAdmin, service as AuthService };

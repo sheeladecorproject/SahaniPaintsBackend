@@ -12,9 +12,14 @@ class ReportController {
         };
     }
 
+    private canAccessPerformanceAnalytics(req: Request): boolean {
+        if (req.user?.role === "ADMIN") return true;
+        return Array.isArray(req.user?.access) && req.user.access.includes("performance-analytics");
+    }
+
     fetchDashData = async (req: Request, res: Response) => {
         const data: any = await this.ReportService.fetchDashData(this.extractDateParams(req));
-        if (req.user?.role !== "ADMIN") {
+        if (!this.canAccessPerformanceAnalytics(req)) {
             return ApiResponse.success(res, "Dashboard statistics fetched successfully", [{
                 totalProjects: data?.[0]?.totalProjects ?? 0,
                 totalRevenue: 0,
@@ -32,9 +37,9 @@ class ReportController {
             cardType = "running-projects";
         }
 
-        if (req.user?.role !== "ADMIN") {
+        if (!this.canAccessPerformanceAnalytics(req)) {
             if (cardType !== "running-projects") {
-                return ApiResponse.error(res, "Access denied. Financial data is only visible to admin.", 403);
+                return ApiResponse.error(res, "Access denied. Financial data requires Performance Analytics permission.", 403);
             }
             const data: any = await this.ReportService.getCardDetails({
                 cardType: "running-projects",

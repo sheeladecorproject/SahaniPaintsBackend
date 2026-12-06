@@ -436,3 +436,4 @@
 {"ip":"127.0.0.1","level":"error","message":"\nInvalid `prisma.projects.update()` invocation:\n\n{\n  where: {\n+   id: String\n  },\n  data: {\n    paid: {\n      decrement: 2000\n    }\n  }\n}\n\nArgument `id` must not be null.","timestamp":"2026-12-05 13:51:37"}
 {"ip":"127.0.0.1","level":"error","message":"Cannot read properties of undefined (reading 'findMany')","timestamp":"2026-12-06 12:31:47"}
 {"ip":"127.0.0.1","level":"error","message":"Cannot read properties of undefined (reading 'findMany')","timestamp":"2026-12-06 12:31:47"}
+{"ip":"127.0.0.1","level":"error","message":"Resource not found!","status":404,"timestamp":"2026-12-06 18:26:50"}
