@@ -89,6 +89,46 @@ class ProjectMaterialLogRepository extends BaseRepository<ProjectMaterialLog, Pr
         }
     };
 
+    update = async (data: any, id: string): Promise<any> => {
+        try {
+            const payload: any = {};
+            if (data.projectId !== undefined) payload.projectId = data.projectId;
+            if (data.productId !== undefined) payload.productId = data.productId;
+            if (data.quantity !== undefined) payload.quantity = Number(data.quantity);
+            if (data.date !== undefined && data.date) {
+                const rawDate = String(data.date).trim();
+                payload.date = /^\d{4}-\d{2}-\d{2}$/.test(rawDate)
+                    ? new Date(`${rawDate}T00:00:00.000Z`)
+                    : new Date(rawDate);
+            }
+
+            return await prisma.project_material_logs.update({
+                where: { id },
+                data: payload,
+                include: {
+                    project: {
+                        select: {
+                            name: true
+                        }
+                    },
+                    product: {
+                        select: {
+                            id: true,
+                            name: true,
+                            price: true,
+                            size: true,
+                            brand: true,
+                            coverageSqFt: true,
+                            coverageRnFt: true,
+                        }
+                    }
+                }
+            });
+        } catch (error) {
+            this.handlePrismaError(error);
+        }
+    };
+
     countAll = async (
         data: any,
         filters: any,
