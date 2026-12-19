@@ -91,7 +91,7 @@ class ContractorWorkLogRepository extends BaseRepository<ContractorWorkLog, Cont
 
         // @ts-ignore
         return await prisma.contractor_work_logs.findMany({
-            take: data.limit || 1000,
+            ...(data.limit ? { take: Number(data.limit) } : {}),
             ...(data.lastId ? { cursor: { id: data.lastId }, skip: 1 } : {}),
             where,
             include: {

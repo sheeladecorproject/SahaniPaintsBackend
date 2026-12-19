@@ -95,7 +95,7 @@ class ContractorPaymentRepository extends BaseRepository<ContractorPayment, Cont
 
         // @ts-ignore
         return await prisma.contractor_payments.findMany({
-            take: data.limit || 1000,
+            ...(data.limit ? { take: Number(data.limit) } : {}),
             ...(data.lastId ? { cursor: { id: data.lastId }, skip: 1 } : {}),
             where,
             include: {

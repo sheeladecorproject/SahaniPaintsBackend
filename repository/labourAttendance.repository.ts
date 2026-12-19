@@ -167,7 +167,7 @@ class LabourAttendanceRepository extends BaseRepository<LabourAttendance, Labour
 
         // @ts-ignore
         return await prisma.labour_attendance.findMany({
-            take: data.limit || 1000,
+            ...(data.limit ? { take: Number(data.limit) } : {}),
             ...(data.lastId ? { cursor: { id: data.lastId }, skip: 1 } : {}),
             where,
             include: {

@@ -154,7 +154,7 @@ export abstract class BaseRepository<T, TCreateData, TUpdateData> {
         where = serverUtils.buildWhere(where, filters, data, searchFields, this.config.hasCreatedAt);
 
         return await this.model.findMany({
-            take: data.limit || 10,
+            ...(data.limit ? { take: Number(data.limit) } : {}),
             where,
             orderBy: [
                 ...(this.config.hasCreatedAt !== false

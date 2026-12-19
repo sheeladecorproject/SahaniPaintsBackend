@@ -86,7 +86,7 @@ class LabourPaymentsRepository extends BaseRepository<LabourPayments, LabourPaym
         const where = this.buildFilterWhere(filters);
 
         return await prisma.labour_payments.findMany({
-            take: data.limit || 1000,
+            ...(data.limit ? { take: Number(data.limit) } : {}),
             ...(data.lastId ? { cursor: { id: data.lastId }, skip: 1 } : {}),
             where,
             include: {

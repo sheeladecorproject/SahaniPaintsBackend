@@ -40,7 +40,7 @@ class ProductsRepository extends BaseRepository<Products, ProductsData, any> {
         where = serverUtils.buildWhere(where, filters, data, searchFields, this.config.hasCreatedAt);
 
         return await this.model.findMany({
-            take: data.limit || 10,
+            ...(data.limit ? { take: Number(data.limit) } : {}),
             where,
             include: {
                 brand: true

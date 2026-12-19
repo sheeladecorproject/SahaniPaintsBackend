@@ -55,7 +55,7 @@ abstract class BaseController <TService> {
                     : undefined;
 
         return {
-            limit: Number(req.query.limit) || 10,
+            limit: req.query.limit ? Number(req.query.limit) : undefined,
             sort: req.query.sort?.toString(),
             search: req.query.search?.toString(),
             lastId: req.query.lastId?.toString(),

@@ -18,7 +18,7 @@ class ProjectAreaColorsRepository extends BaseRepository<ProjectAreaColors, Proj
         where = serverUtils.buildWhere(where, filters, data, searchFields, this.config.hasCreatedAt);
 
         return await prisma.project_area_colors.findMany({
-            take: data.limit || 100,
+            ...(data.limit ? { take: Number(data.limit) } : {}),
             where,
             include: {
                 area: true,

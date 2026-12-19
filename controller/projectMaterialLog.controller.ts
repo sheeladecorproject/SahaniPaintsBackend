@@ -39,7 +39,7 @@ class ProjectMaterialLogController extends BaseController<ProjectMaterialLogServ
         });
 
         const result = await this.service.fetchProjectSummaries({
-            limit: Number(req.query.limit) || 20,
+            ...(req.query.limit ? { limit: Number(req.query.limit) } : {}),
             offset: Number(req.query.offset) || 0,
             search: req.query.search?.toString(),
             productSearch: req.query.productSearch?.toString(),
@@ -72,7 +72,7 @@ class ProjectMaterialLogController extends BaseController<ProjectMaterialLogServ
 
         const result = await this.service.fetchDateSummaries({
             projectId,
-            limit: Number(req.query.limit) || 20,
+            ...(req.query.limit ? { limit: Number(req.query.limit) } : {}),
             offset: Number(req.query.offset) || 0,
             date: req.query.date?.toString(),
             productSearch: req.query.productSearch?.toString(),

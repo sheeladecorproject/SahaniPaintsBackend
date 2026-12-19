@@ -316,7 +316,7 @@ class ProjectRepository extends BaseRepository<Project, ProjectData, any> {
         }
 
         return await prisma.projects.findMany({
-            take: data.limit || 10,
+            ...(data.limit ? { take: Number(data.limit) } : {}),
             where,
             include: {
                 customer: {

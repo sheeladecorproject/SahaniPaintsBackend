@@ -19,7 +19,7 @@ class AreasRepository extends BaseRepository<Areas, AreasData, any> {
 
         // @ts-ignore
         return await prisma.areas.findMany({
-            take: data.limit || 100,
+            ...(data.limit ? { take: Number(data.limit) } : {}),
             where,
             include: {
                 projectAreaColors: {

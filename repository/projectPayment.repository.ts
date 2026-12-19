@@ -225,7 +225,7 @@ class ProjectPaymentRepository extends BaseRepository<ProjectPayment, ProjectPay
 
         // @ts-ignore
         return await prisma.project_payments.findMany({
-            take: data.limit || 1000,
+            ...(data.limit ? { take: Number(data.limit) } : {}),
             ...(data.lastId ? { cursor: { id: data.lastId }, skip: 1 } : {}),
             where,
             include: {

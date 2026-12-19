@@ -148,7 +148,7 @@ class ProjectMaterialLogRepository extends BaseRepository<ProjectMaterialLog, Pr
 
         // @ts-ignore
         return await prisma.project_material_logs.findMany({
-            take: data.limit || 1000,
+            ...(data.limit ? { take: Number(data.limit) } : {}),
             ...(data.lastId ? { cursor: { id: data.lastId }, skip: 1 } : {}),
             where,
             include: {
@@ -175,14 +175,14 @@ class ProjectMaterialLogRepository extends BaseRepository<ProjectMaterialLog, Pr
     };
 
     fetchProjectSummaries = async (params: {
-        limit: number;
+        limit?: number | undefined;
         offset: number;
         search?: string | undefined;
         productSearch?: string | undefined;
         projectId?: string | undefined;
         date?: string | undefined;
     }) => {
-        const limit = Math.max(1, Math.min(Number(params.limit) || 20, 100));
+        const limit = params.limit && Number(params.limit) > 0 ? Number(params.limit) : null;
         const offset = Math.max(0, Number(params.offset) || 0);
 
         const conditions: Prisma.Sql[] = [Prisma.sql`1=1`];
@@ -207,6 +207,8 @@ class ProjectMaterialLogRepository extends BaseRepository<ProjectMaterialLog, Pr
 
         const whereSql = Prisma.join(conditions, " AND ");
 
+        const limitSql = limit ? Prisma.sql`LIMIT ${limit} OFFSET ${offset}` : Prisma.empty;
+
         const [records, countRows] = await Promise.all([
             prisma.$queryRaw<
                 Array<{
@@ -229,7 +231,7 @@ class ProjectMaterialLogRepository extends BaseRepository<ProjectMaterialLog, Pr
                 WHERE ${whereSql}
                 GROUP BY p.id, p.name
                 ORDER BY MAX(l.date) DESC, p.name ASC, p.id ASC
-                LIMIT ${limit} OFFSET ${offset}
+                ${limitSql}
             `),
             prisma.$queryRaw<Array<{ total: number }>>(Prisma.sql`
                 SELECT COUNT(*)::int AS total
@@ -245,18 +247,18 @@ class ProjectMaterialLogRepository extends BaseRepository<ProjectMaterialLog, Pr
         ]);
 
         const total = countRows[0]?.total ?? 0;
-        const nextOffset = offset + records.length < total ? offset + records.length : null;
+        const nextOffset = limit && offset + records.length < total ? offset + records.length : null;
         return { records, total, nextOffset };
     };
 
     fetchDateSummaries = async (params: {
         projectId: string;
-        limit: number;
+        limit?: number | undefined;
         offset: number;
         date?: string | undefined;
         productSearch?: string | undefined;
     }) => {
-        const limit = Math.max(1, Math.min(Number(params.limit) || 20, 100));
+        const limit = params.limit && Number(params.limit) > 0 ? Number(params.limit) : null;
         const offset = Math.max(0, Number(params.offset) || 0);
 
         const conditions: Prisma.Sql[] = [
@@ -275,6 +277,8 @@ class ProjectMaterialLogRepository extends BaseRepository<ProjectMaterialLog, Pr
         }
 
         const whereSql = Prisma.join(conditions, " AND ");
+
+        const limitSql = limit ? Prisma.sql`LIMIT ${limit} OFFSET ${offset}` : Prisma.empty;
 
         const [records, countRows] = await Promise.all([
             prisma.$queryRaw<
@@ -298,7 +302,7 @@ class ProjectMaterialLogRepository extends BaseRepository<ProjectMaterialLog, Pr
                 WHERE ${whereSql}
                 GROUP BY to_char(l.date AT TIME ZONE 'UTC', 'YYYY-MM-DD'), p.id, p.name
                 ORDER BY to_char(l.date AT TIME ZONE 'UTC', 'YYYY-MM-DD') DESC
-                LIMIT ${limit} OFFSET ${offset}
+                ${limitSql}
             `),
             prisma.$queryRaw<Array<{ total: number }>>(Prisma.sql`
                 SELECT COUNT(*)::int AS total
@@ -313,7 +317,7 @@ class ProjectMaterialLogRepository extends BaseRepository<ProjectMaterialLog, Pr
         ]);
 
         const total = countRows[0]?.total ?? 0;
-        const nextOffset = offset + records.length < total ? offset + records.length : null;
+        const nextOffset = limit && offset + records.length < total ? offset + records.length : null;
         return { records, total, nextOffset };
     };
 }

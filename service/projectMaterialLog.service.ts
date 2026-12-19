@@ -8,7 +8,7 @@ class ProjectMaterialLogService extends BaseService<ProjectMaterialLog, ProjectM
     }
 
     fetchProjectSummaries = async (params: {
-        limit: number;
+        limit?: number | undefined;
         offset: number;
         search?: string | undefined;
         productSearch?: string | undefined;
@@ -20,7 +20,7 @@ class ProjectMaterialLogService extends BaseService<ProjectMaterialLog, ProjectM
 
     fetchDateSummaries = async (params: {
         projectId: string;
-        limit: number;
+        limit?: number | undefined;
         offset: number;
         date?: string | undefined;
         productSearch?: string | undefined;

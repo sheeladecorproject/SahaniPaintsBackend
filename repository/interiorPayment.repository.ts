@@ -112,7 +112,7 @@ class InteriorPaymentRepository extends BaseRepository<InteriorPayment, Interior
         const where = this.buildFilterWhere(data, filters);
 
         return await (prisma as any).interior_payments.findMany({
-            take: data.limit || 1000,
+            ...(data.limit ? { take: Number(data.limit) } : {}),
             ...(data.lastId ? { cursor: { id: data.lastId }, skip: 1 } : {}),
             where,
             include: {
